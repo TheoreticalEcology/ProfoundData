@@ -1,4 +1,4 @@
-# ProfoundData (development version)
+# ProfoundData 0.3.0
 
 Minor changes
 

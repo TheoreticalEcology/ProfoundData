@@ -19,7 +19,7 @@ bibentry(
 bibentry(
   bibtype = "Misc",
 	title = "The PROFOUND database for evaluating vegetation models and simulating climate impacts on forests",
-	copyright = "Data Licence: CC Attribution 4.0 (CC BY-NC 4.0)",
+	copyright = "Data Licence: CC Attribution-NonCommercial 4.0 (CC BY-NC 4.0)",
 	publisher = "GFZ Data Services",
 	author = c(
 		person("Christopher", "Reyer"),

@@ -1,3 +1,29 @@
+# Version 0.3.0
+
+## Submission 1
+
+Dear CRAN team,
+
+this is a resubmission of ProfoundData, which was archived on 2025-06-13 as issues were not corrected despite reminders. Version 0.3.0 fixes the CRAN check NOTEs and the points raised in earlier CRAN reviews, and supports version 0.3 of the PROFOUND database. In particular, no files are written to the user's working directory or home by default:
+
+* writeSim2netCDF() has no default output folder; the user has to give `folder` (examples and tests use tempdir()).
+* reportDB() writes to tempdir() by default.
+* downloadDatabase() asks before downloading into the working directory.
+
+Also, plotData() restores par() on exit.
+
+Package tests and checks:
+
+* local Windows 11, R 4.6.2: R CMD check --as-cran, 1 NOTE (new submission, package was archived)
+* GitHub Actions: macOS (release), Windows (release, devel), Ubuntu (devel, release, oldrel-1)
+* win-builder: devel and release (TODO: fill in result)
+
+Examples remain in \dontrun{} because they need the PROFOUND database (about 2.8 GB download), as agreed in the review of version 0.2.1 (see below).
+
+Best,
+Florian
+
+
 # Version 0.2.1
 
 
