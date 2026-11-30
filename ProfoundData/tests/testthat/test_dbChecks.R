@@ -14,13 +14,15 @@ test_that("setDB() accepts only PROFOUND databases; a missing database gives a c
   text <- tempfile(fileext = ".sqlite"); writeLines("no database", text)
   expect_error(setDB(empty), "Not a PROFOUND database")
   expect_error(setDB(text), "Not a PROFOUND database")
-  expect_error(setDB(file.path(tempdir(), "missing.sqlite")), "valid path")
-  expect_error(setDB(tempdir()), "valid path")
+  expect_error(setDB(file.path(tempdir(), "missing.sqlite")), "not found: .*missing.sqlite")
+  expect_error(setDB(tempdir()), "is a folder")
+  expect_error(setDB(c(empty, text)), "single character string")
   expect_error(browseData(), "No PROFOUND database is registered") # failed setDB() registers nothing
 
   # any file name; relative paths are stored as absolute paths
   db2 <- file.path(tempdir(), "profound.db"); file.copy(db, db2)
   wd <- setwd(tempdir())
+  on.exit(setwd(wd), add = TRUE)
   setDB("profound.db")
   setwd(wd)
   expect_equal(getDB(), normalizePath(db2, winslash = "/"))
@@ -47,6 +49,9 @@ test_that("data functions check dataset, site and period before querying", {
   expect_error(browseData(c("TREE", "STAND")), "'dataset' must be a single")
   expect_error(plotData(c("TREE", "STAND"), site = "soro"), "'dataset' must be a single")
   expect_error(summarizeData(c("TREE", "STAND"), site = "soro"), "'dataset' must be a single")
+  expect_error(getData("CLIMATE_ISIMIP2B", site = "soro", forcingDataset = c("GFDLESM2M", "HadGEM2ES")),
+               "'forcingDataset' must be a single")
+  expect_error(getData("TREE", site = "soro", species = c("pisy", "fasy")), "'species' must be a single")
   expect_warning(expect_error(getData("ENERGY BALANCE", site = "soro"), "Invalid dataset"), "ATMOSPHERICHEATCONDUCTION")
   for (period in list("01.01.2000", "2000-02-30", "2000-01-01xyz", "99-01-01", 2000,
                       c("2000-01-01", "2000-06-01", "2001-01-01"), c(NA, NA)))

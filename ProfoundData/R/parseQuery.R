@@ -14,24 +14,13 @@ parseQuery <- function(dataset, site, forcingDataset = NULL,
   message("Parsing query")
   # Clean up the dataset and the dataset options
   dataset <- cleanDataset(dataset)
-  if(!is.null(forcingDataset)){
-    forcingDataset <- gsub(" ", "",  forcingDataset)
-    forcingDataset <- gsub("-", "",  forcingDataset)
-    forcingDataset <- gsub("+", "", forcingDataset, fixed = TRUE)
-    if(!is.null(forcingCondition)){
-      forcingCondition <- gsub(" ", "",  forcingCondition)
-      forcingCondition <- gsub("-", "",  forcingCondition)
-      forcingCondition <- gsub("+", "", forcingCondition, fixed = TRUE)
-      dataset <- paste(dataset, forcingDataset, forcingCondition, sep = "_")
-    }else{
-      dataset <- paste(dataset, forcingDataset, sep = "_")
-    }
-  }else if(!is.null(forcingCondition)){
-    forcingCondition <- gsub(" ", "",  forcingCondition)
-    forcingCondition <- gsub("-", "",  forcingCondition)
-    forcingCondition <- gsub("+", "", forcingCondition, fixed = TRUE)
-    dataset <- paste(dataset, forcingCondition, sep = "_")
+  options <- list(forcingDataset = forcingDataset, forcingCondition = forcingCondition, species = species)
+  for (o in names(options)) {
+    if (!is.null(options[[o]]) && (!is.character(options[[o]]) || length(options[[o]]) != 1 || is.na(options[[o]])))
+      stop("'", o, "' must be a single character string.", call. = FALSE)
   }
+  if(!is.null(forcingDataset)) dataset <- paste(dataset, gsub("[ +-]", "", forcingDataset), sep = "_")
+  if(!is.null(forcingCondition)) dataset <- paste(dataset, gsub("[ +-]", "", forcingCondition), sep = "_")
   if(dataset == "TREE" || dataset == "STAND"){
     if(!is.null(species)){
       species <- gsub("-", "",  species)

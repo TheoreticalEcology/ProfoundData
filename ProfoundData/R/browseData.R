@@ -65,7 +65,7 @@ browseData <- function(dataset = NULL, site = NULL,  location = NULL, variables 
     }else if (grepl("POLICY", dataset)){
       table <- getPolicy(dataset)
     }else if (dataset == "SITEDESCRIPTION" ){
-     stop("Use getData to download this dataset")
+     stop("Please use getData() to read this dataset", call. = FALSE)
     }else{
 
       if (!getDatasets(dataset)){stop("The dataset is not available. Please use browseData(\"DATASETS\") to see the available datasets.")}
@@ -103,7 +103,7 @@ browseData <- function(dataset = NULL, site = NULL,  location = NULL, variables 
     }else if (grepl("POLICY", dataset)){
       table <- getPolicy(dataset, site)
     }else if (dataset == "SITEDESCRIPTION" ){
-      stop("Use getData to download this dataset")
+      stop("Please use getData() to read this dataset", call. = FALSE)
     }else{
       table <- checkAvailable(dataset, site)
     }

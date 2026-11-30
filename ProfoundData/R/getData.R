@@ -44,7 +44,7 @@ getData <- function(dataset, site = NULL, location = NULL, forcingDataset = NULL
                         forcingCondition = forcingCondition, species = species,
                         variables = variables, period = period, collapse = collapse,
                         quality = quality , decreasing = decreasing)
-  message(paste("Reading data from" , dataset, "for the site", site,  sep = " "))
+  message(paste("Reading data from" , tmp[["dataset"]], "for the site", site,  sep = " "))
   tmp <- try(fetchQuery(tmp), F)
   if ('try-error' %in% class(tmp)){
     stop("Could not fetch the query")

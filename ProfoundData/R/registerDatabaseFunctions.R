@@ -30,8 +30,10 @@ setDB <- function(db_name = NULL){
     if (!interactive()) stop("Please provide db_name, the path to the PROFOUND database.", call. = FALSE)
     db_name <- file.choose()
   }
-  if (!is.character(db_name) || length(db_name) != 1 || !file.exists(db_name) || dir.exists(db_name))
-    stop("Please provide a valid path to the database", call. = FALSE)
+  if (!is.character(db_name) || length(db_name) != 1 || is.na(db_name))
+    stop("Please provide db_name, the path to the PROFOUND database, as a single character string.", call. = FALSE)
+  if (dir.exists(db_name)) stop(db_name, " is a folder. Please provide the path to the database file in it.", call. = FALSE)
+  if (!file.exists(db_name)) stop("Database file not found: ", db_name, call. = FALSE)
   db_name <- normalizePath(db_name, winslash = "/")
   # a file that is not an SQLite database gives a warning when connecting and an error when listing tables
   tables <- suppressWarnings(tryCatch(dbCall(RSQLite::dbListTables, db = db_name), error = function(e) NULL))
