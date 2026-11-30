@@ -77,7 +77,7 @@ df <- data.frame(lon = rep(30, 10),
                  lat = rep(20, 10),
                  time = seq(1920, 2010, 10),
                  dbh_total = c(10:19),
-                 nee_total = rnorm(10, -0.5, 0.25),
+                 nee_total = rnorm(10, -1e-8, 5e-9),
                  evap = rnorm(10, 0.001, 0.0001),
                  cwood_fasy = seq(40, 85, 5))
 

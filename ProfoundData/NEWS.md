@@ -17,7 +17,7 @@ Minor changes
 - getData(), plotData() and summarizeData() report the reason when a query cannot be parsed (e.g. an invalid site) instead of "Could not parse the query" (#51)
 - setDB() checks that the file is a PROFOUND database (tables OVERVIEW and SITES), accepts any file name and stores the absolute path; without a path it opens a file dialog only in interactive sessions (#53)
 - the database is opened read-only; data functions stop with a message pointing to setDB() if no database is registered (instead of opening a file dialog) or if the registered file no longer exists (#53)
-- getData() and browseData() check that dataset and site are single values and that period has the form "YYYY-MM-DD" with one or two dates, before querying the database (#53)
+- getData(), browseData(), plotData() and summarizeData() check that dataset and site are single values and that period has the form "YYYY-MM-DD" with one or two dates, before querying the database (#53)
 - queryDB() returns an empty data frame with a message when the query returns no rows (was an error) (#55)
 - sqldf is no longer a dependency (#55)
 - writeSim2netCDF() help: comments that are NA or empty are not written to the file (#55)

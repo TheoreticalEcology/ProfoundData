@@ -63,7 +63,7 @@ The argument location gives an existing folder for the database. If it is not gi
 
 ## Database connection
 
-For using a locally stored database with the ProfoundData package, the first step is to call *setDB*. The function requires a **valid absolute path to the PROFOUND database**. 
+For using a locally stored database with the ProfoundData package, the first step is to call *setDB* with the path to the database file. The function checks that the file is a PROFOUND database and stores its absolute path; the database is only read, never changed.
 
 ```{r, eval = T}
 myDB <- Sys.getenv("PROFOUND_DB", "ProfoundData.sqlite") # path to your local copy of the database
@@ -72,7 +72,7 @@ setDB(myDB)
 
 To check the database connection you can use *getDB*, which returns the database path and also informs about the database version.
 
-```{r, eval = T}
+```{r, eval = T, results = "hide"}
 getDB()
 ```
 
@@ -537,7 +537,20 @@ reportDB(outDir = tempdir())
 
 Please note that creating the report might take several minutes.
 
-# Using the database via sql 
+# The writeSim2netCDF function
+
+Simulation results of forest models can be written to netCDF files following the ISIMIP2 protocol with *writeSim2netCDF*. The data frame contains the results for one location: the columns lon, lat and time, followed by one column per output variable, named as in the protocol (e.g. dbh_total or cwood_fasy). One file per output variable is written into folder, which has no default. The function returns TRUE if a file was written for every output variable; otherwise it returns FALSE with a message and removes the files written so far.
+
+```{r, eval = T, message = F}
+df <- data.frame(lon = 11.6, lat = 55.5, time = 2001:2005,
+                 dbh_total = c(20, 21, 22.5, 23, 24.1),
+                 nee_total = c(-0.8, -1.2, -1.0, -0.6, -1.0) * 1e-8)
+writeSim2netCDF(df = df, comment1 = NA, comment2 = NA, institution = "PIK",
+                contact = "isi-mip@pik-potsdam.de", modelname = "formind", GCM = "hadgem",
+                RCP = "rcp85", ses = "nat", ss = "co2const", region = "soro", folder = tempdir())
+```
+
+# Using the database via sql
 
 To access the database you can use an SQLite database explorer such as [SQLiteStudio](https://letos.org/) (now called Letos). Such software allows to visualize and download data through an interface, as well as writing SQL statements. Further information on SQLite characteristics can be found on the [SQLite website](https://www.sqlite.org/lang.html). Besides, there are plenty of resources about using SQL like [this one](https://www.w3schools.com/sql/default.asp) 
 

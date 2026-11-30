@@ -45,6 +45,8 @@ test_that("data functions check dataset, site and period before querying", {
   expect_error(getData(c("TREE", "STAND"), site = "soro"), "'dataset' must be a single")
   expect_error(getData("CLIMATE_LOCAL", site = c("soro", "hyytiala")), "'site' must be a single")
   expect_error(browseData(c("TREE", "STAND")), "'dataset' must be a single")
+  expect_error(plotData(c("TREE", "STAND"), site = "soro"), "'dataset' must be a single")
+  expect_error(summarizeData(c("TREE", "STAND"), site = "soro"), "'dataset' must be a single")
   expect_warning(expect_error(getData("ENERGY BALANCE", site = "soro"), "Invalid dataset"), "ATMOSPHERICHEATCONDUCTION")
   for (period in list("01.01.2000", "2000-02-30", "2000-01-01xyz", "99-01-01", 2000,
                       c("2000-01-01", "2000-06-01", "2001-01-01"), c(NA, NA)))
