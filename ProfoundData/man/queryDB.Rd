@@ -10,7 +10,7 @@ queryDB(queryItem)
 \item{queryItem}{a character string providing the query}
 }
 \value{
-a data frame with the result of the query.
+a data frame with the result of the query (with zero rows and a message if the query returns no rows).
 }
 \description{
 A queryDB function to perform self-defined queries on the PROFOUND database.
@@ -21,7 +21,7 @@ in the GitHub repository of ProfoundData \url{https://github.com/TheoreticalEcol
 }
 \examples{
 # example requires that a sql DB is registered via setDB(dbfile)
-# when run without a registered DB, you will get a file query (depending on OS)
+# without a registered DB (see setDB()), the functions stop with an error
 
 \dontrun{
 # Basic query

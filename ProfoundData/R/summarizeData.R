@@ -59,14 +59,10 @@ summarizeData <- function(dataset, site, location=NULL, forcingDataset = NULL,
     site <- location
   }
 
-  if(dataset == "ENERGYBALANCE"){
-    warning("Dataset 'ENERGYBALANCE' is deprecated.\nUse 'ATMOSPHERICHEATCONDUCTION' instead.",
-            call. = FALSE)
-    dataset <- "ATMOSPHERICHEATCONDUCTION"
-  }
+  checkArgs(dataset, site)
+  dataset <- cleanDataset(dataset)
 
 
-  message("Parsing the query")
   tmp <- parseQuery(dataset=dataset, site=site, forcingDataset = forcingDataset,
                         forcingCondition = forcingCondition,collapse = T, period = period)
   # get Data
@@ -76,7 +72,6 @@ summarizeData <- function(dataset, site, location=NULL, forcingDataset = NULL,
     if (!by %in% allowedBy) stop(paste0("by = \"", by, "\" is not available for ", dataset,
                                         ". Possible values: ", paste(allowedBy, collapse = ", ")), call. = FALSE)
   }
-  #message(paste("Downloading data from" , tmp[["dataset"]], "for the site", site,  sep = " "))
   tmp <- try(fetchQuery(tmp), F)
   if ('try-error' %in% class(tmp))    stop("Could not fetch the query")
   data <- formatData(tmp)

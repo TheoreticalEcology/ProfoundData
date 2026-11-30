@@ -66,7 +66,7 @@ in the GitHub repository of ProfoundData \url{https://github.com/TheoreticalEcol
 }
 \examples{
 # example requires that a sql DB is registered via setDB(dbfile)
-# when run without a registered DB, you will get a file query (depending on OS)
+# without a registered DB (see setDB()), the functions stop with an error
 
 \dontrun{
 # Get SITES data

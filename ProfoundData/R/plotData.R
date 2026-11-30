@@ -39,11 +39,8 @@ plotData <- function(dataset, site, location=NULL,forcingDataset = NULL,
             call. = FALSE)
     site <- location
   }
-  if(dataset == "ENERGYBALANCE"){
-    warning("Dataset 'ENERGYBALANCE' is deprecated.\nUse 'ATMOSPHERICHEATCONDUCTION' instead.",
-            call. = FALSE)
-    dataset <- "ATMOSPHERICHEATCONDUCTION"
-  }
+  checkArgs(dataset, site)
+  dataset <- cleanDataset(dataset)
 
   notSupportedDatasets <- c("OVERVIEW", "SITES", "SOIL", "POLICY", "SOURCE", "SITEDESCRIPTION",
                             "OVERVIEW_EXTENDED")
@@ -57,7 +54,7 @@ plotData <- function(dataset, site, location=NULL,forcingDataset = NULL,
                         aggregated = aggregated, FUN = FUN, automaticPanels = automaticPanels,
                         quality = quality , decreasing = decreasing, collapse = F)
   # Fetch the query
-  message(paste("Downloading data from" , dataset, "for the site", site,  sep = " "))
+  message(paste("Reading data from", dataset, "for the site", site))
   tmp <- try(fetchQuery(tmp), F)
   if ('try-error' %in% class(tmp)) stop("Could not fetch the query")
   # Convert into time series
