@@ -16,7 +16,8 @@ getVariables <- function(dataset,  quality = FALSE){
 
   if (quality == TRUE){
     variablesNoFlags <- variablesAvailable[!grepl("_qc$", variablesAvailable)]
-    dummyFlags <- gsub("\\_.*", "_qc", variablesNoFlags)
+    # flag = name before the first "_" + "_qc"; the seven MODIS bands reflB0x share refl_qc (#60)
+    dummyFlags <- paste0(sub("^reflB[0-9]+$", "refl", sub("_.*", "", variablesNoFlags)), "_qc")
     names(dummyFlags) <- variablesNoFlags
     variablesFlags <- variablesAvailable[grepl("_qc$", variablesAvailable)]
     if (length(variablesFlags)>0){

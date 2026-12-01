@@ -30,11 +30,13 @@ Only relevant for ISIMIP datasets.}
 Only relevant for ISIMIP datasets.}
 
 \item{by}{a character string indicating how to summarize the data with mode = "data": "year"
-(default) or "total" (entire available period). For FLUX, "day" is also possible; for TREE, only
-"year". Other values give an error. Ignored with mode = "overview".}
+(default) or "total" (mean annual value over the complete years in the data or period). For FLUX, "day" is
+also possible; for TREE, only "year". Other values give an error. Ignored with mode = "overview".}
 
-\item{period}{a character array with either start or start and end of the subset.
-It must have the format "YYYY-MM-DD", or c("YYYY-MM-DD", "YYYY-MM-DD").}
+\item{period}{a character vector with the start, or the start and end, of the subset in the format
+"YYYY-MM-DD", e.g. c("2000-01-01", "2005-12-31"). Use NA for an open start or end, e.g. c(NA, "2005-12-31").
+Datasets with yearly values (TREE, STAND, NDEPOSITION, CO2_ISIMIP) are subset by year: every year that
+overlaps the period is kept. SOIL has no time dimension; period is ignored with a warning.}
 
 \item{mode}{a character string indicating whether to display the data summary (data) or an overview (overview).}
 }
@@ -46,12 +48,13 @@ This function allows to summarize datasets for a site
 from the PROFOUND database.
 }
 \details{
-This function is under development and has limited functionality. At the
-moment, it is possible to summarize daily climate datasets and tree data.
-
-Data are summarized by years. Radiation and precipitation are provided as total yearly
-values, while the rest of climatic values are year mean values.  For ISIMIP datasets a summary for whole
-period will be returned if the dataset comprises more than one forcing dataset and one forcing condition.
+Data are summarized by years (FLUX also by days). A year counts only if all its days are in the data
+(and in \code{period}), and a FLUX day only with all 48 half-hourly values; values of other years or days are NA,
+and a message names them. Within a year or day, a missing value gives NA.
+With by = "total", the values are the mean annual values over the complete years, and the column year gives
+the range of these years (of all years if none is complete).
+For ISIMIP datasets, the summary is by = "total" per forcing dataset and forcing condition if the data
+comprise more than one forcing dataset or more than one forcing condition.
 }
 \note{
 To report errors in the package or the data, please use the issue tracker
@@ -64,6 +67,11 @@ in the GitHub repository of ProfoundData \url{https://github.com/TheoreticalEcol
   \itemize{
    \item  p_mm and rad_Jcm2 are total yearly values
    \item  tmax_degC,  tmean_degC, tmin_degC, relhum_percent, airpress_hPa  and wind_ms are mean yearly values
+   }
+  \item FLUX dataset
+   \itemize{
+   \item the Ref variables (nee, reco, gpp) are summed per day in gC/m2 (by = "day") or per year in tC/ha (by = "year"; by = "total" gives the mean over the complete years)
+   \item the standard errors (Se) and joint uncertainties (Jointunc) are not summarized, because their sum over time is not the uncertainty of the sum; they are available from \code{\link{getData}}
    }
   \item TREE dataset
    \itemize{

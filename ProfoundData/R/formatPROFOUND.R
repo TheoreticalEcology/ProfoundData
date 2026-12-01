@@ -21,8 +21,6 @@ formatPROFOUND.SOIL <- function(tmp){
 formatPROFOUND.FLUXNET <- function(tmp){
   data <- tmp[["query"]]
   if(!inherits(data, "data.frame")) stop(paste("Error when querying:", tmp[["item"]]), call. = FALSE)
-  if (!is.null(tmp[["quality"]]))  data <- checkQuality(rawdata= data, variables= tmp[["variablesChecked"]],
-                                                        dataset= tmp[["dataset"]], value = tmp[["quality"]], tmp[["decreasing"]])
 
   if (!is.null(tmp[["period"]])){
     message("Subsetting data to the requested time period")
@@ -34,8 +32,6 @@ formatPROFOUND.FLUXNET <- function(tmp){
 formatPROFOUND.CLIMATELOCAL <- function(tmp){
   data <- tmp[["query"]]
   if(!inherits(data, "data.frame")) stop(paste("Error when querying:", tmp[["item"]]), call. = FALSE)
-  if (!is.null(tmp[["quality"]]))  data <- checkQuality(rawdata= data, variables= tmp[["variablesChecked"]],
-                                                        dataset= tmp[["dataset"]], value = tmp[["quality"]], tmp[["decreasing"]])
   if (!is.null(tmp[["period"]])){
     message("Subsetting data to the requested time period")
     data <- subsetPeriod(data, tmp[["period"]])
@@ -47,8 +43,6 @@ formatPROFOUND.CLIMATELOCAL <- function(tmp){
 formatPROFOUND.MODIS <- function(tmp){
   data <- tmp[["query"]]
   if(!inherits(data, "data.frame")) stop(paste("Error when querying:", tmp[["item"]]), call. = FALSE)
-  if (!is.null(tmp[["quality"]]))  data <- checkQuality(rawdata= data, variables= tmp[["variablesChecked"]],
-                                                        dataset= tmp[["dataset"]], value = tmp[["quality"]], tmp[["decreasing"]])
 
   if (!is.null(tmp[["period"]])){
     message("Subsetting data to the requested time period")

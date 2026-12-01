@@ -1,18 +1,41 @@
+# Years whose calendar days are all in the data; the others are named in a message (#62)
+completeYears <- function(data, label = NULL){
+  days <- tapply(substr(data$date, 1, 10), data$year, function(x) length(unique(x)))
+  years <- as.numeric(names(days))
+  full <- ifelse(years %% 4 == 0 & (years %% 100 != 0 | years %% 400 == 0), 366, 365)
+  incomplete <- days < full
+  if (any(incomplete)) message(label, "Years not fully covered by the data or period are reported as NA: ",
+                               paste0(years[incomplete], " (", days[incomplete], " of ", full[incomplete], " days)", collapse = ", "))
+  years[!incomplete]
+}
 
-summarizePROFOUND.CLIMATE <- function(data, by = "total"){
+# Sets values of incomplete years or days to NA; by = "total" gives the mean annual value of the complete years (#62)
+finishSummary <- function(summaryObject, complete, valueColumns, by){
+  summaryObject[!complete, valueColumns] <- NA
+  if (by == "total"){
+    summaryTotal <- summaryObject[1, ]
+    summaryTotal[, valueColumns] <- if (any(complete)) colMeans(summaryObject[complete, valueColumns, drop = FALSE]) else NA
+    summaryTotal$year <- paste(range(summaryObject$year[if (any(complete)) complete else TRUE]), collapse = "-")
+    summaryObject <- summaryTotal
+  }
+  row.names(summaryObject) <- NULL
+  return(summaryObject)
+}
+
+summarizePROFOUND.CLIMATE <- function(data, by = "total", label = NULL){
   # think of having variables
   summaryCLIMATE <- function(subData){
     site <- unique(subData$site)
     site_id <-unique(subData$site_id)
     year <-unique(subData$year)
-    tmax_degC <- ifelse("tmax_degC" %in% colnames(subData), mean(subData$tmax_degC, na.rm = T),NA)
-    tmean_degC <- ifelse("tmean_degC" %in% colnames(subData),mean(subData$tmean_degC, na.rm = T),NA)
-    tmin_degC <- ifelse("tmin_degC" %in% colnames(subData),mean(subData$tmin_degC, na.rm = T),NA)
-    p_mm <- ifelse("p_mm" %in% colnames(subData),sum(subData$p_mm, na.rm = T),NA)
-    relhum_percent <- ifelse("relhum_percent" %in% colnames(subData), mean(subData$relhum_percent, na.rm = T),NA)
-    airpress_hPa <- ifelse("airpress_hPa" %in% colnames(subData), mean(subData$airpress_hPa, na.rm = T),NA)
-    rad_Jcm2 <-  ifelse("rad_Jcm2" %in% colnames(subData), sum(subData$rad_Jcm2, na.rm = T),NA)
-    wind_ms <-  ifelse("wind_ms" %in% colnames(subData), mean(subData$wind_ms, na.rm = T),NA)
+    tmax_degC <- ifelse("tmax_degC" %in% colnames(subData), mean(subData$tmax_degC, na.rm = FALSE),NA)
+    tmean_degC <- ifelse("tmean_degC" %in% colnames(subData),mean(subData$tmean_degC, na.rm = FALSE),NA)
+    tmin_degC <- ifelse("tmin_degC" %in% colnames(subData),mean(subData$tmin_degC, na.rm = FALSE),NA)
+    p_mm <- ifelse("p_mm" %in% colnames(subData),sum(subData$p_mm, na.rm = FALSE),NA)
+    relhum_percent <- ifelse("relhum_percent" %in% colnames(subData), mean(subData$relhum_percent, na.rm = FALSE),NA)
+    airpress_hPa <- ifelse("airpress_hPa" %in% colnames(subData), mean(subData$airpress_hPa, na.rm = FALSE),NA)
+    rad_Jcm2 <-  ifelse("rad_Jcm2" %in% colnames(subData), sum(subData$rad_Jcm2, na.rm = FALSE),NA)
+    wind_ms <-  ifelse("wind_ms" %in% colnames(subData), mean(subData$wind_ms, na.rm = FALSE),NA)
     subSummary <- cbind(site, site_id, year, tmax_degC, tmean_degC, tmin_degC, p_mm,
                         relhum_percent, airpress_hPa, rad_Jcm2, wind_ms)
     return(subSummary)
@@ -27,14 +50,8 @@ summarizePROFOUND.CLIMATE <- function(data, by = "total"){
   summaryObject <- as.data.frame(Reduce(f = function(...)rbind(...),x = summaryObject))
   summaryObject[,2:ncol(summaryObject)] <- apply(summaryObject[,2:ncol(summaryObject)], 2, function(x) as.numeric(as.character(x)))
 
-  if(by == "total"){
-    summaryTotal <- summaryObject[1,]
-    summaryTotal[,2:ncol(summaryTotal)] <- apply(summaryObject[,2:ncol(summaryObject)], 2, function(x) mean(x, na.rm = T))
-    summaryTotal$year <- paste(range(data$year, na.rm=T), collapse = "-")
-    summaryObject <- summaryTotal
-  }
-  row.names(summaryObject) <- NULL
-  return(summaryObject)
+  complete <- summaryObject$year %in% completeYears(data, label)
+  return(finishSummary(summaryObject, complete, 4:ncol(summaryObject), by))
 }
 
 
@@ -59,7 +76,7 @@ summarizePROFOUND.ISIMIP <- function(data, by ="total"){
         for (i in 1:length(forcingDataset)){
           for(j in 1:length(forcingCondition)){
             df <- data[data$forcingDataset == forcingDataset[i] & data$forcingCondition == forcingCondition[j], ]
-            total <- summarizePROFOUND.CLIMATE(df, by = "total")
+            total <- summarizePROFOUND.CLIMATE(df, by = "total", label = paste0(forcingDataset[i], ", ", forcingCondition[j], ": "))
             total <- c(forcingDataset[i], forcingCondition[j], total[, variables])
             summaryISIMIP[index, ] <- total
             index <- index + 1
@@ -78,7 +95,7 @@ summarizePROFOUND.ISIMIP <- function(data, by ="total"){
       }else{
         for (i in 1:length(forcingDataset)){
           df <- data[data$forcingDataset == forcingDataset[i], ]
-          total <- summarizePROFOUND.CLIMATE(df, by = "total")
+          total <- summarizePROFOUND.CLIMATE(df, by = "total", label = paste0(forcingDataset[i], ": "))
           total <- c(forcingDataset[i],  total[, variables])
           summaryISIMIP[index, ] <- total
           index <- index + 1
@@ -135,7 +152,7 @@ summarizePROFOUND.FLUX <- function(data, by = "total"){
     x <- x*60*30
     # result is umolCO2m2
     # do the sum of whatever is available: day or year
-    x <-sum(x, na.rm = T)
+    x <-sum(x, na.rm = FALSE)
     # Calculate the C part of the molecule
       # 1 atom O 15,999 u, 1 atom C 12.0096
       # 1 mol CO2 --> 2*15,999 + 12.0096 = 44.0076 grams CO2
@@ -149,33 +166,20 @@ summarizePROFOUND.FLUX <- function(data, by = "total"){
   summaryFLUX <- function(subData, by){
     neeCutRef_gCm2 <- ifelse("neeCutRef_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$neeCutRef_umolCO2m2s1),NA)
     neeVutRef_gCm2 <- ifelse("neeVutRef_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$neeVutRef_umolCO2m2s1),NA)
-    neeCutRefJointunc_gCm2 <- ifelse("neeCutRefJointunc_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$neeCutRefJointunc_umolCO2m2s1),NA)
-    neeVutRefJointunc_gCm2<- ifelse("neeVutRefJointunc_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$neeVutRefJointunc_umolCO2m2s1),NA)
     recoNtVutRef_gCm2 <- ifelse("recoNtVutRef_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$recoNtVutRef_umolCO2m2s1),NA)
-    recoNtVutSe_gCm2 <- ifelse("recoNtVutSe_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$recoNtVutSe_umolCO2m2s1),NA)
     recoNtCutRef_gCm2 <- ifelse("recoNtCutRef_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$recoNtCutRef_umolCO2m2s1),NA)
-    recoNtCutSe_gCm2 <- ifelse("recoNtCutSe_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$recoNtCutSe_umolCO2m2s1),NA)
     gppNtVutRef_gCm2 <- ifelse("gppNtVutRef_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$gppNtVutRef_umolCO2m2s1),NA)
-    gppNtVutSe_gCm2 <- ifelse("gppNtVutSe_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$gppNtVutSe_umolCO2m2s1),NA)
     gppNtCutRef_gCm2 <- ifelse("gppNtCutRef_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$gppNtCutRef_umolCO2m2s1),NA)
-    gppNtCutSe_gCm2 <- ifelse("gppNtCutSe_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$gppNtCutSe_umolCO2m2s1),NA)
     recoDtVutRef_gCm2  <- ifelse("recoDtVutRef_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$recoDtVutRef_umolCO2m2s1),NA)
-    recoDtVutSe_gCm2 <- ifelse("recoDtVutSe_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$recoDtVutSe_umolCO2m2s1),NA)
     recoDtCutRef_gCm2 <- ifelse("recoDtCutRef_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$recoDtCutRef_umolCO2m2s1),NA)
-    recoDtCutSe_gCm2 <- ifelse("recoDtCutSe_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$recoDtCutSe_umolCO2m2s1),NA)
     gppDtVutRef_gCm2 <- ifelse("gppDtVutRef_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$gppDtVutRef_umolCO2m2s1),NA)
-    gppDtVutSe_gCm2 <- ifelse("gppDtVutSe_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$gppDtVutSe_umolCO2m2s1),NA)
     gppDtCutRef_gCm2 <- ifelse("gppDtCutRef_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$gppDtCutRef_umolCO2m2s1),NA)
-    gppDtCutSe_gCm2 <- ifelse("gppDtCutSe_umolCO2m2s1" %in% colnames(subData), sumHalfhourly(subData$gppDtCutSe_umolCO2m2s1),NA)
 
+    # no Se and Jointunc columns: their sums over time are not the uncertainty of the sum (#62)
     subSummary <- cbind(neeCutRef_gCm2, neeVutRef_gCm2,
-                        neeCutRefJointunc_gCm2, neeVutRefJointunc_gCm2,
-                        recoNtVutRef_gCm2, recoNtVutSe_gCm2, recoNtCutRef_gCm2,
-                        recoNtCutSe_gCm2, gppNtVutRef_gCm2, gppNtVutSe_gCm2,
-                        gppNtCutRef_gCm2, gppNtCutSe_gCm2, recoDtVutRef_gCm2,
-                        recoDtVutSe_gCm2, recoDtCutRef_gCm2, recoDtCutSe_gCm2,
-                        gppDtVutRef_gCm2, gppDtVutSe_gCm2, gppDtCutRef_gCm2,
-                        gppDtCutSe_gCm2)
+                        recoNtVutRef_gCm2, recoNtCutRef_gCm2, gppNtVutRef_gCm2,
+                        gppNtCutRef_gCm2, recoDtVutRef_gCm2, recoDtCutRef_gCm2,
+                        gppDtVutRef_gCm2, gppDtCutRef_gCm2)
     # if year convert to t ha i change names, do another cbind
     site <- unique(subData$site)
     site_id <-unique(subData$site_id)
@@ -216,15 +220,16 @@ summarizePROFOUND.FLUX <- function(data, by = "total"){
   }else{
     summaryObject[,2:ncol(summaryObject)] <- apply(summaryObject[,2:ncol(summaryObject)], 2, function(x) as.numeric(as.character(x)))
   }
-  if(by == "total"){
-    summaryTotal <- summaryObject[1,]
-    summaryTotal[,2:ncol(summaryTotal)] <- apply(summaryObject[,2:ncol(summaryObject)], 2, function(x) mean(x, na.rm = T))
-    summaryTotal$year <- paste(range(data$year, na.rm=T), collapse = "-")
-    summaryObject <- summaryTotal
+  if (by == "day"){
+    # a day is complete with its 48 half-hours (#62)
+    complete <- as.vector(table(data$foobar)[foobar]) == 48
+    if (any(!complete)) message("Days with fewer than 48 half-hourly values are reported as NA: ",
+                                paste(head(summaryObject$date[!complete], 5), collapse = ", "),
+                                if (sum(!complete) > 5) paste0(" and ", sum(!complete) - 5, " more"))
+    return(finishSummary(summaryObject, complete, 7:ncol(summaryObject), by))
   }
-  row.names(summaryObject) <- NULL
-  summaryObject$foobar <- NULL
-  return(summaryObject)
+  complete <- summaryObject$year %in% completeYears(data)
+  return(finishSummary(summaryObject, complete, 4:ncol(summaryObject), by))
 }
 
 
