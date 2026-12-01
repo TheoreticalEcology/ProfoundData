@@ -1,3 +1,26 @@
+# Version 0.3.0
+
+## Submission 1, TODO: date
+
+This is a resubmission of ProfoundData, which was archived on 2025-06-13 as issues were not corrected despite reminders. Version 0.3.0 fixes the NOTEs of the CRAN checks at the time of archival (old-style citEntry() in CITATION, missing package anchors in Rd links, LazyData without a data directory), supports version 0.3 of the PROFOUND database, and includes various bugfixes and smaller improvements. See NEWS for details.
+
+The package does not write to the user's home filespace or working directory by default:
+
+* writeSim2netCDF() has no default output folder (examples and tests use tempdir()).
+* reportDB() writes to tempdir() by default.
+* downloadDatabase() needs a location, or asks for confirmation before downloading into the working directory in interactive sessions.
+
+Most examples remain in \dontrun{} because they need the PROFOUND database, which users download once (2.8 GB) and register with setDB(). This was agreed in the review of version 0.2.1. Tests that need the database are skipped on CRAN; the main functions are tested on a small database created in tempdir().
+
+This release was tested without apparent problems under:
+
+* local Windows 11, R 4.6.2
+* GitHub Actions - Windows / macOS / Ubuntu (release), Windows / Ubuntu (devel), Ubuntu (oldrel-1)
+* http://win-builder.r-project.org/ - TODO: devel / release / oldrelease
+
+The only NOTE is the CRAN incoming feasibility NOTE (new submission, package was archived on CRAN).
+
+
 # Version 0.2.1
 
 

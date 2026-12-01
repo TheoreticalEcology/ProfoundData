@@ -53,6 +53,22 @@
 #'   \item \code{\link{writeSim2netCDF}} To write netCDF-files
 #' }
 #'
+#' @section V. Known issues in database version 0.3: The following problems of
+#' the database contents are not yet corrected in the database.
+#' \itemize{
+#'  \item STAND, solling_beech and solling_spruce: \code{foliageBiomass_kgha} is
+#'  annual leaf litterfall, not standing foliage biomass
+#'  (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/40}).
+#'  \item \code{rad_Jcm2} is 0 on 836 days (1969-2006) at solling_beech and
+#'  solling_spruce (CLIMATE_LOCAL), and 0 or below 0.02 on 43 days in 2002 at
+#'  le_bray (CLIMATEFLUXNET, although \code{rad_qc} is 1). Treat these values as
+#'  missing (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/42}).
+#'  \item Site-specific sources: \code{browseData(dataset = "SOURCE", site = ...)}
+#'  lists no source for TREE, STAND and SOIL, and for CLIMATE_LOCAL at six sites; the source in
+#'  the site-specific metadata and data policy of these datasets is NA
+#'  (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/66}).
+#' }
+#'
 #' @author Except where indicated otherwise, the functions in this package were written by Ramiro Silveyra Gonzalez, Christopher Reyer, Florian Hartig and Mats Mahnken. Ramiro Silveyra Gonzalez was the main developer of the package. Florian Hartig is currently the maintainer. 
 #' @keywords package
 #' @keywords Profound DB
