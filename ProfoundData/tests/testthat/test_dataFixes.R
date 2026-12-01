@@ -26,6 +26,14 @@ test_that("getData(quality =) filters all MODIS variables with flags (#60)", {
                                           period = c("2000-01-01", "2000-01-03"))), "No values for tmax_degC")
   expect_warning(suppressMessages(getData("CLIMATE_LOCAL", "soro", quality = 0, period = c("2000-01-01", "2000-01-03"))),
                  "No values for tmax_degC")
+  # variables that are empty in the database itself are not reported when only quality is given
+  collectWarnings <- function(expr){ w <- NULL
+    withCallingHandlers(suppressMessages(expr), warning = function(c){ w <<- c(w, conditionMessage(c)); invokeRestart("muffleWarning") })
+    w }
+  expect_false(any(grepl("No values", collectWarnings(getData("SOIL", "soro", quality = 0)))))
+  expect_false(any(grepl("No values", collectWarnings(getData("CLIMATE_LOCAL", "kroof", quality = 0, period = c("2000-01-01", "2000-01-03"))))))
+  w <- collectWarnings(getData("METEOROLOGICAL", "hyytiala", quality = 0, period = c("2005-01-01", "2005-01-10")))
+  expect_true(any(grepl("lwInF_Wm2", w)) && !any(grepl("lwInFMDS_Wm2", w))) # lwInFMDS_Wm2 has no values in this period
 })
 
 test_that("period subsets yearly datasets by year (#61)", {

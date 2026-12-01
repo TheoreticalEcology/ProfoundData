@@ -18,42 +18,6 @@ formatPROFOUND.SOIL <- function(tmp){
   return(result.list)
 }
 
-formatPROFOUND.FLUXNET <- function(tmp){
-  data <- tmp[["query"]]
-  if(!inherits(data, "data.frame")) stop(paste("Error when querying:", tmp[["item"]]), call. = FALSE)
-
-  if (!is.null(tmp[["period"]])){
-    message("Subsetting data to the requested time period")
-    data <- subsetPeriod(data, tmp[["period"]])
-  }
-  data <- data[,colSums(is.na(data))<nrow(data)]
-  return(data)
-}
-formatPROFOUND.CLIMATELOCAL <- function(tmp){
-  data <- tmp[["query"]]
-  if(!inherits(data, "data.frame")) stop(paste("Error when querying:", tmp[["item"]]), call. = FALSE)
-  if (!is.null(tmp[["period"]])){
-    message("Subsetting data to the requested time period")
-    data <- subsetPeriod(data, tmp[["period"]])
-  }
-  data <- data[,colSums(is.na(data))<nrow(data)]
-  return(data)
-}
-
-formatPROFOUND.MODIS <- function(tmp){
-  data <- tmp[["query"]]
-  if(!inherits(data, "data.frame")) stop(paste("Error when querying:", tmp[["item"]]), call. = FALSE)
-
-  if (!is.null(tmp[["period"]])){
-    message("Subsetting data to the requested time period")
-    data <- subsetPeriod(data, tmp[["period"]])
-  }
-  data <- data[,colSums(is.na(data))<nrow(data)]
-  return(data)
-}
-
-
-
 formatPROFOUND.ISIMIPDatasetConditions <- function(tmp){
   if(!inherits(tmp[["query"]], "data.frame")) stop(paste("Error when querying:", tmp[["item"]]), call. = FALSE)
   if(tmp[["collapse"]]){

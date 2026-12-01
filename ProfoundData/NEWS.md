@@ -30,7 +30,7 @@ Minor changes
 - summarizeData() gives an error for values of by that a dataset does not support (by = "total" for TREE, by = "day" except for FLUX); before, it silently returned the yearly summary (#54)
 - getData() and plotData() warn when quality is given for a dataset without quality flags and when a variable has no values left after filtering; the help says which datasets and sites have flags and in which direction they increase (#60)
 - getData() warns that period is ignored for SOIL; getData() and plotData() warn that species is ignored for datasets without species; a period without data gives a warning; site ids given as strings (e.g. "21") work (#61)
-- summarizeData(dataset = "FLUX") no longer returns the standard errors (Se) and joint uncertainties (Jointunc): summed over time, they are not the uncertainty of the summed fluxes. They remain available from getData() (#62)
+- summarizeData(dataset = "FLUX") no longer returns the standard errors (Se) and joint uncertainties (Jointunc), also with mode = "overview": summed over time, they are not the uncertainty of the summed fluxes. They remain available from getData() (#62)
 
 Bugfixes 
 
@@ -40,9 +40,9 @@ Bugfixes
 - plotData() for half-hourly data (FLUX, METEOROLOGICAL, SOILTS, ATMOSPHERICHEATCONDUCTION) computed the daily mean of the last day of the period mostly from values of the first day, and warned that zoo index entries are not unique (#54)
 - plotData() for ISIMIP climate data with several forcing conditions stopped with "Missing date!" when one condition had no data in the period; it now warns and plots the other conditions (#54)
 - summarizeData(mode = "overview") stopped with "replacement has 6 items, need 8" when a variable had no values (air pressure at kroof, solling_beech and solling_spruce); such variables now get NA and obs = 0 (#69)
-- getData(quality = ) did not filter lai (MODIS_MOD15A2), ndvi16 and evi16 (MODIS_MOD13Q1) and the reflectance bands reflB01 to reflB07 (MODIS_MOD09A1, flag refl_qc) (#60)
-- getData() and plotData() ignored period for TREE, STAND and NDEPOSITION_EMEP; yearly datasets are now subset by year, keeping every year that overlaps the period (#61)
-- summarizeData() summed or averaged years that were only partly covered by period (e.g. December alone as an annual precipitation) and summed missing values as 0; such years are now NA with a message, a missing value within a year gives NA, and by = "total" is the mean annual value over the complete years (#62)
+- getData(quality = ) did not filter lai (MODIS_MOD15A2), ndvi16 and evi16 (MODIS_MOD13Q1) and the reflectance bands reflB01 to reflB07 (MODIS_MOD09A1, flag refl_qc), and getData(variables = ) did not return their flags (#60)
+- getData() and plotData() ignored period for TREE, STAND and NDEPOSITION_EMEP, and for CO2_ISIMIP and NDEPOSITION_ISIMIP2B with a warning; yearly datasets are now subset by year, keeping every year that overlaps the period (#61)
+- summarizeData() summed or averaged years that were only partly covered by period (e.g. December alone as an annual precipitation) and summed missing values as 0; such years are now NA with a message, a missing value within a year gives NA, FLUX days with fewer than 48 half-hourly values are NA with by = "day", and by = "total" is the mean annual value over the complete years (#62)
 - getData() examples: site "le_bray" and the comments on collapse corrected (#51)
 - reportDB() wrote intermediate files into the package library (#45)
 - summarizeData(dataset = "FLUX", by = "day") returned missing or wrong dates (day and month swapped) (#46)

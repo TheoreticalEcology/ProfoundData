@@ -33,7 +33,7 @@ Only relevant for ISIMIP datasets.}
 
 \item{species}{a character string providing the species name or species id.}
 
-\item{variables}{a character array holding the variables to be plotted. Default  is all variables.}
+\item{variables}{a character array holding the variables to be returned. Default  is all variables.}
 
 \item{period}{a character vector with the start, or the start and end, of the subset in the format
 "YYYY-MM-DD", e.g. c("2000-01-01", "2005-12-31"). Use NA for an open start or end, e.g. c(NA, "2005-12-31").
@@ -43,7 +43,7 @@ overlaps the period is kept. SOIL has no time dimension; period is ignored with 
 \item{collapse}{a boolean indicating whether the returned data should be a
 single data frame (TRUE) or a list of data frames (FALSE). Relevant when downloading SOIL and ISIMIP datasets.}
 
-\item{quality}{a number indicating the quality threshold to be used. Default is none. See Details.}
+\item{quality}{a number indicating the quality threshold to be used. Default is none. See Details in \code{\link{getData}}.}
 
 \item{decreasing}{a boolean indicating whether the quality threshold should be applied up- or downwards.}
 }
@@ -65,7 +65,7 @@ bily_kriz, collelongo, hyytiala, le_bray and soro); other datasets give a warnin
 The flags point in different directions: in CLIMATE_LOCAL, a flag is the fraction (0 to 1) of measured
 or well gap-filled half-hourly values, so higher is better (use decreasing = FALSE); in the other
 datasets, 0 is the best class (e.g. 0 = measured, 1 = good quality gap-filling; use decreasing = TRUE).
-When variables or quality are given, variables that have no value left are dropped with a warning. Please
+Requested variables without values, and variables that quality filtering leaves without values, are dropped with a warning. Please
 check the metadata of each dataset before using this parameter.
 }
 \note{

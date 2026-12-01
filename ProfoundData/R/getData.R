@@ -10,8 +10,8 @@
 #' @param forcingCondition a character string providing the name of a forcingCondition.
 #' Only relevant for ISIMIP datasets.
 #' @param species a character string providing the species name or species id.
-#' @param variables  a character array holding the variables to be plotted. Default  is all variables.
-#' @param quality a number indicating the quality threshold to be used. Default is none. See Details.
+#' @param variables  a character array holding the variables to be returned. Default  is all variables.
+#' @param quality a number indicating the quality threshold to be used. Default is none. See Details in \code{\link{getData}}.
 #' @param decreasing a boolean indicating whether the quality threshold should be applied up- or downwards.
 #' @param period a character vector with the start, or the start and end, of the subset in the format
 #'  "YYYY-MM-DD", e.g. c("2000-01-01", "2005-12-31"). Use NA for an open start or end, e.g. c(NA, "2005-12-31").
@@ -32,7 +32,7 @@
 #' The flags point in different directions: in CLIMATE_LOCAL, a flag is the fraction (0 to 1) of measured
 #' or well gap-filled half-hourly values, so higher is better (use decreasing = FALSE); in the other
 #' datasets, 0 is the best class (e.g. 0 = measured, 1 = good quality gap-filling; use decreasing = TRUE).
-#' When variables or quality are given, variables that have no value left are dropped with a warning. Please
+#' Requested variables without values, and variables that quality filtering leaves without values, are dropped with a warning. Please
 #' check the metadata of each dataset before using this parameter.
 #' @note To report errors in the package or the data, please use the issue tracker
 #' in the GitHub repository of ProfoundData \url{https://github.com/TheoreticalEcology/ProfoundData}

@@ -31,7 +31,9 @@ Only relevant for ISIMIP datasets.}
 
 \item{by}{a character string indicating how to summarize the data with mode = "data": "year"
 (default) or "total" (mean annual value over the complete years in the data or period). For FLUX, "day" is
-also possible; for TREE, only "year". Other values give an error. Ignored with mode = "overview".}
+also possible; for TREE, only "year". Other values give an error. Ignored with mode = "overview".
+For ISIMIP data with more than one forcing dataset or more than one forcing condition, the summary is
+always by = "total", one row per forcing dataset and forcing condition.}
 
 \item{period}{a character vector with the start, or the start and end, of the subset in the format
 "YYYY-MM-DD", e.g. c("2000-01-01", "2005-12-31"). Use NA for an open start or end, e.g. c(NA, "2005-12-31").
@@ -53,8 +55,6 @@ Data are summarized by years (FLUX also by days). A year counts only if all its 
 and a message names them. Within a year or day, a missing value gives NA.
 With by = "total", the values are the mean annual values over the complete years, and the column year gives
 the range of these years (of all years if none is complete).
-For ISIMIP datasets, the summary is by = "total" per forcing dataset and forcing condition if the data
-comprise more than one forcing dataset or more than one forcing condition.
 }
 \note{
 To report errors in the package or the data, please use the issue tracker

@@ -51,7 +51,7 @@ half-hourly and MODIS data; other datasets are plotted as they are. Other values
 
 \item{automaticPanels}{a boolean indicating whether the function automatically creates panels}
 
-\item{quality}{a number indicating the quality threshold to be used. Default is none. See Details.}
+\item{quality}{a number indicating the quality threshold to be used. Default is none. See Details in \code{\link{getData}}.}
 
 \item{decreasing}{a boolean indicating whether the quality threshold should be applied up- or downwards.}
 }
