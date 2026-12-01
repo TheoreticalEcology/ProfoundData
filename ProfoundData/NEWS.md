@@ -23,6 +23,7 @@ Minor changes
 - writeSim2netCDF() help: comments that are NA or empty are not written to the file (#55)
 - tests of the main functions on a small synthetic database, so that they also run without the PROFOUND database (#55)
 - messages say "Reading data" instead of "Downloading data" and point to browseData() instead of internal functions; dead code and the unused internal function getSiteDescription() removed (#55)
+- browseData() shows the site-specific metadata and data policy of STAND, TREE, SOIL and CLIMATE_LOCAL, which were missing because of wrong site ids in database version 0.3 (#66); their source is shown as NA (#67)
 - plotData(aggregated = "month") and aggregated = "day" now aggregate per month of each year and per date; before, they pooled the values of each calendar month (12 values) and of each day of the month (31 values) across all years. aggregated = "date" now also works for daily and MODIS data, and invalid values give an error (#54)
 - summarizeData() gives an error for values of by that a dataset does not support (by = "total" for TREE, by = "day" except for FLUX); before, it silently returned the yearly summary (#54)
 
@@ -33,6 +34,7 @@ Bugfixes
 - plotData() restores par() for TREE and STAND with several species (#51)
 - plotData() for half-hourly data (FLUX, METEOROLOGICAL, SOILTS, ATMOSPHERICHEATCONDUCTION) computed the daily mean of the last day of the period mostly from values of the first day, and warned that zoo index entries are not unique (#54)
 - plotData() for ISIMIP climate data with several forcing conditions stopped with "Missing date!" when one condition had no data in the period; it now warns and plots the other conditions (#54)
+- summarizeData(mode = "overview") stopped with "replacement has 6 items, need 8" when a variable had no values (air pressure at kroof, solling_beech and solling_spruce); such variables now get NA and obs = 0 (#69)
 - getData() examples: site "le_bray" and the comments on collapse corrected (#51)
 - reportDB() wrote intermediate files into the package library (#45)
 - summarizeData(dataset = "FLUX", by = "day") returned missing or wrong dates (day and month swapped) (#46)

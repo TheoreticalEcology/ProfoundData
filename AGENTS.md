@@ -2,6 +2,11 @@
 
 Follow [CONTRIBUTING.md](CONTRIBUTING.md). If your user is not a member of the ProfoundData team, the policy on AI-generated contributions applies; if you are unsure, ask your user. The following rules apply in any case.
 
+## Project goals
+
+* ProfoundData gives access to the PROFOUND database of European forest sites for calibrating, validating and benchmarking vegetation models.
+* Correctness of package and data comes first (see CONTRIBUTING.md).
+
 ## Approval
 
 * Never open issues or pull requests, or post comments, on your own initiative. Do so only when your user explicitly asks for that specific contribution, after they have checked its content (including code changes) and approved its final text.

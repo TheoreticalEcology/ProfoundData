@@ -78,9 +78,10 @@ the database contents are not yet corrected in the database.
  solling_spruce (CLIMATE_LOCAL), and 0 or below 0.02 on 43 days in 2002 at
  le_bray (CLIMATEFLUXNET, although \code{rad_qc} is 1). Treat these values as
  missing (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/42}).
- \item Site-specific metadata: \code{browseData(dataset = "METADATA_STAND", site = ...)}
- returns no rows (also for TREE, SOIL and partly CLIMATE_LOCAL). Use
- \code{queryDB("SELECT variable, comments FROM METADATA_STAND_SITES_master")} instead.
+ \item Site-specific sources: \code{browseData(dataset = "SOURCE", site = ...)}
+ lists no source for TREE, STAND, SOIL and CLIMATE_LOCAL, and the source in
+ the site-specific metadata and data policy of these datasets is NA
+ (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/66}).
 }
 }
 
