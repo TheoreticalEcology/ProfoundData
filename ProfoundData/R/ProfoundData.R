@@ -64,7 +64,7 @@
 #'  le_bray (CLIMATEFLUXNET, although \code{rad_qc} is 1). Treat these values as
 #'  missing (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/42}).
 #'  \item Site-specific sources: \code{browseData(dataset = "SOURCE", site = ...)}
-#'  lists no source for TREE, STAND, SOIL and CLIMATE_LOCAL, and the source in
+#'  lists no source for TREE, STAND and SOIL, and for CLIMATE_LOCAL at six sites; the source in
 #'  the site-specific metadata and data policy of these datasets is NA
 #'  (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/66}).
 #' }

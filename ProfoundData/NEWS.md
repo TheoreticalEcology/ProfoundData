@@ -13,6 +13,8 @@ Minor changes
 - reportDB() writes to tempdir() by default, returns the path of the report and needs the package pander (#45)
 - requires R >= 3.5.0 (#45)
 - vignettes rebuilt with database version 0.3: published data paper cited, outdated links updated (also those printed from the database tables); their sources in data-raw/ read the database path from PROFOUND_DB (#47)
+- ?ProfoundData lists known problems of the contents of database version 0.3 that are not yet corrected in the database (#40, #42, #66)
+- citation("ProfoundData") names the data licence correctly as CC Attribution-NonCommercial 4.0 (was "CC Attribution 4.0")
 - writeSim2netCDF() has no default for folder (was "ISI-MIP" in the working directory); calls without folder now fail (#51)
 - getData(), plotData() and summarizeData() report the reason when a query cannot be parsed (e.g. an invalid site) instead of "Could not parse the query" (#51)
 - setDB() checks that the file is a PROFOUND database (tables OVERVIEW and SITES), says whether the path is not a single string, does not exist or is a folder, accepts any file name and stores the absolute path; without a path it opens a file dialog only in interactive sessions (#53)
