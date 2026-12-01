@@ -16,7 +16,7 @@ getPolicy <- function(dataset, site = NULL){
     if (!getDatasets(dataset) || !site ){stop("Invalid dataset and/or site", call. = FALSE)}
     if(!checkAvailable(dataset, site)){stop("site specific policy is not available", call. = FALSE)}
     dataset_site <- paste(dataset, site, sep="_")
-    table <- dbCall(RSQLite::dbGetQuery, paste("SELECT * FROM ", dataset_site, sep = ""))
+    table <- readSiteView(dataset_site, site)
   }
   return(table)
 }

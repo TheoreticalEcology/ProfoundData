@@ -23,6 +23,7 @@ Minor changes
 - writeSim2netCDF() help: comments that are NA or empty are not written to the file (#55)
 - tests of the main functions on a small synthetic database, so that they also run without the PROFOUND database (#55)
 - messages say "Reading data" instead of "Downloading data" and point to browseData() instead of internal functions; dead code and the unused internal function getSiteDescription() removed (#55)
+- browseData() shows the site-specific metadata and data policy of STAND, TREE, SOIL and CLIMATE_LOCAL, which were missing because of wrong site ids in database version 0.3 (#66); their source is shown as NA (#67)
 - plotData(aggregated = "month") and aggregated = "day" now aggregate per month of each year and per date; before, they pooled the values of each calendar month (12 values) and of each day of the month (31 values) across all years. aggregated = "date" now also works for daily and MODIS data, and invalid values give an error (#54)
 - summarizeData() gives an error for values of by that a dataset does not support (by = "total" for TREE, by = "day" except for FLUX); before, it silently returned the yearly summary (#54)
 
