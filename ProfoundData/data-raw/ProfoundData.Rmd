@@ -63,7 +63,7 @@ The argument location gives an existing folder for the database. If it is not gi
 
 ## Database connection
 
-For using a locally stored database with the ProfoundData package, the first step is to call *setDB*. The function requires a **valid absolute path to the PROFOUND database**. 
+For using a locally stored database with the ProfoundData package, the first step is to call *setDB* with the path to the database file. The function checks that the file is a PROFOUND database and stores its absolute path; the database is only read, never changed.
 
 ```{r, eval = T}
 myDB <- Sys.getenv("PROFOUND_DB", "ProfoundData.sqlite") # path to your local copy of the database
@@ -72,7 +72,7 @@ setDB(myDB)
 
 To check the database connection you can use *getDB*, which returns the database path and also informs about the database version.
 
-```{r, eval = T}
+```{r, eval = T, results = "hide"}
 getDB()
 ```
 
@@ -478,13 +478,13 @@ plotData("FLUX", "soro", period = c("2011-01-01","2012-12-31"),
 
 ### aggregate
 
-You can also aggregate data by defining *aggregate* and *FUN*. The data can be aggregated by day, month, year or date, and any statistic is supported, e.g. median.
+You can also aggregate data by defining *aggregated* and *FUN*. The data can be aggregated by date (or day), month (one value per month of each year) or year, and any statistic is supported, e.g. median.
 
 ```{r, fig.width=6, fig.height=4, warning = F,echo=T, results="hide", message= F}
 plotData(dataset = "CLIMATE_ISIMIP2B", site ="soro",
          forcingDataset= "GFDLESM2M", forcingCondition="rcp2p6", 
-         variables = "tmax_degC", period = c("2020-01-01", "2022-01-01"),
-         aggregate = "month", FUN =median, automaticPanels = FALSE)
+         variables = "tmax_degC", period = c("2020-01-01", "2021-12-31"),
+         aggregated = "month", FUN =median, automaticPanels = FALSE)
 
 ```
 
@@ -537,7 +537,20 @@ reportDB(outDir = tempdir())
 
 Please note that creating the report might take several minutes.
 
-# Using the database via sql 
+# The writeSim2netCDF function
+
+Simulation results of forest models can be written to netCDF files following the ISIMIP2 protocol with *writeSim2netCDF*. The data frame contains the results for one location: the columns lon, lat and time, followed by one column per output variable, named as in the protocol (e.g. dbh_total or cwood_fasy). One file per output variable is written into folder, which has no default. The function returns TRUE if a file was written for every output variable; otherwise it returns FALSE with a message and removes the files written so far.
+
+```{r, eval = T, message = F}
+df <- data.frame(lon = 11.6, lat = 55.5, time = 2001:2005,
+                 dbh_total = c(20, 21, 22.5, 23, 24.1),
+                 nee_total = c(-0.8, -1.2, -1.0, -0.6, -1.0) * 1e-8)
+writeSim2netCDF(df = df, comment1 = NA, comment2 = NA, institution = "PIK",
+                contact = "isi-mip@pik-potsdam.de", modelname = "formind", GCM = "hadgem",
+                RCP = "rcp85", ses = "nat", ss = "co2const", region = "soro", folder = tempdir())
+```
+
+# Using the database via sql
 
 To access the database you can use an SQLite database explorer such as [SQLiteStudio](https://letos.org/) (now called Letos). Such software allows to visualize and download data through an interface, as well as writing SQL statements. Further information on SQLite characteristics can be found on the [SQLite website](https://www.sqlite.org/lang.html). Besides, there are plenty of resources about using SQL like [this one](https://www.w3schools.com/sql/default.asp) 
 

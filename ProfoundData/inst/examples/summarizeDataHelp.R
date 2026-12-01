@@ -1,5 +1,5 @@
 # example requires that a sql DB is registered via setDB(dbfile)
-# when run without a registered DB, you will get a file query (depending on OS)
+# without a registered DB (see setDB()), the functions stop with an error
 
 \dontrun{
 # Summarize by years
@@ -16,8 +16,6 @@ data <-summarizeData(dataset ="CLIMATE_ISIMIP2B", site ="soro",
 
 
 # Summarize total period
-data <-summarizeData(dataset =  "TREE", site = "bily_kriz", by = "total",
-                     mode = "data")
 data <-summarizeData(dataset =  "CLIMATE_LOCAL", site = "bily_kriz", by = "total",
                      mode = "data")
 
