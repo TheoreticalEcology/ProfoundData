@@ -33,6 +33,7 @@ Bugfixes
 - plotData() restores par() for TREE and STAND with several species (#51)
 - plotData() for half-hourly data (FLUX, METEOROLOGICAL, SOILTS, ATMOSPHERICHEATCONDUCTION) computed the daily mean of the last day of the period mostly from values of the first day, and warned that zoo index entries are not unique (#54)
 - plotData() for ISIMIP climate data with several forcing conditions stopped with "Missing date!" when one condition had no data in the period; it now warns and plots the other conditions (#54)
+- summarizeData(mode = "overview") stopped with "replacement has 6 items, need 8" when a variable had no values (air pressure at kroof, solling_beech and solling_spruce); such variables now get NA and obs = 0 (#69)
 - getData() examples: site "le_bray" and the comments on collapse corrected (#51)
 - reportDB() wrote intermediate files into the package library (#45)
 - summarizeData(dataset = "FLUX", by = "day") returned missing or wrong dates (day and month swapped) (#46)

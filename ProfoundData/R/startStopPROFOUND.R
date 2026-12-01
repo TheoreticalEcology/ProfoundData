@@ -1,3 +1,12 @@
+# first, last, min, max and mean of the non-missing values of x, years of the first
+# and last value and their number; NA and 0 if x has no values (fixes #69)
+startStopRow <- function(x, year){
+  year <- year[!is.na(x)]
+  x <- x[!is.na(x)]
+  if (length(x) == 0) return(c(rep(NA, 7), 0))
+  c(x[1], x[length(x)], min(x), max(x), mean(x), year[1], year[length(year)], length(x))
+}
+
 startStopPROFOUND.YEARLY <- function(data){
   data$record_id <- NULL
   columnsNot <- c("site", "site_id")
@@ -13,12 +22,7 @@ startStopPROFOUND.YEARLY <- function(data){
   collector$site_id <- unique(data$site_id)
 
   for (j in 1:length(columnsYes)){
-      tmp <- data[!is.na(data[[columnsYes[j]]]), ]
-      collector[columnsYes[j], 4:ncol(collector) ] <- c(tmp[[columnsYes[j]]][1],tmp[[columnsYes[j]]][nrow(tmp)],
-                                                        min(tmp[[columnsYes[j]]], na.rm = TRUE),
-                                                        max(tmp[[columnsYes[j]]], na.rm = TRUE),
-                                                        mean(tmp[[columnsYes[j]]], na.rm = TRUE),
-                                                        tmp[["year"]][1], tmp[["year"]][nrow(tmp)], nrow(tmp))
+      collector[columnsYes[j], 4:ncol(collector) ] <- startStopRow(data[[columnsYes[j]]], data[["year"]])
   }
 
   rownames(collector) <- NULL
@@ -54,12 +58,7 @@ startStopPROFOUND.ISIMIP <- function(data){
             df <- data[data$forcingDataset == forcingDataset[i] & data$forcingCondition == forcingCondition[j], ]
             df <- summarizePROFOUND.CLIMATE(df, by = "year")
             for (k in 1:length(columnsYes)){
-              tmp <- df[!is.na(df[[columnsYes[k]]]), ]
-              collector[columnsYes[k], 6:ncol(collector) ] <- c(tmp[[columnsYes[k]]][1],tmp[[columnsYes[k]]][nrow(tmp)],
-                                                                min(tmp[[columnsYes[k]]], na.rm = TRUE),
-                                                                max(tmp[[columnsYes[k]]], na.rm = TRUE),
-                                                                mean(tmp[[columnsYes[k]]], na.rm = TRUE),
-                                                                tmp[["year"]][1], tmp[["year"]][nrow(tmp)], nrow(tmp))
+              collector[columnsYes[k], 6:ncol(collector) ] <- startStopRow(df[[columnsYes[k]]], df[["year"]])
             }
             rownames(collector) <- NULL
             collectorHolder[[index]] <- collector
@@ -88,12 +87,7 @@ startStopPROFOUND.ISIMIP <- function(data){
         df <- data[data$forcingDataset == forcingDataset[i], ]
         df <- summarizePROFOUND.CLIMATE(df, by = "year")
         for (k in 1:length(columnsYes)){
-          tmp <- df[!is.na(df[[columnsYes[k]]]), ]
-          collector[columnsYes[k], 5:ncol(collector) ] <- c(tmp[[columnsYes[k]]][1],tmp[[columnsYes[k]]][nrow(tmp)],
-                                                            min(tmp[[columnsYes[k]]], na.rm = TRUE),
-                                                            max(tmp[[columnsYes[k]]], na.rm = TRUE),
-                                                            mean(tmp[[columnsYes[k]]], na.rm = TRUE),
-                                                            tmp[["year"]][1], tmp[["year"]][nrow(tmp)], nrow(tmp))
+          collector[columnsYes[k], 5:ncol(collector) ] <- startStopRow(df[[columnsYes[k]]], df[["year"]])
         }
         rownames(collector) <- NULL
         collectorHolder[[index]] <- collector
@@ -136,12 +130,7 @@ startStopPROFOUND.STAND <- function(data){
     collector$site_id <- site_id
 
     for (j in 1:length(columnsYes)){
-      tmp <- dummy[!is.na(dummy[[columnsYes[j]]]), ]
-      collector[columnsYes[j], 6:ncol(collector) ] <- c(tmp[[columnsYes[j]]][1],tmp[[columnsYes[j]]][nrow(tmp)],
-                                                        min(tmp[[columnsYes[j]]], na.rm = TRUE),
-                                                        max(tmp[[columnsYes[j]]], na.rm = TRUE),
-                                                        mean(tmp[[columnsYes[j]]], na.rm = TRUE),
-                                                        tmp[["year"]][1], tmp[["year"]][nrow(tmp)], nrow(tmp))
+      collector[columnsYes[j], 6:ncol(collector) ] <- startStopRow(dummy[[columnsYes[j]]], dummy[["year"]])
     }
     all[[i]] <- collector
   }
