@@ -2,39 +2,23 @@
 #
 # @description  A function that performs a subset on data based on a give period
 # @param data dataframe, data to be subset
-# @param period array, either start of the subset or start and end.
-# @return dataframe or list of dataframes
+# @param period Date vector (from checkArgs()), either start or start and end; NA for an open start or end.
+# @return dataframe
+# @details Data without a date column are subset by year: every year that overlaps the period is kept (#61).
 # @keywords ProfoundData
 # @author Ramiro Silveyra Gonzalez
 subsetPeriod <- function(data, period){
-  if(!"date" %in% names(data)){
-    warning("This data cant be subset: no date column", call. = FALSE)
+  if (length(period) == 1) period[2] <- NA
+  if (!anyNA(period)) period <- sort(period)
+  if ("date" %in% names(data)){
+    time <- as.Date(data$date, format = "%Y-%m-%d")
+  }else if ("year" %in% names(data)){
+    time <- data$year
+    period <- as.numeric(format(period, "%Y"))
   }else{
-    if (all(is.na(period)))stop("Invalid period", call. = FALSE)
-    data$DateSubset <- as.Date(data$date, format = "%Y-%m-%d")
-    # perfom subset
-    if (length(period) ==1){
-      #period <- as.Date(period,format = "%Y-%m-%d" )
-     # message("Processing a subset the time series")
-      data <- subset(data, DateSubset >= period[1])
-    }else if (length(period)==2){
-      if(any(is.na(period))){
-        if (which(is.na(period))==1){
-          data <- subset(data, DateSubset <= period[2])
-        }else if (which(is.na(period))==2){
-          data <- subset(data, DateSubset >= period[1])
-        }else{
-          warning("Bug!", call. = FALSE)
-        }
-      }else{
-        period <- period[order(period)]
-        #period[1] <- as.Date(period[1],format = "%Y-%m-%d" )
-        #period[2] <- as.Date(period[2],format = "%Y-%m-%d" )
-        message ("Processing a subset of the time series")
-        data <- subset(data, DateSubset >= period[1] &  DateSubset  <= period[2] )
-      }
-    }
-    data$DateSubset <- NULL
+    warning("period is ignored: the data have no date or year column", call. = FALSE)
+    return(data)
   }
-  return(data)
+  keep <- (is.na(period[1]) | time >= period[1]) & (is.na(period[2]) | time <= period[2])
+  return(data[which(keep), , drop = FALSE])
 }

@@ -11,10 +11,7 @@
 #' Only relevant for ISIMIP datasets.
 #' @param species a character string providing the species name or species id.
 #' @param variables a character array holding the variables to be plotted. Default  is all variables.
-#' @param quality a number indicating the quality threshold to be used. Default is none.
-#' @param decreasing a boolean indicating whether the quality threshold should be applied up- or downwards
-#' @param period a character array with either start or start and end of the subset.
-#'  It must have the format "YYYY-MM-DD", or c("YYYY-MM-DD", "YYYY-MM-DD").
+#' @inheritParams getData
 #' @param aggregated a character string indicating how data are aggregated for display:
 #' NULL (default, no aggregation; half-hourly data are shown as daily means with na.rm = TRUE), "date" or "day" (one value
 #' per date), "month" (one value per month of each year) or "year" (one value per year). Used for daily,

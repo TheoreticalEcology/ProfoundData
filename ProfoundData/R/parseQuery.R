@@ -28,6 +28,8 @@ parseQuery <- function(dataset, site, forcingDataset = NULL,
       species <- getTreeSpecies(species)
       dataset <- paste(dataset, species, sep = "_")
     }
+  }else if (!is.null(species)){
+    warning("species is ignored for ", dataset, call. = FALSE) # #61
   }
   message("Checking dataset")
   # create the item.dataset

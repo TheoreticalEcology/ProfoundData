@@ -19,7 +19,7 @@ getsites <- function(site = NULL){
 #      sites <- table[table$site2==site,]$site_id
 #      sites <-  sites[!is.na(sites)]
     }else if (site %in% table[["site_id"]]){
-      sites <- site
+      sites <- table$site_id[match(site, table$site_id)] # also for an id given as string, e.g. "21" (#61)
     }else{
       sites <- 0
     }
