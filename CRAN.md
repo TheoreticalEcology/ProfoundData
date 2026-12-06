@@ -16,9 +16,12 @@ This release was tested without apparent problems under:
 
 * local Windows 11, R 4.6.2
 * GitHub Actions - Windows / macOS / Ubuntu (release), Windows / Ubuntu (devel), Ubuntu (oldrel-1)
-* http://win-builder.r-project.org/ - TODO: devel / release / oldrelease
+* https://win-builder.r-project.org/ - devel / release / oldrelease
 
-The only NOTE is the CRAN incoming feasibility NOTE (new submission, package was archived on CRAN).
+The only NOTE is the CRAN incoming feasibility NOTE (new submission, package was archived on CRAN). It also lists:
+
+* Possibly misspelled words in DESCRIPTION: "Reyer", "et", "al" are part of the reference "Reyer et al. 2020".
+* (oldrelease only) Four URLs in the prebuilt vignettes returned status 403 (earthdata.nasa.gov, w3schools.com). They open normally in a browser; the sites block automated requests.
 
 
 # Version 0.2.1
