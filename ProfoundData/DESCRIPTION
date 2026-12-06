@@ -8,7 +8,7 @@ Authors@R: c(person("Ramiro", "Silveyra Gonzalez",  email = "rasilgon@gmail.com"
             person("Florian", "Hartig", email = "florian.hartig@biologie.uni-regensburg.de", role = c("aut", "cre"), comment=c(ORCID="0000-0002-6255-9059")),
             person("Friedrich", "Bohn", email = "friedrich.bohn@ufz.de", role = c("ctb"))
             )
-Description: Provides an R interface for the PROFOUND database (Reyer et al. 2020)
+Description: Provides an R interface for the PROFOUND database described in Reyer et al. (2020)
     <doi:10.5880/PIK.2020.006>. The PROFOUND database contains a wide range of data to evaluate
     vegetation models and simulate climate impacts at the forest stand scale. It includes 9 forest sites
     across Europe, and provides for them a site description as well as soil, climate, CO2, nitrogen

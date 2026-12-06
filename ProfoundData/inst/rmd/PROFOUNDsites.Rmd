@@ -13,7 +13,7 @@ params:
   
 
 ```{r global_options, include=FALSE}
-knitr::opts_chunk$set(fig.width=10, fig.height=10, warning=FALSE, cache = F)
+knitr::opts_chunk$set(fig.width=10, fig.height=10, warning=FALSE, cache = FALSE)
 ```
 
 
