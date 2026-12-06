@@ -82,6 +82,21 @@ the database contents are not yet corrected in the database.
  lists no source for TREE, STAND and SOIL, and for CLIMATE_LOCAL at six sites; the source in
  the site-specific metadata and data policy of these datasets is NA
  (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/66}).
+ \item SOILTS: the soil water content columns \code{swcFMDS1_degC} to
+ \code{swcFMDS5_degC} are in percent, not degrees Celsius. MODIS and
+ MODIS_MOD15A2: \code{fpar_percent} is a fraction between 0 and 1
+ (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/65}).
+ \item FLUX, hyytiala 2007 and le_bray 2002: the daytime-partitioned
+ \code{gppDt*} columns are 0 and the \code{recoDt*} columns are constant for the
+ whole year. Treat these values as missing
+ (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/70}).
+ \item CLIMATE_LOCAL: \code{tmax_degC} is above 40 at bily_kriz on three days
+ in August and September 2002 (also in METEOROLOGICAL), and
+ \code{relhum_percent} is 0 at hyytiala on 1996-05-17
+ (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/71}).
+ \item SOIL: at kroof, the depths of the deepest layer are stored as text
+ (">120") and returned as 0; at le_bray, \code{cSigma_kgm2} is returned as
+ text (\url{https://github.com/TheoreticalEcology/ProfoundData/issues/72}).
 }
 }
 

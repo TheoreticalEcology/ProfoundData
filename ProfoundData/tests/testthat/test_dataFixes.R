@@ -22,10 +22,14 @@ test_that("getData(quality =) filters all MODIS variables with flags (#60)", {
   expect_true("lai_qc" %in% names(suppressMessages(getData("MODIS", "soro", variables = "lai"))))
   # datasets without flags and requested variables without values left give a warning
   expect_warning(suppressMessages(getData("TREE", "soro", quality = 0)), "no quality flags")
-  expect_warning(suppressMessages(getData("CLIMATE_LOCAL", "soro", variables = "tmax_degC", quality = 0,
+  expect_warning(suppressMessages(getData("CLIMATE_LOCAL", "soro", variables = "tmax_degC", quality = 0, decreasing = TRUE,
                                           period = c("2000-01-01", "2000-01-03"))), "No values for tmax_degC")
-  expect_warning(suppressMessages(getData("CLIMATE_LOCAL", "soro", quality = 0, period = c("2000-01-01", "2000-01-03"))),
-                 "No values for tmax_degC")
+  expect_warning(suppressMessages(getData("CLIMATE_LOCAL", "soro", quality = 0, decreasing = TRUE, period = c("2000-01-01", "2000-01-03"))),
+                 "increase with quality")
+  # the default direction keeps the good values of CLIMATE_LOCAL (flags increase with quality)
+  x <- suppressMessages(getData("CLIMATE_LOCAL", "hyytiala", variables = "tmax_degC", quality = 0.5))
+  expect_true(all(x$tmax_qc[!is.na(x$tmax_degC)] >= 0.5))
+  expect_gt(sum(!is.na(x$tmax_degC)), 6000)
   # variables that are empty in the database itself are not reported when only quality is given
   collectWarnings <- function(expr){ w <- NULL
     withCallingHandlers(suppressMessages(expr), warning = function(c){ w <<- c(w, conditionMessage(c)); invokeRestart("muffleWarning") })

@@ -10,15 +10,15 @@ meanSquaredDiameter <- function(dbh){
   if(length(dbh[!is.na(dbh)])==0){
     dq_cm <- NA
   }else{
-    dq_cm <- sqrt(sum(dbh**2, na.rm = T)/length(dbh[!is.na(dbh)]))
+    dq_cm <- sqrt(sum(dbh**2, na.rm = TRUE)/length(dbh[!is.na(dbh)]))
   }
   return(dq_cm)
 }
 
 LoreysMeanDBH <- function(dbh){
   ba_cm2 <- sapply(dbh, function(x){pi * (x/2)**2})
-  dbh_cm <- sum((ba_cm2 * dbh), na.rm = T)/sum(ba_cm2, na.rm = T)
-  #height_m <- sqrt(sum(height**2, na.rm = T)/length(height[!is.na(height)]))
+  dbh_cm <- sum((ba_cm2 * dbh), na.rm = TRUE)/sum(ba_cm2, na.rm = TRUE)
+  #height_m <- sqrt(sum(height**2, na.rm = TRUE)/length(height[!is.na(height)]))
   return(dbh_cm)
 }
 
@@ -29,8 +29,8 @@ LoreysMeanHeight <- function(height, dbh){
     ba_m2 <- sapply(dbh/100, function(x){pi * (x/2)**2})
     ba_m2 <- ba_m2[!is.na(height)]
     height <- height[!is.na(height)]
-    height_m <- sum((ba_m2 * height), na.rm = T)/sum(ba_m2, na.rm = T)
-    #height_m <- sqrt(sum(height**2, na.rm = T)/length(height[!is.na(height)]))
+    height_m <- sum((ba_m2 * height), na.rm = TRUE)/sum(ba_m2, na.rm = TRUE)
+    #height_m <- sqrt(sum(height**2, na.rm = TRUE)/length(height[!is.na(height)]))
   }
   return(height_m)
 }
@@ -42,7 +42,7 @@ standBA <- function(dbh, plotSize){
   }else{
     ba_m2 <- sapply(dbh/100, function(x){pi * (x/2)**2})
     A_ha <-  unique(plotSize)* (1/10000)
-    ba_m2ha <- sum(ba_m2, na.rm = T) / A_ha
+    ba_m2ha <- sum(ba_m2, na.rm = TRUE) / A_ha
   }
   return(ba_m2ha)
 }

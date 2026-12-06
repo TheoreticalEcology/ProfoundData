@@ -13,7 +13,7 @@ Minor changes
 - reportDB() writes to tempdir() by default, returns the path of the report and needs the package pander (#45)
 - requires R >= 3.5.0 (#45)
 - vignettes rebuilt with database version 0.3: published data paper cited, outdated links updated (also those printed from the database tables); their sources in data-raw/ read the database path from PROFOUND_DB (#47)
-- ?ProfoundData lists known problems of the contents of database version 0.3 that are not yet corrected in the database (#40, #42, #66)
+- ?ProfoundData lists known problems of the contents of database version 0.3 that are not yet corrected in the database (#40, #42, #65, #66, #70, #71, #72)
 - citation("ProfoundData") names the data licence correctly as CC Attribution-NonCommercial 4.0 (was "CC Attribution 4.0")
 - writeSim2netCDF() has no default for folder (was "ISI-MIP" in the working directory); calls without folder now fail (#51)
 - getData(), plotData() and summarizeData() report the reason when a query cannot be parsed (e.g. an invalid site) instead of "Could not parse the query" (#51)
@@ -31,9 +31,14 @@ Minor changes
 - getData() and plotData() warn when quality is given for a dataset without quality flags and when a variable has no values left after filtering; the help says which datasets and sites have flags and in which direction they increase (#60)
 - getData() warns that period is ignored for SOIL; getData() and plotData() warn that species is ignored for datasets without species; a period without data gives a warning; site ids given as strings (e.g. "21") work (#61)
 - summarizeData(dataset = "FLUX") no longer returns the standard errors (Se) and joint uncertainties (Jointunc), also with mode = "overview": summed over time, they are not the uncertainty of the summed fluxes. They remain available from getData() (#62)
+- TRUE and FALSE instead of T and F in code and tests
+- PROFOUNDdatabase vignette: the saturation vapour pressure for relative humidity is the mean of es(tmax) and es(tmin), as used in the database (was given as half their difference) (#63)
 
 Bugfixes 
 
+- getData(quality = ) and plotData(quality = ) kept the worst values of CLIMATE_LOCAL by default, whose flags increase with quality; the new default decreasing = NULL uses the direction of the dataset (FALSE for CLIMATE_LOCAL, TRUE otherwise); explicitly given values of decreasing work as before
+- getData() and plotData() accepted any value of quality: quality = "good" was ignored and quality = c(0, 1) alternated between both thresholds over the rows; quality must now be a single number and decreasing TRUE or FALSE
+- writeSim2netCDF() rejected the species codes pipi (Pinus pinaster, the species at le_bray), bepu, soau, psme, qupu, abal and c3gr, the disturbance codes fi, wi, ins, dr, graz and dis, and the variable name intercep of the ISIMIP2b forest protocol (intercept still works), and named harvstemno "by natural management"; file names, time axis and attributes still differ from the protocol (#68)
 - corrected flux unit conversion error in summarizeData() (see commit 3dfa079142654780a9bb74da8cca3754bf0c4f26)
 - downloadDatabase(): wrong unzip path, 60 s timeout and dependence on an external unzip program (#45)
 - plotData() restores par() for TREE and STAND with several species (#51)

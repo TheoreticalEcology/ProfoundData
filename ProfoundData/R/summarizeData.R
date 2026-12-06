@@ -70,7 +70,7 @@ summarizeData <- function(dataset, site, location=NULL, forcingDataset = NULL,
 
 
   tmp <- parseQuery(dataset=dataset, site=site, forcingDataset = forcingDataset,
-                        forcingCondition = forcingCondition,collapse = T, period = period)
+                        forcingCondition = forcingCondition,collapse = TRUE, period = period)
   # get Data
   if (tmp[["dataset"]] == "SITES")  stop("Can't summarize SITES")
   if (mode == "data" && (tmp[["dataset"]] %in% c("CLIMATE_LOCAL", "TREE", "FLUX") || grepl("CLIMATE_ISIMIP", tmp[["dataset"]]))){
@@ -78,7 +78,7 @@ summarizeData <- function(dataset, site, location=NULL, forcingDataset = NULL,
     if (!by %in% allowedBy) stop(paste0("by = \"", by, "\" is not available for ", dataset,
                                         ". Possible values: ", paste(allowedBy, collapse = ", ")), call. = FALSE)
   }
-  tmp <- try(fetchQuery(tmp), F)
+  tmp <- try(fetchQuery(tmp), FALSE)
   if ('try-error' %in% class(tmp))    stop("Could not fetch the query")
   data <- formatData(tmp)
 

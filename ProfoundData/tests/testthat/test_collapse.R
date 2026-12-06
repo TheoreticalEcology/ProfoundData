@@ -27,7 +27,7 @@ test_that("No collapse works", {
   suppressMessages(sites <- browseData(dataset = dataset))
   site <- sample(sites$site, 1)
 #    cat(site); cat(", ")
-  suppressMessages(tmp <- getData(dataset, site =site, collapse = F))
+  suppressMessages(tmp <- getData(dataset, site =site, collapse = FALSE))
       #runtests
   testNoCollapse(tmp)
 
@@ -45,7 +45,7 @@ test_that("Collapse works", {
   suppressMessages(sites <- browseData(dataset = dataset))
   site <- sample(sites$site, 1)
 #      cat(site); cat(", ")
-  suppressMessages(tmp <- getData(dataset, site =site, collapse = T))
+  suppressMessages(tmp <- getData(dataset, site =site, collapse = TRUE))
       #runtests
   testCollapse(tmp)
 })

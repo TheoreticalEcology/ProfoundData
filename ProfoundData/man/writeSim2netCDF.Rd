@@ -24,7 +24,7 @@ writeSim2netCDF(
 \item{df}{A data.frame containing in the first three columns longitude latitude
 and time. These columns are followed by columns containing the output variables.
  The columns have to be named with the output variable name as required by the 2B
- protocol. See table 21.}
+ protocol (see Details).}
 
 \item{comment1}{Optional comment regarding your simulation: one string for all
 files or one per output variable}
@@ -68,8 +68,10 @@ This function transforms simulation results into netCDF files following the ISIM
 \details{
 The function transforms your simulation output data frame into several netCDF
 -files and writes them into the indicated folder using the naming convention of
- the ISIMIP2(B)-protocol (https://www.isimip.org/protocol/). Units and long names
- of variables (table 21) will be created automatically.
+ the ISIMIP2(B)-protocol (\url{https://www.isimip.org/protocol/}). Units and long names
+ of variables will be created automatically. Variable names and species,
+ disturbance and dbh-class codes follow Tables 37 and 38 of the ISIMIP2b
+ protocol for regional forests (version of 31 January 2021).
 }
 \examples{
 # Produce sample data 
@@ -82,6 +84,8 @@ df <- data.frame(lon = rep(30, 10),
                  cwood_fasy = seq(40, 85, 5))
 
 # Convert multi-variable data.frame into single-variable netCDFs using ISIMIP naming conventions
+folder <- file.path(tempdir(), "ISIMIP")
+dir.create(folder)
 writeSim2netCDF(df = df,
                 comment1 = NA,
                 comment2 = NA,
@@ -93,7 +97,9 @@ writeSim2netCDF(df = df,
                 ses = "nat",
                 ss = "co2const",
                 region = "Kroof",
-                folder = tempdir())
+                folder = folder)
+list.files(folder)
+unlink(folder, recursive = TRUE)
 }
 \author{
 Friedrich J. Bohn

@@ -12,7 +12,7 @@
 #' @param species a character string providing the species name or species id.
 #' @param variables  a character array holding the variables to be returned. Default  is all variables.
 #' @param quality a number indicating the quality threshold to be used. Default is none. See Details in \code{\link{getData}}.
-#' @param decreasing a boolean indicating whether the quality threshold should be applied up- or downwards.
+#' @param decreasing a boolean indicating whether the quality threshold should be applied up- or downwards. The default (NULL) uses the direction of the dataset's flags: FALSE for CLIMATE_LOCAL, TRUE otherwise (see Details).
 #' @param period a character vector with the start, or the start and end, of the subset in the format
 #'  "YYYY-MM-DD", e.g. c("2000-01-01", "2005-12-31"). Use NA for an open start or end, e.g. c(NA, "2005-12-31").
 #'  Datasets with yearly values (TREE, STAND, NDEPOSITION, CO2_ISIMIP) are subset by year: every year that
@@ -30,8 +30,9 @@
 #' (refl_qc applies to the seven bands reflB01 to reflB07) and CLIMATE_LOCAL (only at the sites
 #' bily_kriz, collelongo, hyytiala, le_bray and soro); other datasets give a warning.
 #' The flags point in different directions: in CLIMATE_LOCAL, a flag is the fraction (0 to 1) of measured
-#' or well gap-filled half-hourly values, so higher is better (use decreasing = FALSE); in the other
-#' datasets, 0 is the best class (e.g. 0 = measured, 1 = good quality gap-filling; use decreasing = TRUE).
+#' or well gap-filled half-hourly values, so higher is better (decreasing = FALSE); in the other
+#' datasets, 0 is the best class (e.g. 0 = measured, 1 = good quality gap-filling; decreasing = TRUE).
+#' By default, decreasing is set to this direction.
 #' Requested variables without values, and variables that quality filtering leaves without values, are dropped with a warning. Please
 #' check the metadata of each dataset before using this parameter.
 #' @note To report errors in the package or the data, please use the issue tracker
@@ -41,7 +42,7 @@
 getData <- function(dataset, site = NULL, location = NULL, forcingDataset = NULL,
                     forcingCondition = NULL, species = NULL, variables = NULL,
                     period = NULL, collapse = TRUE,
-                    quality = NULL,  decreasing = TRUE){
+                    quality = NULL,  decreasing = NULL){
   if (!is.null(location)) {
     warning("Argument location is deprecated.\nPlease use site instead.",
             call. = FALSE)
@@ -53,7 +54,7 @@ getData <- function(dataset, site = NULL, location = NULL, forcingDataset = NULL
                         variables = variables, period = period, collapse = collapse,
                         quality = quality , decreasing = decreasing)
   message(paste("Reading data from" , tmp[["dataset"]], "for the site", site,  sep = " "))
-  tmp <- try(fetchQuery(tmp), F)
+  tmp <- try(fetchQuery(tmp), FALSE)
   if ('try-error' %in% class(tmp)){
     stop("Could not fetch the query")
   }

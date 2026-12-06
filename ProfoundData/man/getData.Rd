@@ -15,7 +15,7 @@ getData(
   period = NULL,
   collapse = TRUE,
   quality = NULL,
-  decreasing = TRUE
+  decreasing = NULL
 )
 }
 \arguments{
@@ -45,7 +45,7 @@ single data frame (TRUE) or a list of data frames (FALSE). Relevant when downloa
 
 \item{quality}{a number indicating the quality threshold to be used. Default is none. See Details in \code{\link{getData}}.}
 
-\item{decreasing}{a boolean indicating whether the quality threshold should be applied up- or downwards.}
+\item{decreasing}{a boolean indicating whether the quality threshold should be applied up- or downwards. The default (NULL) uses the direction of the dataset's flags: FALSE for CLIMATE_LOCAL, TRUE otherwise (see Details).}
 }
 \value{
 a data frame or a list of data frames, depending on collapse.
@@ -63,8 +63,9 @@ ATMOSPHERICHEATCONDUCTION, SOILTS, FLUX (only neeCutRef and neeVutRef), METEOROL
 (refl_qc applies to the seven bands reflB01 to reflB07) and CLIMATE_LOCAL (only at the sites
 bily_kriz, collelongo, hyytiala, le_bray and soro); other datasets give a warning.
 The flags point in different directions: in CLIMATE_LOCAL, a flag is the fraction (0 to 1) of measured
-or well gap-filled half-hourly values, so higher is better (use decreasing = FALSE); in the other
-datasets, 0 is the best class (e.g. 0 = measured, 1 = good quality gap-filling; use decreasing = TRUE).
+or well gap-filled half-hourly values, so higher is better (decreasing = FALSE); in the other
+datasets, 0 is the best class (e.g. 0 = measured, 1 = good quality gap-filling; decreasing = TRUE).
+By default, decreasing is set to this direction.
 Requested variables without values, and variables that quality filtering leaves without values, are dropped with a warning. Please
 check the metadata of each dataset before using this parameter.
 }

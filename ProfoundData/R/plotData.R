@@ -30,7 +30,7 @@
 #' @example /inst/examples/plotDataHelp.R
 plotData <- function(dataset, site, location=NULL,forcingDataset = NULL,
                      forcingCondition = NULL, species = NULL, variables = NULL, period = NULL,
-                     aggregated = NULL, FUN = mean, automaticPanels = T, quality = NULL , decreasing = TRUE){
+                     aggregated = NULL, FUN = mean, automaticPanels = TRUE, quality = NULL , decreasing = NULL){
   if (!is.null(location)) {
     warning("Argument location is deprecated.\nPlease use site instead.",
             call. = FALSE)
@@ -49,10 +49,10 @@ plotData <- function(dataset, site, location=NULL,forcingDataset = NULL,
                         forcingCondition = forcingCondition, species = species,
                         variables = variables, period = period,
                         aggregated = aggregated, FUN = FUN, automaticPanels = automaticPanels,
-                        quality = quality , decreasing = decreasing, collapse = F)
+                        quality = quality , decreasing = decreasing, collapse = FALSE)
   # Fetch the query
   message(paste("Reading data from", dataset, "for the site", site))
-  tmp <- try(fetchQuery(tmp), F)
+  tmp <- try(fetchQuery(tmp), FALSE)
   if ('try-error' %in% class(tmp)) stop("Could not fetch the query")
   # Convert into time series
   # if no time series

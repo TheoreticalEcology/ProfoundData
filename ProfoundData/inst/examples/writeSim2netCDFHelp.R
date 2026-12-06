@@ -8,6 +8,8 @@ df <- data.frame(lon = rep(30, 10),
                  cwood_fasy = seq(40, 85, 5))
 
 # Convert multi-variable data.frame into single-variable netCDFs using ISIMIP naming conventions
+folder <- file.path(tempdir(), "ISIMIP")
+dir.create(folder)
 writeSim2netCDF(df = df,
                 comment1 = NA,
                 comment2 = NA,
@@ -19,4 +21,6 @@ writeSim2netCDF(df = df,
                 ses = "nat",
                 ss = "co2const",
                 region = "Kroof",
-                folder = tempdir())
+                folder = folder)
+list.files(folder)
+unlink(folder, recursive = TRUE)
