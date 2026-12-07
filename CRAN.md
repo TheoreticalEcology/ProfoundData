@@ -1,6 +1,6 @@
 # Version 0.3.0
 
-## Submission 1, TODO: date
+## Submission 1, 2026-12-07
 
 This is a resubmission of ProfoundData, which was archived on 2025-06-13 as issues were not corrected despite reminders. Version 0.3.0 fixes the NOTEs of the CRAN checks at the time of archival (old-style citEntry() in CITATION, missing package anchors in Rd links, LazyData without a data directory), supports version 0.3 of the PROFOUND database, and includes various bugfixes and smaller improvements. See NEWS for details.
 
@@ -20,7 +20,7 @@ This release was tested without apparent problems under:
 
 The only NOTE is the CRAN incoming feasibility NOTE (new submission, package was archived on CRAN). It also lists:
 
-* Possibly misspelled words in DESCRIPTION: "Reyer", "et", "al" are part of the reference "Reyer et al. 2020".
+* Possibly misspelled words in DESCRIPTION: "Reyer", "et", "al" are part of the reference "Reyer et al. (2020)".
 * (oldrelease only) Four URLs in the prebuilt vignettes returned status 403 (earthdata.nasa.gov, w3schools.com). They open normally in a browser; the sites block automated requests.
 
 
