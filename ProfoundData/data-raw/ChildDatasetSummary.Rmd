@@ -111,10 +111,10 @@ $$
 relhum\_percent = (1 - VPD\_F / es)*100
 $$
 
-where
+where VPD\_F is converted from hPa to kPa, values of VPD\_F / es above 1 are set to 1 (so that relhum\_percent is at least 0), and
 
 $$
-es = (es(tmax\_degC) - es(tmin\_degC))/2
+es = (es(tmax\_degC) + es(tmin\_degC))/2
 $$
     
 and 

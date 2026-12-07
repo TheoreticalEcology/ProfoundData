@@ -4,7 +4,7 @@
 #' @param df A data.frame containing in the first three columns longitude latitude
 #'  and time. These columns are followed by columns containing the output variables.
 #'   The columns have to be named with the output variable name as required by the 2B
-#'   protocol. See table 21.
+#'   protocol (see Details).
 #' @param modelname The name of the used forest model
 #' @param GCM The climate model which created the used climate time series
 #' @param RCP The RCP scenario
@@ -29,8 +29,10 @@
 #' @details
 #' The function transforms your simulation output data frame into several netCDF
 #' -files and writes them into the indicated folder using the naming convention of
-#'  the ISIMIP2(B)-protocol (https://www.isimip.org/protocol/). Units and long names
-#'  of variables (table 21) will be created automatically.
+#'  the ISIMIP2(B)-protocol (\url{https://www.isimip.org/protocol/}). Units and long names
+#'  of variables will be created automatically. Variable names and species,
+#'  disturbance and dbh-class codes follow Tables 37 and 38 of the ISIMIP2b
+#'  protocol for regional forests (version of 31 January 2021).
 #' @return TRUE if a file was written for every output variable, otherwise FALSE
 #'  (with a message explaining the problem).
 #' @example /inst/examples/writeSim2netCDFHelp.R
@@ -187,6 +189,7 @@ writeSim2netCDF<-function(df
                   unit<-"kg m-2 s-1"
                   variable_long<-"Total Evapotranspiration "
                 },
+                intercep=, # protocol name (#68); intercept kept for compatibility
                 intercept={
                   unit<-"kg m-2 s-1"
                   variable_long<-"Evaporation from Canopy (interception) "
@@ -209,7 +212,7 @@ writeSim2netCDF<-function(df
                 },
                 harvstemno={
                   unit<-"ha-1"
-                  variable_long<-"Removed stem numbers by size class by natural management"
+                  variable_long<-"Removed stem numbers by size class by management"
                 },
                 dist={
                   unit<-"m3 ha-1"
@@ -260,7 +263,7 @@ writeSim2netCDF<-function(df
                   variable_long<-"Temperature of Soil"
                 },
                 {
-                  message(paste("error:colname",variable,"does not correspond to the ISI-MIP convention of the ISI.MIP simulation protocol 2.1"))
+                  message(paste("error:colname",variable,"does not correspond to the ISIMIP2b forest protocol"))
                   return(FALSE)
                 }
         )
@@ -281,11 +284,24 @@ writeSim2netCDF<-function(df
                  frex={variable_long<-paste(variable_long,"Fraxinus excelsior")},
                  poni={variable_long<-paste(variable_long,"Populus nigra")},
                  rops={variable_long<-paste(variable_long,"Robinia pseudoacacia")},
+                 pipi={variable_long<-paste(variable_long,"Pinus pinaster")},
+                 bepu={variable_long<-paste(variable_long,"Betula pubescens")},
+                 soau={variable_long<-paste(variable_long,"Sorbus aucuparia")},
+                 psme={variable_long<-paste(variable_long,"Pseudotsuga menziesii")},
+                 qupu={variable_long<-paste(variable_long,"Quercus pubescens")},
+                 abal={variable_long<-paste(variable_long,"Abies alba")},
+                 c3gr={variable_long<-paste(variable_long,"C3 grass")},
                  hawo={variable_long<-paste(variable_long,"hard woods")},
+                 fi={variable_long<-paste(variable_long,"fire")},
+                 wi={variable_long<-paste(variable_long,"wind")},
+                 ins={variable_long<-paste(variable_long,"insects")},
+                 dr={variable_long<-paste(variable_long,"drought")},
+                 graz={variable_long<-paste(variable_long,"grazing")},
+                 dis={variable_long<-paste(variable_long,"diseases")},
                  domhei={},
                  height={},
                  {
-                   message(paste("error:colname",variable,"does not correspond to the ISI-MIP convention of the ISI.MIP simulation protocol 2.1"))
+                   message(paste("error:colname",variable,"does not correspond to the ISIMIP2b forest protocol"))
                    return(FALSE)
                  }
           )
@@ -294,7 +310,7 @@ writeSim2netCDF<-function(df
         if (length(code)>2){
           class<-suppressWarnings(as.numeric(strsplit(code[3],"c")[[1]][2]))
           if(is.na(class) || class >140 || class <0 )           {
-            message(paste("error:colname",variable,"does not correspond to the ISI-MIP convention of the ISI.MIP simulation protocol 2.1"))
+            message(paste("error:colname",variable,"does not correspond to the ISIMIP2b forest protocol"))
             return(FALSE)
           }
           variable_long<-paste(variable_long,"DBH_class_",class,"-",class+5)

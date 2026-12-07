@@ -7,13 +7,19 @@
 # @author Ramiro Silveyra Gonzalez
 parseQuery <- function(dataset, site, forcingDataset = NULL,
                        forcingCondition = NULL, species = NULL, variables = NULL, period = NULL,
-                       aggregated = NULL, FUN = mean, automaticPanels = F, quality = NULL ,
-                       decreasing = TRUE, collapse = TRUE){
+                       aggregated = NULL, FUN = mean, automaticPanels = FALSE, quality = NULL ,
+                       decreasing = NULL, collapse = TRUE){
 
   period <- checkArgs(dataset, site, period)
+  if (!is.null(quality) && (!is.numeric(quality) || length(quality) != 1 || is.na(quality)))
+    stop("'quality' must be a single number.", call. = FALSE)
+  if (!is.null(decreasing) && (!is.logical(decreasing) || length(decreasing) != 1 || is.na(decreasing)))
+    stop("'decreasing' must be TRUE or FALSE.", call. = FALSE)
   message("Parsing query")
   # Clean up the dataset and the dataset options
   dataset <- cleanDataset(dataset)
+  # flags of CLIMATE_LOCAL increase with quality, those of the other datasets decrease
+  if (is.null(decreasing)) decreasing <- dataset != "CLIMATE_LOCAL"
   options <- list(forcingDataset = forcingDataset, forcingCondition = forcingCondition, species = species)
   for (o in names(options)) {
     if (!is.null(options[[o]]) && (!is.character(options[[o]]) || length(options[[o]]) != 1 || is.na(options[[o]])))
@@ -42,7 +48,7 @@ parseQuery <- function(dataset, site, forcingDataset = NULL,
                item = NULL,variablesChecked = NULL, query = NULL, data = NULL,
                dropVariables = TRUE )
 
-  if(is.null(tmp[["variables"]])) tmp[["dropVariables"]] <- F
+  if(is.null(tmp[["variables"]])) tmp[["dropVariables"]] <- FALSE
   dataset <- getDatasets(tmp[["dataset"]])
   if (!dataset) stop("Invalid dataset. Please use browseData(\"DATASETS\") to see the available datasets", call. = FALSE)
   if (tmp[["dataset"]] == "VERSION" || grepl("METADATA", tmp[["dataset"]]) || tmp[["dataset"]] == "POLICY" || tmp[["dataset"]] == "SOURCE" ){

@@ -118,10 +118,10 @@ summarizePROFOUND.TREE <-function(data, by = "year"){
     size_m2 <- unique(subData$size_m2)
     density_treeha <-  length(subData$dbh1_cm)*(10000 / size_m2)
     dbhDQ_cm <-  meanSquaredDiameter(subData$dbh1_cm)
-    dbhArith_cm <- mean(subData$dbh1_cm, na.rm = T)
+    dbhArith_cm <- mean(subData$dbh1_cm, na.rm = TRUE)
     dbhBA_cm <- LoreysMeanDBH(subData$dbh1_cm)
     heightBA_m <- LoreysMeanHeight(subData$height1_m, subData$dbh1_cm)
-    heightArith_m <- mean(subData$height1_m, na.rm = T)
+    heightArith_m <- mean(subData$height1_m, na.rm = TRUE)
     ba_m2ha <- standBA(subData$dbh1_cm, subData$size_m2)
     subSummary <- cbind(site, site_id, year, species, species_id, size_m2, density_treeha,
                         dbhDQ_cm, dbhArith_cm, dbhBA_cm, heightArith_m, heightBA_m,

@@ -56,6 +56,11 @@ test_that("data functions check dataset, site and period before querying", {
   for (period in list("01.01.2000", "2000-02-30", "2000-01-01xyz", "99-01-01", 2000,
                       c("2000-01-01", "2000-06-01", "2001-01-01"), c(NA, NA)))
     expect_error(getData("CLIMATE_LOCAL", site = "soro", period = period), "Invalid period")
+  # quality = c(0, 1) was recycled over the rows, quality = "good" was ignored
+  for (quality in list("good", c(0, 1), NA))
+    expect_error(getData("CLIMATE_LOCAL", site = "soro", quality = quality), "'quality' must be a single number")
+  expect_error(plotData("CLIMATE_LOCAL", site = "soro", quality = c(0, 1)), "'quality' must be a single number")
+  expect_error(getData("CLIMATE_LOCAL", site = "soro", quality = 0, decreasing = "yes"), "'decreasing' must be")
 
   x <- getData("CLIMATE_LOCAL", site = "soro", period = c("2000-03-01", "2000-03-10"))
   expect_equal(range(x$date), c("2000-03-01", "2000-03-10"))

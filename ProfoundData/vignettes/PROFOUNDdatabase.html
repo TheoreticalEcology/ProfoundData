@@ -12,7 +12,7 @@
 
 <meta name="author" content="Ramiro Silveyra Gonzalez, Christopher Reyer, Mats Mahnken, Florian Hartig" />
 
-<meta name="date" content="2026-11-22" />
+<meta name="date" content="2026-12-04" />
 
 <title>The PROFOUND database</title>
 
@@ -250,7 +250,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <h1 class="title toc-ignore">The PROFOUND database</h1>
 <h4 class="author">Ramiro Silveyra Gonzalez, Christopher Reyer, Mats
 Mahnken, Florian Hartig</h4>
-<h4 class="date">2026-11-22</h4>
+<h4 class="date">2026-12-04</h4>
 <div class="abstract">
 <p class="abstract">Abstract</p>
 <p>This vignette provides an overview of the Profound database for
@@ -2013,8 +2013,9 @@ calculated it from the vapour pressure deficit and the daily
 temperatures as</p>
 <p><span class="math display">\[relhum\_percent = (1 - VPD\_F /
 es)*100\]</span></p>
-<p>where</p>
-<p><span class="math display">\[es = (es(tmax\_degC) -
+<p>where VPD_F is converted from hPa to kPa, values of VPD_F / es above
+1 are set to 1 (so that relhum_percent is at least 0), and</p>
+<p><span class="math display">\[es = (es(tmax\_degC) +
 es(tmin\_degC))/2\]</span></p>
 <p>and</p>
 <p><span class="math display">\[es(Ta) = 0.6108e^{(17.27*Ta)/ (Ta +

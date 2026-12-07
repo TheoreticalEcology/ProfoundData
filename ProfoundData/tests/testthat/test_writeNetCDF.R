@@ -65,3 +65,17 @@ test_that("writeSim2netCDF() leaves out empty comments and removes all files aft
   expect_message(expect_false(writeSim2netCDF(df, folder = folder)), "cvegag")
   expect_length(list.files(folder), 0)
 })
+
+test_that("writeSim2netCDF() accepts the codes of the ISIMIP2b forest protocol (#68)", {
+  folder <- file.path(tempdir(), "i68")
+  dir.create(folder, showWarnings = FALSE)
+  on.exit(unlink(folder, recursive = TRUE))
+  df <- data.frame(lon = 30, lat = 20, time = 2001:2003, cveg_pipi = 1:3, intercep_total = 1:3,
+                   dist_fi = 1:3, harvstemno_fasy_c10 = 1:3)
+  expect_true(writeSim2netCDF(df, folder = folder))
+  expect_length(list.files(folder), 4)
+  nc <- RNetCDF::open.nc(list.files(folder, "harvstemno", full.names = TRUE))
+  on.exit(RNetCDF::close.nc(nc), add = TRUE, after = FALSE)
+  expect_match(RNetCDF::att.get.nc(nc, "harvstemno_fasy_c10", "long_field_name"),
+               "by management Fagus", fixed = TRUE)
+})

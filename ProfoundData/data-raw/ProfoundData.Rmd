@@ -396,7 +396,7 @@ range(data$date)
 
 Some datasets, such as CLIMATE_LOCAL or FLUX, have quality flags to indicate how the data was obtained. Please be aware of the values of quality flags before using this option. The definition of the flags is available in the metadata. 
 
-When passing a quality flag value, you should also define how the threshold should be applied. Values out of the selected range will be dropped from the data based on your query.
+The argument decreasing defines how the threshold is applied. By default, it follows the direction of the dataset's flags: FALSE for CLIMATE_LOCAL, whose flags increase with quality, and TRUE for the other datasets, where 0 is the best class. Values out of the selected range will be dropped from the data based on your query.
 
 ```{r, echo=T, message= F, warning=F}
 data <- getData(dataset = "CLIMATE_LOCAL", site = "soro",

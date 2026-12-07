@@ -15,9 +15,9 @@ plotData(
   period = NULL,
   aggregated = NULL,
   FUN = mean,
-  automaticPanels = T,
+  automaticPanels = TRUE,
   quality = NULL,
-  decreasing = TRUE
+  decreasing = NULL
 )
 }
 \arguments{
@@ -53,7 +53,7 @@ half-hourly and MODIS data; other datasets are plotted as they are. Other values
 
 \item{quality}{a number indicating the quality threshold to be used. Default is none. See Details in \code{\link{getData}}.}
 
-\item{decreasing}{a boolean indicating whether the quality threshold should be applied up- or downwards.}
+\item{decreasing}{a boolean indicating whether the quality threshold should be applied up- or downwards. The default (NULL) uses the direction of the dataset's flags: FALSE for CLIMATE_LOCAL, TRUE otherwise (see Details).}
 }
 \value{
 plots for the specified dataset, site and variables

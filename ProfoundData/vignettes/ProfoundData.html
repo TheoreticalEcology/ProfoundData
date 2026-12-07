@@ -12,7 +12,7 @@
 
 <meta name="author" content="Ramiro Silveyra Gonzalez, Christopher Reyer, Mats Mahnken, Florian Hartig" />
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-12-04" />
 
 <title>The ProfoundData R-package</title>
 
@@ -352,7 +352,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <h1 class="title toc-ignore">The ProfoundData R-package</h1>
 <h4 class="author">Ramiro Silveyra Gonzalez, Christopher Reyer, Mats
 Mahnken, Florian Hartig</h4>
-<h4 class="date">2026-11-27</h4>
+<h4 class="date">2026-12-04</h4>
 <div class="abstract">
 <p class="abstract">Abstract</p>
 <p>This vignette provides an overview of the Profound data R package.
@@ -5195,31 +5195,21 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <h4>FLUX</h4>
 <div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a>data <span class="ot">&lt;-</span><span class="fu">summarizeData</span>(<span class="at">dataset =</span> <span class="st">&quot;FLUX&quot;</span>, <span class="at">site =</span> <span class="st">&quot;bily_kriz&quot;</span>)</span></code></pre></div>
 <div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a><span class="fu">kable</span>(data, <span class="at">row.names =</span> F)</span></code></pre></div>
-<table style="width:99%;">
+<table>
 <colgroup>
+<col width="4%" />
+<col width="3%" />
 <col width="2%" />
-<col width="2%" />
-<col width="1%" />
-<col width="4%" />
-<col width="4%" />
-<col width="6%" />
-<col width="6%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
-<col width="4%" />
+<col width="7%" />
+<col width="7%" />
+<col width="9%" />
+<col width="9%" />
+<col width="8%" />
+<col width="8%" />
+<col width="9%" />
+<col width="9%" />
+<col width="8%" />
+<col width="8%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -5228,24 +5218,14 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <th align="right">year</th>
 <th align="right">neeCutRef_tCha1</th>
 <th align="right">neeVutRef_tCha1</th>
-<th align="right">neeCutRefJointunc_tCha1</th>
-<th align="right">neeVutRefJointunc_tCha1</th>
 <th align="right">recoNtVutRef_tCha1</th>
-<th align="right">recoNtVutSe_tCha1</th>
 <th align="right">recoNtCutRef_tCha1</th>
-<th align="right">recoNtCutSe_tCha1</th>
 <th align="right">gppNtVutRef_tCha1</th>
-<th align="right">gppNtVutSe_tCha1</th>
 <th align="right">gppNtCutRef_tCha1</th>
-<th align="right">gppNtCutSe_tCha1</th>
 <th align="right">recoDtVutRef_tCha1</th>
-<th align="right">recoDtVutSe_tCha1</th>
 <th align="right">recoDtCutRef_tCha1</th>
-<th align="right">recoDtCutSe_tCha1</th>
 <th align="right">gppDtVutRef_tCha1</th>
-<th align="right">gppDtVutSe_tCha1</th>
 <th align="right">gppDtCutRef_tCha1</th>
-<th align="right">gppDtCutSe_tCha1</th>
 </tr>
 </thead>
 <tbody>
@@ -5255,24 +5235,14 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <td align="right">2000</td>
 <td align="right">-3.878573</td>
 <td align="right">-3.959809</td>
-<td align="right">1.5209695</td>
-<td align="right">1.586517</td>
 <td align="right">9.783216</td>
-<td align="right">0.2408624</td>
 <td align="right">10.209309</td>
-<td align="right">0.2440183</td>
 <td align="right">13.866666</td>
-<td align="right">0.3967526</td>
 <td align="right">14.519560</td>
-<td align="right">0.4126893</td>
 <td align="right">5.823775</td>
-<td align="right">0.7234624</td>
 <td align="right">6.781385</td>
-<td align="right">0.7632900</td>
 <td align="right">10.79271</td>
-<td align="right">0.4083021</td>
 <td align="right">11.07110</td>
-<td align="right">0.4281572</td>
 </tr>
 <tr class="even">
 <td align="left">bily_kriz</td>
@@ -5280,24 +5250,14 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <td align="right">2001</td>
 <td align="right">-3.277164</td>
 <td align="right">-3.629736</td>
-<td align="right">1.1523480</td>
-<td align="right">1.177295</td>
 <td align="right">5.197413</td>
-<td align="right">0.2064628</td>
 <td align="right">5.490414</td>
-<td align="right">0.2072944</td>
 <td align="right">8.648057</td>
-<td align="right">0.3049351</td>
 <td align="right">9.901904</td>
-<td align="right">0.3346192</td>
 <td align="right">7.740778</td>
-<td align="right">0.3178191</td>
 <td align="right">7.830948</td>
-<td align="right">0.4676770</td>
 <td align="right">11.61664</td>
-<td align="right">0.2044694</td>
 <td align="right">11.20838</td>
-<td align="right">0.2611837</td>
 </tr>
 <tr class="odd">
 <td align="left">bily_kriz</td>
@@ -5305,24 +5265,14 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <td align="right">2002</td>
 <td align="right">-3.658319</td>
 <td align="right">-3.797092</td>
-<td align="right">0.9151159</td>
-<td align="right">1.109704</td>
 <td align="right">6.396572</td>
-<td align="right">0.1678421</td>
 <td align="right">5.906655</td>
-<td align="right">0.2507639</td>
 <td align="right">10.328778</td>
-<td align="right">0.2665789</td>
 <td align="right">9.869803</td>
-<td align="right">0.3657584</td>
 <td align="right">7.320840</td>
-<td align="right">0.3276043</td>
 <td align="right">5.478220</td>
-<td align="right">0.3948784</td>
 <td align="right">11.49007</td>
-<td align="right">0.2011733</td>
 <td align="right">12.10953</td>
-<td align="right">0.2635683</td>
 </tr>
 <tr class="even">
 <td align="left">bily_kriz</td>
@@ -5330,24 +5280,14 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <td align="right">2003</td>
 <td align="right">-9.117121</td>
 <td align="right">-9.071734</td>
-<td align="right">1.1427876</td>
-<td align="right">1.215067</td>
 <td align="right">11.399078</td>
-<td align="right">0.2434624</td>
 <td align="right">11.301510</td>
-<td align="right">0.2925302</td>
 <td align="right">20.516419</td>
-<td align="right">0.4039363</td>
 <td align="right">20.370148</td>
-<td align="right">0.5157969</td>
 <td align="right">8.556300</td>
-<td align="right">0.3735950</td>
 <td align="right">9.386853</td>
-<td align="right">0.5552283</td>
 <td align="right">17.70804</td>
-<td align="right">0.2699202</td>
 <td align="right">18.64835</td>
-<td align="right">0.4224106</td>
 </tr>
 <tr class="odd">
 <td align="left">bily_kriz</td>
@@ -5355,24 +5295,14 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <td align="right">2004</td>
 <td align="right">-8.457856</td>
 <td align="right">-8.356907</td>
-<td align="right">2.7092536</td>
-<td align="right">3.938024</td>
 <td align="right">6.333830</td>
-<td align="right">0.1440231</td>
 <td align="right">6.331870</td>
-<td align="right">0.1718276</td>
 <td align="right">14.677583</td>
-<td align="right">0.3967510</td>
 <td align="right">15.077614</td>
-<td align="right">0.5129495</td>
 <td align="right">10.302871</td>
-<td align="right">0.4847279</td>
 <td align="right">9.367065</td>
-<td align="right">0.5601932</td>
 <td align="right">17.42867</td>
-<td align="right">0.4021577</td>
 <td align="right">18.29802</td>
-<td align="right">0.4963656</td>
 </tr>
 <tr class="even">
 <td align="left">bily_kriz</td>
@@ -5380,24 +5310,14 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <td align="right">2005</td>
 <td align="right">-7.908237</td>
 <td align="right">-8.249708</td>
-<td align="right">0.8661794</td>
-<td align="right">1.204516</td>
 <td align="right">5.272831</td>
-<td align="right">0.2710158</td>
 <td align="right">5.954222</td>
-<td align="right">0.2576154</td>
 <td align="right">13.415438</td>
-<td align="right">0.5274783</td>
 <td align="right">14.276343</td>
-<td align="right">0.5185471</td>
 <td align="right">6.053836</td>
-<td align="right">0.6489167</td>
 <td align="right">6.858801</td>
-<td align="right">0.8837533</td>
 <td align="right">18.27498</td>
-<td align="right">0.5116223</td>
 <td align="right">19.88996</td>
-<td align="right">0.5399609</td>
 </tr>
 <tr class="odd">
 <td align="left">bily_kriz</td>
@@ -5405,24 +5325,14 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <td align="right">2006</td>
 <td align="right">-6.437540</td>
 <td align="right">-6.507293</td>
-<td align="right">2.4926481</td>
-<td align="right">2.789668</td>
 <td align="right">7.865130</td>
-<td align="right">0.2017064</td>
 <td align="right">7.905678</td>
-<td align="right">0.1689278</td>
 <td align="right">14.479195</td>
-<td align="right">0.4331742</td>
 <td align="right">14.642456</td>
-<td align="right">0.3842385</td>
 <td align="right">8.037567</td>
-<td align="right">0.5130079</td>
 <td align="right">8.352022</td>
-<td align="right">0.4773277</td>
 <td align="right">19.14361</td>
-<td align="right">0.3560452</td>
 <td align="right">18.78914</td>
-<td align="right">0.3345761</td>
 </tr>
 <tr class="even">
 <td align="left">bily_kriz</td>
@@ -5430,24 +5340,14 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <td align="right">2007</td>
 <td align="right">-7.593613</td>
 <td align="right">-7.422389</td>
-<td align="right">3.1515550</td>
-<td align="right">2.752587</td>
 <td align="right">11.094775</td>
-<td align="right">0.3409521</td>
 <td align="right">9.503352</td>
-<td align="right">0.3798527</td>
 <td align="right">18.480026</td>
-<td align="right">0.4826859</td>
 <td align="right">18.154589</td>
-<td align="right">0.5190658</td>
 <td align="right">9.469553</td>
-<td align="right">0.7085845</td>
 <td align="right">6.907559</td>
-<td align="right">0.7696311</td>
 <td align="right">19.31778</td>
-<td align="right">0.3219596</td>
 <td align="right">18.69977</td>
-<td align="right">0.4493286</td>
 </tr>
 <tr class="odd">
 <td align="left">bily_kriz</td>
@@ -5455,24 +5355,14 @@ behaviour of <em>summarizeData</em> to produce result summaries.</p>
 <td align="right">2008</td>
 <td align="right">-8.349085</td>
 <td align="right">-8.275882</td>
-<td align="right">3.6022763</td>
-<td align="right">2.902647</td>
 <td align="right">10.060264</td>
-<td align="right">0.1775322</td>
 <td align="right">9.338333</td>
-<td align="right">0.1995026</td>
 <td align="right">18.180827</td>
-<td align="right">0.3722435</td>
 <td align="right">18.159439</td>
-<td align="right">0.3912224</td>
 <td align="right">10.422396</td>
-<td align="right">0.8265871</td>
 <td align="right">10.295398</td>
-<td align="right">0.6246577</td>
 <td align="right">20.25231</td>
-<td align="right">0.4299510</td>
 <td align="right">20.47656</td>
-<td align="right">0.3643597</td>
 </tr>
 </tbody>
 </table>
@@ -6058,9 +5948,11 @@ period.</p>
 indicate how the data was obtained. Please be aware of the values of
 quality flags before using this option. The definition of the flags is
 available in the metadata.</p>
-<p>When passing a quality flag value, you should also define how the
-threshold should be applied. Values out of the selected range will be
-dropped from the data based on your query.</p>
+<p>The argument decreasing defines how the threshold is applied. By
+default, it follows the direction of the dataset’s flags: FALSE for
+CLIMATE_LOCAL, whose flags increase with quality, and TRUE for the other
+datasets, where 0 is the best class. Values out of the selected range
+will be dropped from the data based on your query.</p>
 <div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">getData</span>(<span class="at">dataset =</span> <span class="st">&quot;CLIMATE_LOCAL&quot;</span>, <span class="at">site =</span> <span class="st">&quot;soro&quot;</span>,</span>
 <span id="cb70-2"><a href="#cb70-2" tabindex="-1"></a>                <span class="at">period =</span> <span class="fu">c</span>(<span class="st">&quot;2011-01-01&quot;</span>,<span class="st">&quot;2012-12-31&quot;</span>), </span>
 <span id="cb70-3"><a href="#cb70-3" tabindex="-1"></a>                <span class="at">quality =</span> <span class="dv">1</span>, <span class="at">decreasing =</span> <span class="cn">FALSE</span>)</span></code></pre></div>

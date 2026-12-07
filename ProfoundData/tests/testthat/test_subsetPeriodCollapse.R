@@ -10,15 +10,15 @@ library(testthat)
 
 
 testPeriod<- function(tmp, period){
-   expect_true(max(tmp$date, na.rm = F) == max(period))
-   expect_true(min(tmp$date, na.rm = F) == min(period))
+   expect_true(max(tmp$date, na.rm = FALSE) == max(period))
+   expect_true(min(tmp$date, na.rm = FALSE) == min(period))
 }
 
 testPeriodStart<- function(tmp, period){
-  expect_true(min(tmp$date, na.rm = F) == min(period))
+  expect_true(min(tmp$date, na.rm = FALSE) == min(period))
 }
 testPeriodEnd<- function(tmp, period){
-  expect_true(max(tmp$date, na.rm = F) == max(period))
+  expect_true(max(tmp$date, na.rm = FALSE) == max(period))
 }
 datasets <- c( "CLIMATE_ISIMIP2A","CLIMATE_ISIMIP2B", "CLIMATE_ISIMIP2BLBC",
               "CLIMATE_ISIMIPFT")
@@ -34,12 +34,12 @@ test_that(paste( dataset, " : subset a complete period"), {
     suppressMessages(sites <- browseData(dataset = dataset))
     site <- sample(sites$site, 1)
     #  cat(site); cat("... ")
-    suppressMessages(tmp <- getData(dataset, site =site, collapse = T))
+    suppressMessages(tmp <- getData(dataset, site =site, collapse = TRUE))
     period <- sample(tmp$date, size = 2)
     #cat("\n");cat("Period: "); cat(period); cat("\n")
     period <- as.Date(period, format = "%Y-%m-%d")
     #
-    suppressMessages(tmp <- getData(dataset, site =site, collapse = T, period = period))
+    suppressMessages(tmp <- getData(dataset, site =site, collapse = TRUE, period = period))
     testPeriod(tmp, period)
   })
 
@@ -56,12 +56,12 @@ test_that(paste( dataset, " : subset period only with start"), {
     suppressMessages(sites <- browseData(dataset = dataset))
     site <- sample(sites$site, 1)
     #  cat(site); cat("... ")
-    suppressMessages(tmp <- getData(dataset, site =site, collapse = T))
+    suppressMessages(tmp <- getData(dataset, site =site, collapse = TRUE))
     period <- sample(tmp$date, size = 1)
     #cat("\n");cat("Period: "); cat(period); cat("\n")
     period <- as.Date(period, format = "%Y-%m-%d")
     #
-    suppressMessages(tmp <- getData(dataset, site =site, collapse = T, period = period))
+    suppressMessages(tmp <- getData(dataset, site =site, collapse = TRUE, period = period))
     testPeriodStart(tmp, period)
   })
 
@@ -78,13 +78,13 @@ test_that(paste( dataset, " : subset period with NA and end"), {
     suppressMessages(sites <- browseData(dataset = dataset))
     site <- sample(sites$site, 1)
     #  cat(site); cat("... ")
-    suppressMessages(tmp <- getData(dataset, site =site, collapse = T))
+    suppressMessages(tmp <- getData(dataset, site =site, collapse = TRUE))
     period <- sample(tmp$date, size = 1)
     #cat("\n");cat("Period: "); cat(period); cat("\n")
     #period <- as.Date(period, format = "%Y-%m-%d")
     period <- c(NA, period)
     #
-    suppressMessages(tmp <- getData(dataset, site =site, collapse = T, period = period))
+    suppressMessages(tmp <- getData(dataset, site =site, collapse = TRUE, period = period))
     testPeriodEnd(tmp, period[!is.na(period)])
   })
 
@@ -100,13 +100,13 @@ test_that(paste( dataset, " : subset period with start and NA"), {
     suppressMessages(sites <- browseData(dataset = dataset))
     site <- sample(sites$site, 1)
     #cat(site); cat("... ")
-    suppressMessages(tmp <- getData(dataset, site =site, collapse = T))
+    suppressMessages(tmp <- getData(dataset, site =site, collapse = TRUE))
     period <- sample(tmp$date, size = 1)
     #cat("\n");cat("Period: "); cat(period); cat("\n")
     #period <- as.Date(period, format = "%Y-%m-%d")
     period <- c(period, NA)
     #
-    suppressMessages(tmp <- getData(dataset, site =site, collapse = T, period = period))
+    suppressMessages(tmp <- getData(dataset, site =site, collapse = TRUE, period = period))
     testPeriodStart(tmp, period[!is.na(period)])
   })
 

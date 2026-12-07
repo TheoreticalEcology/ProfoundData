@@ -2,7 +2,7 @@ plotPROFOUND.TREE <-function(tmp){
   data <- tmp[["data"]]
   if(!inherits(data, "data.frame")) stop(paste("Error when querying:", tmp[["item"]]), call. = FALSE)
   st.err <- function(x) {
-    sd(x, na.rm = T)/sqrt(length(x))
+    sd(x, na.rm = TRUE)/sqrt(length(x))
   }
   if(!"species" %in% colnames(data)) stop("Missing species!", call. = FALSE)
   if(!"year" %in% colnames(data)) stop("Missing year!", call. = FALSE)
@@ -30,9 +30,9 @@ plotPROFOUND.TREE <-function(tmp){
       }
       # This a values for segment(s)
       epsilon <- 0.1
-      yearRange <- range(dataSpp$year, na.rm = T)
+      yearRange <- range(dataSpp$year, na.rm = TRUE)
      # cat("There are ");cat(overviewPlots);cat(" plots")
-      if(tmp[["automaticPanels"]] == T){
+      if(tmp[["automaticPanels"]] == TRUE){
         par(mfrow = getPanels(overviewPlots), mar=c(2,2,2,0.5))
       }else{
         par(mfrow = c(1,1), mar=c(4,4,4,2))
@@ -51,8 +51,8 @@ plotPROFOUND.TREE <-function(tmp){
 
       # Plot averaged DBH
       if(plotDBH){
-        meanSppDBH <- aggregate(dataSpp$dbh1_cm  ~ dataSpp$year,  dataSpp, mean, na.action = na.omit, simplify = T)
-        seSppDBH <- aggregate(dataSpp$dbh1_cm  ~ dataSpp$year,  dataSpp, st.err, na.action = na.omit, simplify = T)
+        meanSppDBH <- aggregate(dataSpp$dbh1_cm  ~ dataSpp$year,  dataSpp, mean, na.action = na.omit, simplify = TRUE)
+        seSppDBH <- aggregate(dataSpp$dbh1_cm  ~ dataSpp$year,  dataSpp, st.err, na.action = na.omit, simplify = TRUE)
         if (all(is.na(seSppDBH[,2]))) seSppDBH[,2] <- 0
         ylim <- c(floor(meanSppDBH[1,2] - seSppDBH[1,2]), ceiling(meanSppDBH[nrow(meanSppDBH),2] + seSppDBH[nrow(seSppDBH),2]))
         plot(meanSppDBH, main = paste( spp[i], ": mean dbh1_cm by year",  sep = ""),
@@ -66,15 +66,15 @@ plotPROFOUND.TREE <-function(tmp){
       # Plot averaged height
       if(plotHeight){
         meanSppHeight <- aggregate(dataSpp$height1_m ~ dataSpp$year, dataSpp, mean, na.action = na.omit)
-        seSppHeight <- aggregate(dataSpp$height1_m  ~ dataSpp$year,  dataSpp, st.err, na.action = na.omit, simplify = T)
+        seSppHeight <- aggregate(dataSpp$height1_m  ~ dataSpp$year,  dataSpp, st.err, na.action = na.omit, simplify = TRUE)
         if (all(is.na(seSppHeight[,2]))){
           seSppHeight[,2] <- 0
         }
-        ylim <- c(floor(min(meanSppHeight[,2], na.rm = T) - max(seSppHeight[,2], na.rm = T)),
-                  ceiling(max(meanSppHeight[,2], na.rm = T) + max(seSppHeight[,2], na.rm = T)))
+        ylim <- c(floor(min(meanSppHeight[,2], na.rm = TRUE) - max(seSppHeight[,2], na.rm = TRUE)),
+                  ceiling(max(meanSppHeight[,2], na.rm = TRUE) + max(seSppHeight[,2], na.rm = TRUE)))
         if(nrow(meanSppHeight)==1){
-          onlyValue <- round(mean(meanSppHeight[,2], na.rm = T), digits = 0)
-          if (2 > max(seSppHeight[,2], na.rm = T)) ylim <- c(onlyValue -2, onlyValue + 2)
+          onlyValue <- round(mean(meanSppHeight[,2], na.rm = TRUE), digits = 0)
+          if (2 > max(seSppHeight[,2], na.rm = TRUE)) ylim <- c(onlyValue -2, onlyValue + 2)
           message(paste(spp[i], "has height data only for one year!", sep = " "))
           if(length(dataSpp$height1_m[!is.na(dataSpp$height1_m)])== 1) message(paste(spp[i], "has only one height measurement", sep = " "))
           plot(meanSppHeight, main = paste( spp[i], ": mean height1_m by year",  sep = ""),
@@ -93,7 +93,7 @@ plotPROFOUND.TREE <-function(tmp){
       }
       # Plot height against DBH
       if (plotHeight & plotDBH & plotCombined){
-        HDBHRange <- range(range(dataSpp$dbh1_cm, na.rm =T), range(dataSpp$height1_m, na.rm = T))
+        HDBHRange <- range(range(dataSpp$dbh1_cm, na.rm = TRUE), range(dataSpp$height1_m, na.rm = TRUE))
         HDBHRange <-c(floor(HDBHRange[1]), ceiling(HDBHRange[2]))
 
         plot(dataSpp$dbh1_cm, dataSpp$height1_m,  main = paste( spp[i], ": height1_m to dbh1_cm ratio", sep = ""),
@@ -124,8 +124,8 @@ plotPROFOUND.STAND <-function(tmp){
   spp <- unique(data$species)
   for (i in 1:length(spp)){
     dataSpp <- data[data$species == spp[i], ]
-    yearRange <- range(dataSpp$year, na.rm = T)
-    if(tmp[["automaticPanels"]] == T){
+    yearRange <- range(dataSpp$year, na.rm = TRUE)
+    if(tmp[["automaticPanels"]] == TRUE){
       par(mfrow = getPanels(length(plotVariables)), mar=c(2,2,2,0.5))
     }else{
       par(mfrow = c(1,1), mar=c(4,4,4,2))
@@ -139,8 +139,8 @@ plotPROFOUND.STAND <-function(tmp){
         plot(dataSpp$year, dataSpp[,plotVariables[j]],  main = paste( spp[i], ": ", plotVariables[j], sep = ""),
              ylab = plotVariables[j], xlab = "year", type = "p", xlim= yearRange, pch= 3)
       }
- #     if (lenghtVariable == 1 )  text(floor(mean(dataSpp$year, na.rm = T)), floor(mean(dataSpp[,plotVariables[j]], na.rm = T)), paste(spp[i], "has ", plotVariables[j] , "data only for one year!", sep=" "))
-     # if (lenghtVariable == 0 )   text(floor(mean(dataSpp$year, na.rm = T)), floor(mean(dataSpp[,plotVariables[j]], na.rm = T)), paste(spp[i], "has no",  plotVariables[j] ,"data!", sep=" "))
+ #     if (lenghtVariable == 1 )  text(floor(mean(dataSpp$year, na.rm = TRUE)), floor(mean(dataSpp[,plotVariables[j]], na.rm = TRUE)), paste(spp[i], "has ", plotVariables[j] , "data only for one year!", sep=" "))
+     # if (lenghtVariable == 0 )   text(floor(mean(dataSpp$year, na.rm = TRUE)), floor(mean(dataSpp[,plotVariables[j]], na.rm = TRUE)), paste(spp[i], "has no",  plotVariables[j] ,"data!", sep=" "))
     }
   }
 }
@@ -170,7 +170,7 @@ plotPROFOUND.DAILY <-function(tmp, forcing = NULL){
   if (!is.null(tmp[["aggregated"]])) aggText <- paste("aggregated by", tmp[["aggregated"]], sep = " ")
   plotVariables <- tmp[["variablesChecked"]][!grepl("_qc$",tmp[["variablesChecked"]] )]
   plotVariables <- plotVariables[plotVariables %in% names(data.ts) ]
-  if(tmp[["automaticPanels"]] == T){
+  if(tmp[["automaticPanels"]] == TRUE){
     oldpar <- par(mfrow = getPanels(length(plotVariables)), mar=c(2,2,2,0.5))
     on.exit(par(oldpar)) 
   }else{
@@ -206,11 +206,11 @@ plotPROFOUND.HALFHOURLY <- function(tmp){
   }else{
     message("Plotting averaged data from half-hourly")
     aggText <- "aggregated by date with FUN = mean"
-    data.ts <- zooPROFOUND(data, "date", function(x) mean(x, na.rm = T))
+    data.ts <- zooPROFOUND(data, "date", function(x) mean(x, na.rm = TRUE))
   }
   plotVariables <- tmp[["variablesChecked"]][!grepl("_qc$",tmp[["variablesChecked"]] )]
   plotVariables <- plotVariables[plotVariables %in% names(data.ts) ]
-  if(tmp[["automaticPanels"]] == T){
+  if(tmp[["automaticPanels"]] == TRUE){
     oldpar <- par(mfrow = getPanels(length(plotVariables)), mar=c(2,2,2,0.5))
     on.exit(par(oldpar)) 
   }else{
@@ -242,7 +242,7 @@ plotPROFOUND.YEARLY <- function(tmp, forcing = NULL){
 
   plotVariables <- tmp[["variablesChecked"]][!grepl("_qc$",tmp[["variablesChecked"]] )]
   plotVariables <- plotVariables[plotVariables %in% names(data.ts) ]
-  if(tmp[["automaticPanels"]] == T){
+  if(tmp[["automaticPanels"]] == TRUE){
     oldpar <- par(mfrow = getPanels(length(plotVariables)), mar=c(2,2,2,0.5))
     on.exit(par(oldpar)) 
   }else{
@@ -273,7 +273,7 @@ plotPROFOUND.MODIS <- function(tmp){
   plotVariables <- tmp[["variablesChecked"]][!grepl("_qc$",tmp[["variablesChecked"]] )]
   plotVariables <- plotVariables[!grepl("Cor$",plotVariables )]
   plotVariables <- plotVariables[plotVariables %in% names(data.ts) ]
-  if(tmp[["automaticPanels"]] == T){
+  if(tmp[["automaticPanels"]] == TRUE){
     oldpar <- par(mfrow = getPanels(length(plotVariables)), mar=c(2,2,2,0.5))
     on.exit(par(oldpar)) 
   }else{
@@ -286,7 +286,7 @@ plotPROFOUND.MODIS <- function(tmp){
     if(length(data.ts[,  plotVariables[i]][is.na(data.ts[,  plotVariables[i]])]) == length(data.ts[,  plotVariables[i]])){
       warning(paste(plotVariables[i], ": No data to plot", sep=""), call. = FALSE)
     }else{
-      ylim <- range(data.ts[is.finite(data.ts[,  plotVariables[i]]),  plotVariables[i]], na.rm = T)
+      ylim <- range(data.ts[is.finite(data.ts[,  plotVariables[i]]),  plotVariables[i]], na.rm = TRUE)
       plot(data.ts[,  plotVariables[i]],
            main =  paste( tmp[["dataset"]], ": ", plotVariables[i], sep =""),
            xlab = paste("Time period: ", as.character(min(data$date)),"-", as.character(max(data$date)),sep=" "),
