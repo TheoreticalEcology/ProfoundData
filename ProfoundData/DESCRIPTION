@@ -1,7 +1,7 @@
 Package: ProfoundData
 Title: Downloading and Exploring Data from the PROFOUND Database
 Version: 0.3.0
-Date: 2026-12-04
+Date: 2026-12-07
 Authors@R: c(person("Ramiro", "Silveyra Gonzalez",  email = "rasilgon@gmail.com", role = c("aut")),
             person("Christopher", "Reyer", email = "reyer@pik-potsdam.de", role = c("aut")),
             person("Mats", "Mahnken", email = "mahnken@pik-potsdam.de", role = c("aut")),
@@ -20,7 +20,7 @@ Imports:
     methods (>= 3.3.2),
     DBI (>= 0.5-1),
     RSQLite (>= 1.1-2),
-    RNetCDF (>= 1.9-1),
+    RNetCDF (>= 2.0-3),
     settings (>= 0.2.4),
     zoo (>= 1.7-14)
 License: GPL-3

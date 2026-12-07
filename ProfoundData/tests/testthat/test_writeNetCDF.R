@@ -21,6 +21,7 @@ test_that("writeSim2netCDF() writes comments, checks input and names files by ti
   expect_equal(sapply(f, readGlobal, att = "comment1", USE.NAMES = FALSE), rep("my comment", 2))
   nc <- RNetCDF::open.nc(grep("cvegag", f, value = TRUE))
   expect_equal(RNetCDF::att.get.nc(nc, "cvegag", "units"), "kg m-2")
+  expect_equal(RNetCDF::file.inq.nc(nc)$format, "offset64")
   RNetCDF::close.nc(nc)
   unlink(f)
 

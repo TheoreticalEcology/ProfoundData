@@ -1,9 +1,22 @@
 # ProfoundData 0.3.0
 
-Minor changes
+## Breaking changes
 
-- renamed variable "Jcm2day" to "Jcm2"
-- updated DOI and download links to reference to DB version 0.3 
+Some calls that worked in 0.2.1 now stop with an error, and some results differ; details in the entries below.
+
+- writeSim2netCDF() needs folder (#51)
+- getData(), plotData(), browseData() and summarizeData(): period must have the form "YYYY-MM-DD" (#53); getData() and plotData(): quality must be a single number
+- the database is opened read-only, and data functions stop instead of opening a file dialog when no database is registered (#53); downloadDatabase() needs location in non-interactive sessions (#45)
+- getData(quality = ) keeps the best instead of the worst values of CLIMATE_LOCAL by default, and also filters MODIS lai, ndvi16, evi16 and reflectances (#60)
+- period is applied to TREE, STAND, NDEPOSITION_EMEP, CO2_ISIMIP and NDEPOSITION_ISIMIP2B (#61)
+- summarizeData(): yearly FLUX values in tC/ha are 10 times smaller (corrected, #37), FLUX Se and Jointunc are no longer returned (#62), partly covered years are NA and by = "total" is the mean over complete years (#62), unsupported values of by give an error (#54), rad_Jcm2day is renamed rad_Jcm2 (#26)
+- plotData(aggregated = "month") and "day" aggregate per month of each year and per date (#54)
+- browseData("DATASETS") no longer lists the site-specific tables (#46); queryDB() returns an empty data frame instead of an error when no rows match (#55)
+
+## Minor changes
+
+- renamed the variable rad_Jcm2day to rad_Jcm2 (#26)
+- updated DOI and download links to database version 0.3 (#37)
 - minor change to plotting TREE variables
 - citation("ProfoundData") cites the published data paper (Reyer et al. 2020, Earth System Science Data) (#44)
 - links in DESCRIPTION and help pages point to the TheoreticalEcology repository and website (#44)
@@ -34,12 +47,12 @@ Minor changes
 - TRUE and FALSE instead of T and F in code and tests
 - PROFOUNDdatabase vignette: the saturation vapour pressure for relative humidity is the mean of es(tmax) and es(tmin), as used in the database (was given as half their difference) (#63)
 
-Bugfixes 
+## Bugfixes
 
 - getData(quality = ) and plotData(quality = ) kept the worst values of CLIMATE_LOCAL by default, whose flags increase with quality; the new default decreasing = NULL uses the direction of the dataset (FALSE for CLIMATE_LOCAL, TRUE otherwise); explicitly given values of decreasing work as before
 - getData() and plotData() accepted any value of quality: quality = "good" was ignored and quality = c(0, 1) alternated between both thresholds over the rows; quality must now be a single number and decreasing TRUE or FALSE
 - writeSim2netCDF() rejected the species codes pipi (Pinus pinaster, the species at le_bray), bepu, soau, psme, qupu, abal and c3gr, the disturbance codes fi, wi, ins, dr, graz and dis, and the variable name intercep of the ISIMIP2b forest protocol (intercept still works), and named harvstemno "by natural management"; file names, time axis and attributes still differ from the protocol (#68)
-- corrected flux unit conversion error in summarizeData() (see commit 3dfa079142654780a9bb74da8cca3754bf0c4f26)
+- summarizeData(dataset = "FLUX") returned yearly fluxes in tC/ha that were 10 times too large (#37)
 - downloadDatabase(): wrong unzip path, 60 s timeout and dependence on an external unzip program (#45)
 - plotData() restores par() for TREE and STAND with several species (#51)
 - plotData() for half-hourly data (FLUX, METEOROLOGICAL, SOILTS, ATMOSPHERICHEATCONDUCTION) computed the daily mean of the last day of the period mostly from values of the first day, and warned that zoo index entries are not unique (#54)
@@ -51,16 +64,15 @@ Bugfixes
 - getData() examples: site "le_bray" and the comments on collapse corrected (#51)
 - reportDB() wrote intermediate files into the package library (#45)
 - summarizeData(dataset = "FLUX", by = "day") returned missing or wrong dates (day and month swapped) (#46)
-- writeSim2netCDF() stored the latitude as integer, labelled piab and hawo with wrong species names, wrote the attribute "unit" instead of "units", returned TRUE when no file was written, and warned that the argument large of RNetCDF::create.nc() is deprecated; the example now writes its files (#46)
+- writeSim2netCDF() stored the latitude as integer, labelled piab and hawo with wrong species names, wrote the attribute "unit" instead of "units", returned TRUE when no file was written, and warned that the argument large of RNetCDF::create.nc() is deprecated (files are written in the 64-bit offset format as before; requires RNetCDF >= 2.0-3); the example now writes its files (#46)
 - browseData(dataset = "DATASETS") also listed the site-specific tables (#46)
-- database queries left a connection open; queryDB() now also disconnects after a failed query and gives a clean error message (#46)
+- database queries left a connection open; queryDB() now also disconnects after a failed query and gives a clean error message (#46, #53)
 - reportDB() used the large plot size for ATMOSPHERICHEATCONDUCTION (#46)
 - writeSim2netCDF() wrote comment1 and comment2 as "NA" unless given for every column; now also one string for all files or one per output variable; other lengths return FALSE (#52)
 - writeSim2netCDF() rejected tibbles, failed unclearly without output variables or with an invalid DBH class (e.g. dbh_fasy_x10), and wrote files before finding an invalid column name (#52)
 - writeSim2netCDF() took the years in the file name from the first and last row instead of the time range, left the file open after a failed write, and used the unit "kg C m2" for cvegag and cvegbg (now "kg m-2") (#52)
 - a deleted or moved database was replaced by an empty file at the registered path, and setDB() accepted any existing file with "sqlite" in its path (#53)
 - a period of three or more dates returned the full time series, and a period in another format failed with an unclear as.Date() error (#53)
-- a failed query left the database connection open (#53)
 - writeSim2netCDF() left partly written files in the folder when RNetCDF failed while writing; now no files are left (#55)
 - smaller fixes: "+" is now removed from dataset and species names, plotData() refuses SITEDESCRIPTION, getData() gives "Could not fetch the query" instead of "subscript out of bounds", and the warning about non-existing variables separates them with commas (#46)
 

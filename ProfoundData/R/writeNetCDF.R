@@ -389,7 +389,7 @@ write.netCDF<-function(df
 
 
   #create file
-  ncout <- RNetCDF::create.nc(filename)
+  ncout <- RNetCDF::create.nc(filename, format = "offset64") # 64-bit offset format as in 0.2.1 (was large = TRUE)
   done <- FALSE
   on.exit({
     RNetCDF::close.nc(ncout)
