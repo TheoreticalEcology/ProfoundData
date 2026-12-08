@@ -63,7 +63,7 @@ For everyone, including the ProfoundData team: if AI tools wrote substantial par
 ## Code and documentation standards
 
 - The R package is in the subfolder `ProfoundData/`. Please follow the existing code style and conventions.
-- New or changed functions should include roxygen2 documentation. The help files in `ProfoundData/man/` are generated from it; do not edit them by hand, but run `devtools::document("ProfoundData")` from the repository root.
+- New or changed functions should include roxygen2 documentation; if behaviour changes, also update all other documentation that describes it (help pages, examples, vignettes, README), including for functions the change does not touch. The help files in `ProfoundData/man/` are generated from the roxygen2 comments; do not edit them by hand, but run `devtools::document("ProfoundData")` from the repository root.
 - Code that addresses a specific problem described in an issue and is not self-explanatory gets a short comment with the issue number and, if it fits in a few words, the problem it solves. Use such comments sparingly.
 - If your contribution changes or adds functionality, please include or update tests in `ProfoundData/tests/testthat/`. Tests that expect an error or warning should check its message; tests that use random numbers should call `set.seed()` at the start of each `test_that()` block. Many tests need a local copy of the database: set the environment variable `PROFOUND_DB` to the path of `ProfoundData.sqlite` (e.g., in `~/.Renviron`); otherwise these tests are skipped.
 - Add a short (ideally one-line) entry to `ProfoundData/NEWS.md` in the fitting section under the topmost version heading for every user-visible change, ending with the issue or pull request number(s).

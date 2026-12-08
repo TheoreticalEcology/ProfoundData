@@ -26,7 +26,7 @@ Before submitting, please check:
 - (ProfoundData team) The branch name follows the naming convention (https://github.com/TheoreticalEcology/ProfoundData/blob/master/CONTRIBUTING.md#pull-request-workflow), e.g., `i45-fixPlotData` or `v0.3.1-docFixes`.
 - The diff contains no unrelated changes (e.g., reformatting or refactoring).
 - I have added or updated tests if the change affects package functionality.
-- I have added or updated roxygen2 documentation if the change adds or changes functions.
+- I have updated the documentation (roxygen help pages, examples, vignettes, README) wherever it describes changed behaviour, also for functions this pull request does not touch.
 - I have added an entry to `ProfoundData/NEWS.md` if the change is visible to users (see the contributing guidelines).
 - The automatic `R CMD check` on this pull request passes with no new errors or warnings.
 -->
