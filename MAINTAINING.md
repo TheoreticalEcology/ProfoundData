@@ -6,6 +6,7 @@ This page is for the ProfoundData team (maintainers and collaborators with write
 
 - Set the target release as the milestone of the issue or pull request.
 - Team members may merge their own pull requests. If in doubt, request a review from another team member first.
+- After merging a pull request or pushing a commit that closes an issue automatically, add a short comment to the issue for the reporter: what users see now, the pull request or commit, and the version that will contain the fix.
 - Team members can mention `@claude` in a pull request comment or review to get a review or an answer from Claude Code (`.github/workflows/claude.yml`, secret `ANTHROPIC_API_KEY`). It can comment but not push; whoever asked checks its replies.
 - As an exception to the pull request workflow, trivial changes and small changes outside the package folder `ProfoundData/` (e.g., in `PROFOUND database/`, README) can be committed directly to `master`; larger ones need a pull request.
 
