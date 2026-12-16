@@ -22,7 +22,7 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md). If your user is not a member of the P
 
 ## Disclosure and tone
 
-* If AI wrote substantial parts of a commit, issue, pull request or comment, say so: in commits with the trailer `Assisted-by: <tool> (<model>)`, elsewhere in one sentence (see CONTRIBUTING.md).
+* If AI wrote substantial parts of an issue or pull request, end the issue or the pull request description with the line "This contribution was supported by AI assistance and reviewed by the author before posting." (see CONTRIBUTING.md). Squash commit texts end with the same sentence. Comments and other commits need no such statement. Do not name AI products or models in public texts or commits.
 * Write neutrally: describe the change or problem only, without private information or references to your conversation with your user.
 
 ## Working in the repository
