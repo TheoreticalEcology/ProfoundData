@@ -1,0 +1,65 @@
+# Builds the pkgdown site and deploys it with GitHub Pages (Settings > Pages > Source: "GitHub Actions").
+# The generated site is not committed to the repository.
+# It is built when a GitHub release is published, or by hand ("Run workflow" on master or a release tag;
+# for tags, Settings > Environments > github-pages must allow tags v*).
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+name: pkgdown
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::pkgdown, local::.
+          needs: website
+          working-directory: ProfoundData
+
+      # pkgdown looks for the home page inside the package folder; reuse the README of the repository.
+      # The vignettes are pre-built HTML files (they need the database) and are copied into articles/.
+      - name: Home page from README, pre-built vignettes
+        run: |
+          mkdir -p ProfoundData/pkgdown/assets/articles
+          sed 's/^```{r}/```r/' README.md > ProfoundData/pkgdown/index.md
+          cp ProfoundData/vignettes/*.html ProfoundData/pkgdown/assets/articles/
+
+      - name: Build site
+        run: pkgdown::build_site_github_pages(pkg = "ProfoundData", new_process = FALSE, install = FALSE)
+        shell: Rscript {0}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ProfoundData/docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

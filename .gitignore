@@ -5,3 +5,7 @@
 ProfoundData.Rcheck/
 ProfoundData_0.2.0.tar.gz
 *.gz
+
+# pkgdown site (built by GitHub Actions)
+ProfoundData/docs/
+ProfoundData/pkgdown/

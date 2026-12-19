@@ -19,6 +19,7 @@ This page is for the ProfoundData team (maintainers and collaborators with write
 
 - Work on a short-lived branch `v<version>-cranSubmission`: update `Version` in `ProfoundData/DESCRIPTION` and `ProfoundData/NEWS.md`, and make sure `R CMD check --as-cran` passes locally and in the GitHub Actions workflow.
 - Record the submission and the CRAN correspondence in `CRAN.md`.
+- Publish the tag as a GitHub release; this rebuilds the website (`.github/workflows/pkgdown.yaml`, configuration in `ProfoundData/_pkgdown.yml`). The website can also be rebuilt by hand under Actions > pkgdown > Run workflow.
 - After CRAN acceptance, merge into `master` and tag the release (e.g., `v0.3.0`). Delete stale branches.
 
 ## Database releases

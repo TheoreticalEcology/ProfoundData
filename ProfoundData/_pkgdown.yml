@@ -1,0 +1,59 @@
+url: https://theoreticalecology.github.io/ProfoundData/
+template:
+  bootstrap: 5
+
+# the package is in the subfolder ProfoundData/ of the repository
+repo:
+  url:
+    home: https://github.com/TheoreticalEcology/ProfoundData/
+    source: https://github.com/TheoreticalEcology/ProfoundData/blob/HEAD/ProfoundData/
+    issue: https://github.com/TheoreticalEcology/ProfoundData/issues/
+    user: https://github.com/
+
+navbar:
+  structure:
+    left: [reference, vignettes, publications, news]
+  components:
+    # the vignettes are pre-built HTML files (they need the database); the workflow copies them into articles/
+    vignettes:
+      text: Vignettes
+      menu:
+      - text: ProfoundData (main vignette)
+        href: articles/ProfoundData.html
+      - text: The PROFOUND database
+        href: articles/PROFOUNDdatabase.html
+    publications:
+      text: Publications
+      href: articles/publications.html
+
+footer:
+  structure:
+    left: [developed_by, legal]
+    right: built_with
+  components:
+    legal: "[Legal notice / Privacy](https://florianhartig.github.io/impressum/)"
+
+reference:
+- title: Package overview
+  contents:
+  - ProfoundData-package
+- title: Database
+  desc: Download the database, register it and report its contents.
+  contents:
+  - downloadDatabase
+  - setDB
+  - getDB
+  - reportDB
+- title: Browse and read data
+  contents:
+  - browseData
+  - getData
+  - queryDB
+- title: Summaries and plots
+  contents:
+  - summarizeData
+  - plotData
+  - getPanels
+- title: Export
+  contents:
+  - writeSim2netCDF

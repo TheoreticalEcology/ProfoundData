@@ -1,0 +1,17 @@
+---
+title: "Publications"
+---
+
+## Citing ProfoundData
+
+If you use ProfoundData or the PROFOUND database in a publication, please cite:
+
+```{r, echo = FALSE, results = "asis"}
+cat(format(citation("ProfoundData"), style = "html"), sep = "\n\n")
+```
+
+## Publications on the PROFOUND database
+
+- Reyer, C. P. O. et al. (2020). The PROFOUND Database for evaluating vegetation models and simulating climate impacts on European forests. Earth System Science Data, 12, 1295–1320. <https://doi.org/10.5194/essd-12-1295-2020>
+
+  Describes the sites, datasets, processing and quality checks of the database that this package gives access to.
