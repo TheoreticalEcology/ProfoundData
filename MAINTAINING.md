@@ -23,4 +23,4 @@ This page is for the ProfoundData team (maintainers and collaborators with write
 
 ## Database releases
 
-The database is hosted at PIK ([doi:10.5880/PIK.2020.006](https://doi.org/10.5880/PIK.2020.006)) and built with the scripts in `PROFOUND database/`; release notes go into `PROFOUND database/readme.md`. A new database version also requires the package to point to it.
+The database is hosted at PIK ([doi:10.5880/PIK.2020.006](https://doi.org/10.5880/PIK.2020.006)) and built with the scripts in `PROFOUND database/`; release notes go into `PROFOUND database/readme.md`. A new database version also requires the package to point to it. Version numbers: the minor version of the package follows the database version (package 0.4.x works with database 0.4); patch releases (e.g., 0.3.1) change only the package code.
