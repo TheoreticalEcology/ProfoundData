@@ -23,7 +23,7 @@ From this folder, with the package version to test installed (or in a library na
 mkdir -p output
 Rscript userTest.R > output/userTest.log 2>&1
 Rscript userTest.R setup arguments   # only some sections
-Rscript userTest.R report            # reportDB(), takes about 10 min
+Rscript userTest.R report            # reportDB(), takes 10 to 25 min
 ```
 
 Sections: `setup` (setDB, browseData), `datasets` (getData for every dataset at a site with and one without flux data), `arguments` (period, variables, quality, collapse, forcing, species, wrong arguments), `summaries` (summarizeData, plotData, queryDB), `netcdf` (writeSim2netCDF), `plausibility` (database values), `report` (reportDB, not run by default). Without arguments, all sections except `report` run (about 220 calls). This takes about 15 to 35 min, mostly for the `browseData()` calls that read the database view OVERVIEW_EXTENDED (one to several minutes each, depending on the load of the computer).
