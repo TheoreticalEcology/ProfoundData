@@ -40,7 +40,8 @@ Only relevant for ISIMIP datasets.}
 \item{period}{a character vector with the start, or the start and end, of the subset in the format
 "YYYY-MM-DD", e.g. c("2000-01-01", "2005-12-31"). Use NA for an open start or end, e.g. c(NA, "2005-12-31").
 Datasets with yearly values (TREE, STAND, NDEPOSITION, CO2_ISIMIP) are subset by year: every year that
-overlaps the period is kept. SOIL has no time dimension; period is ignored with a warning.}
+overlaps the period is kept. SOIL has no time dimension; period is ignored with a warning.
+If there are no data in the period, a warning is given.}
 
 \item{aggregated}{a character string indicating how data are aggregated for display:
 NULL (default, no aggregation; half-hourly data are shown as daily means with na.rm = TRUE), "date" or "day" (one value
@@ -56,7 +57,7 @@ half-hourly and MODIS data; other datasets are plotted as they are. Other values
 \item{decreasing}{a boolean indicating whether the quality threshold should be applied up- or downwards. The default (NULL) uses the direction of the dataset's flags: FALSE for CLIMATE_LOCAL, TRUE otherwise (see Details).}
 }
 \value{
-plots for the specified dataset, site and variables
+plots for the specified dataset, site and variables; without data to plot, only a warning
 }
 \description{
 A function to plot data of a site

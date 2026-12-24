@@ -18,7 +18,7 @@
 #' half-hourly and MODIS data; other datasets are plotted as they are. Other values give an error.
 #' @param FUN a function to use for aggregating the data
 #' @param automaticPanels a boolean indicating whether the function automatically creates panels
-#' @return plots for the specified dataset, site and variables
+#' @return plots for the specified dataset, site and variables; without data to plot, only a warning
 #' @keywords ProfoundData
 #' @note To report errors in the package or the data, please use the issue tracker
 #' in the GitHub repository of ProfoundData \url{https://github.com/TheoreticalEcology/ProfoundData}
@@ -57,6 +57,10 @@ plotData <- function(dataset, site, location=NULL,forcingDataset = NULL,
   # Convert into time series
   # if no time series
   tmp$data <- formatData(tmp)
+  if (is.data.frame(tmp$data) && nrow(tmp$data) == 0){ # fixes #78 (error "Missing date!" or similar)
+    warning(tmp[["dataset"]], ": No data to plot", call. = FALSE)
+    return(invisible())
+  }
 
   if (grepl("TREE", tmp[["dataset"]]) ){
     plotPROFOUND.TREE(tmp)
