@@ -189,7 +189,7 @@ data <-summarizeData(dataset = "CLIMATE_ISIMIP2B", site = "bily_kriz", mode = "o
 kable(data, row.names = F)
 ```
 
-This option is also availabe for TREE and STAND datasets.
+This option is also available for TREE and STAND datasets.
 ```{r, fig.show='hold', echo=T, message= F, warning=F}
 data <-summarizeData(dataset = "TREE", site = "solling_beech", mode = "overview")
 ```
@@ -493,9 +493,9 @@ plotData(dataset = "CLIMATE_ISIMIP2B", site ="soro",
 
 # The queryDB function: parsing your own queries
 
-The package functions are designed to ease the access to the PROFOUND database by providing an R interface. However, if you feel confident with SQL syntax's, you could perform more advanced queries. The function *queryDB* allows to perform self-defined queries.
+The package functions are designed to ease the access to the PROFOUND database by providing an R interface. However, if you feel confident with SQL syntax, you could perform more advanced queries. The function *queryDB* allows to perform self-defined queries.
 
-A basic query is *SELECT * FROM TABLE*, which will return all variables in the table. 
+A basic query is *SELECT \* FROM TABLE*, which will return all variables in the table. 
 ```{r, fig.width=6, fig.height=4, echo=T, results="hide", message= F, warning=F}
 overview <- queryDB("SELECT * FROM OVERVIEW")
 tree <- queryDB("SELECT * FROM TREE")
@@ -522,12 +522,12 @@ myQuery <- queryDB("SELECT * FROM TREE
 myQuery <- queryDB("SELECT * FROM TREE_piab")
 ```
 
-Hint: Check the last section for further information about SQL syntax's.
+Hint: Check the last section for further information about SQL syntax.
  
 
 # The reportDB function
 
-This function permits creating a site-by-site report of all avalaible data in the PROFOUND database. The summary is created with a rmarkdown document, which is rendered and saved as a html document. The report provides an exhaustive description and visualization of the PROFOUND database. 
+This function permits creating a site-by-site report of all available data in the PROFOUND database. The summary is created with a rmarkdown document, which is rendered and saved as a html document. The report provides an exhaustive description and visualization of the PROFOUND database. 
 
 The argument outDir gives an existing folder in which the html document is saved; by default, this is a temporary folder (tempdir()). The function returns the path to the report, and opens it in interactive sessions.
 
@@ -535,11 +535,11 @@ The argument outDir gives an existing folder in which the html document is saved
 reportDB(outDir = tempdir())
 ```
 
-Please note that creating the report might take several minutes.
+Please note that creating the report takes about 10 to 25 minutes.
 
 # The writeSim2netCDF function
 
-Simulation results of forest models can be written to netCDF files following the ISIMIP2 protocol with *writeSim2netCDF*. The data frame contains the results for one location: the columns lon, lat and time, followed by one column per output variable, named as in the protocol (e.g. dbh_total or cwood_fasy). One file per output variable is written into folder, which has no default. The function returns TRUE if a file was written for every output variable; otherwise it returns FALSE with a message and removes the files written so far.
+Simulation results of forest models can be written to netCDF files with *writeSim2netCDF*. The files are based on the ISIMIP2b forest protocol; *?writeSim2netCDF* lists how they differ from it. The data frame contains the results for one location: the columns lon, lat and time, followed by one column per output variable, named with the codes of the protocol, separated by underscores (e.g. dbh_total or cwood_fasy). One file per output variable is written into folder, which has no default. The function returns TRUE if a file was written for every output variable; otherwise it returns FALSE with a message and removes the files written so far.
 
 ```{r, eval = T, message = F}
 df <- data.frame(lon = 11.6, lat = 55.5, time = 2001:2005,

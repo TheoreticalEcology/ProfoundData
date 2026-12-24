@@ -3905,7 +3905,7 @@ forcing datasets and/or forcing conditions.</p>
 </tr>
 </tbody>
 </table>
-<p>This option is also availabe for TREE and STAND datasets.</p>
+<p>This option is also available for TREE and STAND datasets.</p>
 <div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>data <span class="ot">&lt;-</span><span class="fu">summarizeData</span>(<span class="at">dataset =</span> <span class="st">&quot;TREE&quot;</span>, <span class="at">site =</span> <span class="st">&quot;solling_beech&quot;</span>, <span class="at">mode =</span> <span class="st">&quot;overview&quot;</span>)</span></code></pre></div>
 <div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="fu">kable</span>(data, <span class="at">row.names =</span> F)</span></code></pre></div>
 <table>
@@ -6035,9 +6035,9 @@ e.g. median.</p>
 <h1>The queryDB function: parsing your own queries</h1>
 <p>The package functions are designed to ease the access to the PROFOUND
 database by providing an R interface. However, if you feel confident
-with SQL syntax’s, you could perform more advanced queries. The function
+with SQL syntax, you could perform more advanced queries. The function
 <em>queryDB</em> allows to perform self-defined queries.</p>
-<p>A basic query is <em>SELECT </em> FROM TABLE*, which will return all
+<p>A basic query is <em>SELECT * FROM TABLE</em>, which will return all
 variables in the table.</p>
 <div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" tabindex="-1"></a>overview <span class="ot">&lt;-</span> <span class="fu">queryDB</span>(<span class="st">&quot;SELECT * FROM OVERVIEW&quot;</span>)</span>
 <span id="cb81-2"><a href="#cb81-2" tabindex="-1"></a>tree <span class="ot">&lt;-</span> <span class="fu">queryDB</span>(<span class="st">&quot;SELECT * FROM TREE&quot;</span>)</span></code></pre></div>
@@ -6056,11 +6056,11 @@ below are equivalent</p>
 <span id="cb84-2"><a href="#cb84-2" tabindex="-1"></a><span class="st">                   WHERE species == &#39;Picea abies&#39;&quot;</span>)</span>
 <span id="cb84-3"><a href="#cb84-3" tabindex="-1"></a>myQuery <span class="ot">&lt;-</span> <span class="fu">queryDB</span>(<span class="st">&quot;SELECT * FROM TREE_piab&quot;</span>)</span></code></pre></div>
 <p>Hint: Check the last section for further information about SQL
-syntax’s.</p>
+syntax.</p>
 </div>
 <div id="the-reportdb-function" class="section level1">
 <h1>The reportDB function</h1>
-<p>This function permits creating a site-by-site report of all avalaible
+<p>This function permits creating a site-by-site report of all available
 data in the PROFOUND database. The summary is created with a rmarkdown
 document, which is rendered and saved as a html document. The report
 provides an exhaustive description and visualization of the PROFOUND
@@ -6070,15 +6070,16 @@ document is saved; by default, this is a temporary folder (tempdir()).
 The function returns the path to the report, and opens it in interactive
 sessions.</p>
 <div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" tabindex="-1"></a><span class="fu">reportDB</span>(<span class="at">outDir =</span> <span class="fu">tempdir</span>())</span></code></pre></div>
-<p>Please note that creating the report might take several minutes.</p>
+<p>Please note that creating the report takes about 10 to 25 minutes.</p>
 </div>
 <div id="the-writesim2netcdf-function" class="section level1">
 <h1>The writeSim2netCDF function</h1>
 <p>Simulation results of forest models can be written to netCDF files
-following the ISIMIP2 protocol with <em>writeSim2netCDF</em>. The data
+with <em>writeSim2netCDF</em>. The files are based on the ISIMIP2b forest
+protocol; <em>?writeSim2netCDF</em> lists how they differ from it. The data
 frame contains the results for one location: the columns lon, lat and
-time, followed by one column per output variable, named as in the
-protocol (e.g. dbh_total or cwood_fasy). One file per output variable is
+time, followed by one column per output variable, named with the codes of
+the protocol, separated by underscores (e.g. dbh_total or cwood_fasy). One file per output variable is
 written into folder, which has no default. The function returns TRUE if
 a file was written for every output variable; otherwise it returns FALSE
 with a message and removes the files written so far.</p>

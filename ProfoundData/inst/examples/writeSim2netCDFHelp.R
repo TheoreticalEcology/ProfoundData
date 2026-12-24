@@ -7,7 +7,7 @@ df <- data.frame(lon = rep(30, 10),
                  evap = rnorm(10, 0.001, 0.0001),
                  cwood_fasy = seq(40, 85, 5))
 
-# Convert multi-variable data.frame into single-variable netCDFs using ISIMIP naming conventions
+# Convert multi-variable data.frame into single-variable netCDFs based on ISIMIP naming conventions
 folder <- file.path(tempdir(), "ISIMIP")
 dir.create(folder)
 writeSim2netCDF(df = df,

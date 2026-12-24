@@ -1,3 +1,10 @@
+# ProfoundData 0.3.1
+
+## Documentation
+
+- ?writeSim2netCDF lists how the files differ from the ISIMIP2b forest protocol, and says that the column time must hold calendar years (#63, #68).
+- Corrections in the help pages (?ProfoundData, ?plotData, ?downloadDatabase), the ProfoundData vignette and the warning for an outdated database (#63).
+
 # ProfoundData 0.3.0
 
 This release brings the package back to CRAN and adapts it to version 0.3 of the PROFOUND database (doi:10.5880/PIK.2020.006). Most changes fix errors in how data are read, filtered, summarized, plotted and exported. Some of them change results or make calls stop that worked in 0.2.1; these are marked **Breaking** below. Known problems in the contents of database version 0.3 are listed in ?ProfoundData.
@@ -39,7 +46,7 @@ small updates and improvement of user-experience
 
 ## New function(s)
 
-* reportDB to create a site-by-site report of all avalaible data
+* reportDB to create a site-by-site report of all available data
 
 ## New options for existing functions
 
@@ -63,7 +70,7 @@ but as an option relying on the [settings R-package](https://cran.r-project.org/
 
 * New function getDB to return information on the connection to the database
 
-## New options for exisiting function
+## New options for existing function
 
 * New options for plotData/getData to do more specific queries:
     - species
@@ -91,7 +98,7 @@ but as an option relying on the [settings R-package](https://cran.r-project.org/
 
 ## Modifications to adapt to new ProfoundData database version (v0.1.9) 
 
-## New options for exisiting functions
+## New options for existing functions
 
 * New options for plotData and more datasets
 * browseData integrates previous getFunctions and allows, besides previous options, to access VERSION and METADATA
