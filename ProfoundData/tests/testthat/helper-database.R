@@ -19,10 +19,13 @@ makeTestDB <- function(file = tempfile(fileext = ".sqlite")) {
                         p_mm = rep(c(0, 1, 2.5, 0), length.out = length(dates)),
                         tmean_qc = 0, p_qc = 0)
   RSQLite::dbWriteTable(conn, "SITES", sites)
+  RSQLite::dbWriteTable(conn, "SITES_21", sites[1, ])
   RSQLite::dbWriteTable(conn, "OVERVIEW", overview)
   RSQLite::dbWriteTable(conn, "OVERVIEW_EXTENDED", overview)
   RSQLite::dbWriteTable(conn, "VERSION", data.frame(record_id = 1L, date = "01-01-2020", version = "0.3", description = "test"))
   RSQLite::dbWriteTable(conn, "TREESPECIES", data.frame(species_id = "fasy", species = "Fagus sylvatica"))
+  tree <- data.frame(record_id = 1L, site = "soro", site_id = 21L, year = 2000L, species_id = "fasy", dbh1_cm = 20)
+  for (tab in c("TREE_fasy", "TREE_fasy_21")) RSQLite::dbWriteTable(conn, tab, tree)
   RSQLite::dbWriteTable(conn, "CLIMATE_LOCAL", climate[0, ])
   RSQLite::dbWriteTable(conn, "CLIMATE_LOCAL_21", climate)
   file

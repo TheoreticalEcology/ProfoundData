@@ -26,7 +26,7 @@ Rscript userTest.R setup arguments   # only some sections
 Rscript userTest.R report            # reportDB(), takes 10 to 25 min
 ```
 
-Sections: `setup` (setDB, browseData), `datasets` (getData for every dataset at a site with and one without flux data), `arguments` (period, variables, quality, collapse, forcing, species, wrong arguments), `summaries` (summarizeData, plotData, queryDB), `netcdf` (writeSim2netCDF), `plausibility` (database values), `report` (reportDB, not run by default). Without arguments, all sections except `report` run (about 220 calls). This takes about 15 to 35 min, mostly for the `browseData()` calls that read the database view OVERVIEW_EXTENDED (one to several minutes each, depending on the load of the computer).
+Sections: `setup` (setDB, browseData), `datasets` (getData for every dataset at a site with and one without flux data), `arguments` (period, variables, quality, collapse, forcing, species, wrong arguments), `summaries` (summarizeData, plotData, queryDB), `netcdf` (writeSim2netCDF), `plausibility` (database values), `report` (reportDB, not run by default). Without arguments, all sections except `report` run (about 220 calls). With versions up to 0.3.0 this takes about 15 to 35 min, mostly for the `browseData()` calls that read the database view OVERVIEW_EXTENDED (one to several minutes each); newer versions do not read this view and are faster.
 
 Results: `output/userTest_results.csv` (one row per call with expected and observed behaviour and PASS/FAIL), plots `output/p*.png`, netCDF files in `output/nc/`. A FAIL is not necessarily a bug, but each one should be looked at; the summary at the end of the log lists them.
 

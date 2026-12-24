@@ -51,7 +51,7 @@ parseQuery <- function(dataset, site, forcingDataset = NULL,
   if(is.null(tmp[["variables"]])) tmp[["dropVariables"]] <- FALSE
   dataset <- getDatasets(tmp[["dataset"]])
   if (!dataset) stop("Invalid dataset. Please use browseData(\"DATASETS\") to see the available datasets", call. = FALSE)
-  if (tmp[["dataset"]] == "VERSION" || grepl("METADATA", tmp[["dataset"]]) || tmp[["dataset"]] == "POLICY" || tmp[["dataset"]] == "SOURCE" ){
+  if (tmp[["dataset"]] == "VERSION" || grepl("METADATA", tmp[["dataset"]]) || tmp[["dataset"]] %in% c("POLICY", "SOURCE", "TREESPECIES")){
     stop(paste("Use browseData for accessing", tmp[["dataset"]]), call. = FALSE)
   }
   message("Checking site")

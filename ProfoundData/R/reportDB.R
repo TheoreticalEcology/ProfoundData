@@ -9,7 +9,7 @@
 #' sessions, the report is also opened in the browser.
 #' @export
 #' @example /inst/examples/reportDBHelp.R
-#' @details Please note that creating the report might take several minutes. The report needs
+#' @details Please note that creating the report takes about 10 to 25 minutes. The report needs
 #' the packages rmarkdown, knitr and pander, and pandoc (see \code{\link[rmarkdown]{pandoc_available}}).
 #' @note To report errors in the package or the data, please use the issue tracker
 #' in the GitHub repository of ProfoundData \url{https://github.com/TheoreticalEcology/ProfoundData}
@@ -24,6 +24,7 @@ reportDB <- function(outDir = tempdir()){
   # fixes #45 (render a copy in tempdir(), so that no files are written into the package library)
   workDir <- tempfile("reportDB")
   dir.create(workDir)
+  workDir <- normalizePath(workDir) # fixes #80 (short 8.3 path on Windows gave a working directory warning)
   on.exit(unlink(workDir, recursive = TRUE))
   rmd <- file.path(workDir, "PROFOUNDsites.Rmd")
   file.copy(system.file("rmd", "PROFOUNDsites.Rmd", package = "ProfoundData"), rmd)

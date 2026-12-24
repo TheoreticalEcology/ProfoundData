@@ -74,6 +74,37 @@ test_that("data functions check dataset, site and period before querying", {
   expect_equal(range(x$date), c("2000-01-01", "2000-01-10"))
 })
 
+test_that("browseData() handles datasets that are not in the overview (#80)", {
+  old <- ProfoundData:::dbConnection()
+  on.exit(do.call(ProfoundData:::dbConnection, old))
+  setDB(makeTestDB())
+
+  species <- data.frame(species_id = "fasy", species = "Fagus sylvatica")
+  expect_equal(browseData("TREESPECIES"), species)
+  expect_equal(browseData("TREESPECIES", site = "soro"), species)
+  expect_equal(browseData("TREESPECIES", variables = TRUE), names(species))
+  expect_error(getData("TREESPECIES"), "Use browseData for accessing TREESPECIES")
+  expect_error(getData("TREESPECIES", site = "soro"), "Use browseData for accessing TREESPECIES")
+
+  # tables of single species: sites with data, as for the datasets in the overview
+  expect_equal(browseData("TREE_fasy"), data.frame(site_id = 21L, site = "soro", TREE_fasy = 1L))
+  expect_equal(browseData("TREE_fasy", site = "soro"), 1)
+  expect_error(browseData("TREE_fasy_21"), "not available")
+
+  # availability is read from the tables, not from the slow view OVERVIEW_EXTENDED
+  overview <- queryDB("SELECT * FROM OVERVIEW_EXTENDED")
+  expect_equal(browseData(collapse = FALSE), overview)
+  expect_equal(browseData(site = "soro"), overview)
+  conn <- RSQLite::dbConnect(RSQLite::SQLite(), ProfoundData:::dbConnection()$dbname)
+  RSQLite::dbWriteTable(conn, "FLUX_21", data.frame(site_id = 21L))
+  RSQLite::dbWriteTable(conn, "OVERVIEW_EXTENDED", cbind(overview, FLUXNET = 0L), overwrite = TRUE)
+  RSQLite::dbDisconnect(conn)
+  expect_equal(unlist(browseData(collapse = FALSE)[c("FLUX", "FLUXNET")]), c(FLUX = 1, FLUXNET = 1))
+
+  expect_error(browseData("DATASETS", site = "soro"), "leave out dataset")
+  expect_error(browseData("NOPE", site = "soro"), "Invalid dataset and/or site")
+})
+
 test_that("main functions work on the synthetic database", {
   old <- ProfoundData:::dbConnection()
   on.exit(do.call(ProfoundData:::dbConnection, old))

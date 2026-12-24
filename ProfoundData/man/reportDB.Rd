@@ -20,7 +20,7 @@ in the PROFOUND database. The summary is created with a rmarkdown document, whic
 is rendered and saved as a html document.
 }
 \details{
-Please note that creating the report might take several minutes. The report needs
+Please note that creating the report takes about 10 to 25 minutes. The report needs
 the packages rmarkdown, knitr and pander, and pandoc (see \code{\link[rmarkdown]{pandoc_available}}).
 }
 \note{

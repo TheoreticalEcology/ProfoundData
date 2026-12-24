@@ -10,7 +10,7 @@
 # }
 # @keywords ProfoundData
 # @author Ramiro Silveyra Gonzalez
-getTreeSpecies <- function(species){
+getTreeSpecies <- function(species = NULL){
   table <- dbCall(RSQLite::dbGetQuery, "SELECT * FROM TREESPECIES")
   if(!is.null(species)){
     if (species %in% table[["species"]]){
@@ -21,7 +21,7 @@ getTreeSpecies <- function(species){
       stop("Invalid tree species", call. = FALSE)
     }
   }else{
-    stop("Invalid tree species", call. = FALSE)
+    return(table)
   }
   return(species_id)
 }

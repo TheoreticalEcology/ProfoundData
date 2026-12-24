@@ -5,7 +5,7 @@
 #
 # Usage (from this folder):  Rscript userTest.R [section ...]
 #   sections: setup datasets arguments summaries netcdf plausibility report
-#   default: all sections except "report" (reportDB() takes about 10 min)
+#   default: all sections except "report" (reportDB() takes 10 to 25 min)
 # Environment variables:
 #   PROFOUND_DB   path to ProfoundData.sqlite (required)
 #   PROFOUND_LIB  library that contains the package version to test (optional)
@@ -328,7 +328,7 @@ if (start("plausibility")) {
   pr(summarizeData("FLUX", "hyytiala")[, 1:4], 3)
 }
 
-## ---- report: reportDB (about 10 min) ----
+## ---- report: reportDB (10 to 25 min) ----
 if (start("report")) {
   r <- chk(reportDB(tempdir())); cat("report:", r, file.exists(r), "\n")
   chk(reportDB(file.path(tempdir(), "nonexistent_dir")), "error")
