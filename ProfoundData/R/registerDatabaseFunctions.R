@@ -78,11 +78,15 @@ downloadDatabase <- function(location = NULL, overwrite = FALSE){
   zipFile <- file.path(location, "ProfoundData.zip")
   oldOptions <- options(timeout = max(10800, getOption("timeout")))
   on.exit(options(oldOptions))
-  status <- tryCatch(utils::download.file("https://www.pik-potsdam.de/data/doi/10.5880/PIK.2020.006/ProfoundData.zip",
-                                          zipFile, mode = "wb"), error = function(e) 1)
+  reason <- NULL
+  addReason <- function(cond) reason <<- c(reason, conditionMessage(cond)) # for the error message (#63)
+  status <- tryCatch(withCallingHandlers(
+    utils::download.file("https://www.pik-potsdam.de/data/doi/10.5880/PIK.2020.006/ProfoundData.zip", zipFile, mode = "wb"),
+    warning = addReason), error = function(e) {addReason(e); 1})
   if (status != 0) {
     unlink(zipFile)
-    stop("The download failed. Please download the database by hand from https://doi.org/10.5880/PIK.2020.006", call. = FALSE)
+    if (is.null(reason)) reason <- paste("status", status)
+    stop("The download failed (", paste(reason, collapse = "; "), "). Please download the database by hand from https://doi.org/10.5880/PIK.2020.006", call. = FALSE)
   }
   unzipDatabase(zipFile, location)
   unlink(zipFile)

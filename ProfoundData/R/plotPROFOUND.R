@@ -1,3 +1,12 @@
+# Sets the panels and margins for n plots, with space for the axis titles and the subtitle (#63).
+# Margins and text are smaller for many panels (e.g. 20 for FLUX). Returns the previous settings.
+setPanels <- function(automaticPanels, n){
+  if (!automaticPanels) return(par(mfrow = c(1, 1), mar = c(4, 4, 4, 2)))
+  size <- if (n > 9) 0.8 else 1
+  par(mfrow = getPanels(n), mar = size * c(3, 3, 2.5, 0.5), mgp = size * c(1.8, 0.6, 0),
+      cex.main = size, cex.lab = size, cex.axis = size)
+}
+
 plotPROFOUND.TREE <-function(tmp){
   data <- tmp[["data"]]
   if(!inherits(data, "data.frame")) stop(paste("Error when querying:", tmp[["item"]]), call. = FALSE)
@@ -32,22 +41,11 @@ plotPROFOUND.TREE <-function(tmp){
       epsilon <- 0.1
       yearRange <- range(dataSpp$year, na.rm = TRUE)
      # cat("There are ");cat(overviewPlots);cat(" plots")
-      if(tmp[["automaticPanels"]] == TRUE){
-        par(mfrow = getPanels(overviewPlots), mar=c(2,2,2,0.5))
-      }else{
-        par(mfrow = c(1,1), mar=c(4,4,4,2))
-      }
+      setPanels(tmp[["automaticPanels"]], overviewPlots)
 
       # Histrogram based on year
-      # create positions for tick marks, one more than number of bars
-      atYear <- 1:(length(unique(dataSpp$year)) + 1)
-      mp <- barplot(table(dataSpp$year),unique(dataSpp$year), main = paste( spp[i], ": Trees by inventory",  sep = ""),
-              xlab = "year", ylab = "N trees", col = NA,  xaxt = "n")
-      # add x-axis with offset positions, with ticks, but without labels.
-      axis(side = 1, at = mp, labels = FALSE)
-      # add x-axis with centered position, with labels, but without ticks.
-      axis(side = 1, at = mp[seq(1, length(unique(dataSpp$year)), 2)],
-           tick = FALSE, labels = unique(dataSpp$year)[seq(1, length(unique(dataSpp$year)), 2)])
+      barplot(table(dataSpp$year), main = paste( spp[i], ": Trees by inventory",  sep = ""),
+              ylab = "N trees", col = NA, las = 2, cex.names = 0.7) # small vertical labels, so that all years are shown
 
       # Plot averaged DBH
       if(plotDBH){
@@ -96,7 +94,7 @@ plotPROFOUND.TREE <-function(tmp){
         HDBHRange <- range(range(dataSpp$dbh1_cm, na.rm = TRUE), range(dataSpp$height1_m, na.rm = TRUE))
         HDBHRange <-c(floor(HDBHRange[1]), ceiling(HDBHRange[2]))
 
-        plot(dataSpp$dbh1_cm, dataSpp$height1_m,  main = paste( spp[i], ": height1_m to dbh1_cm ratio", sep = ""),
+        plot(dataSpp$dbh1_cm, dataSpp$height1_m,  main = paste( spp[i], ": height1_m against dbh1_cm", sep = ""),
              xlab = "dbh1_cm", ylab = "height1_m", xlim = HDBHRange, ylim= HDBHRange,
              pch = 3)
       }
@@ -125,11 +123,7 @@ plotPROFOUND.STAND <-function(tmp){
   for (i in 1:length(spp)){
     dataSpp <- data[data$species == spp[i], ]
     yearRange <- range(dataSpp$year, na.rm = TRUE)
-    if(tmp[["automaticPanels"]] == TRUE){
-      par(mfrow = getPanels(length(plotVariables)), mar=c(2,2,2,0.5))
-    }else{
-      par(mfrow = c(1,1), mar=c(4,4,4,2))
-    }
+    setPanels(tmp[["automaticPanels"]], length(plotVariables))
     for (j in 1:length(plotVariables)){
       lenghtVariable <- length(dataSpp[,plotVariables[j]][!is.na(dataSpp[,plotVariables[j]])])
       if (lenghtVariable > 1 ){
@@ -170,23 +164,18 @@ plotPROFOUND.DAILY <-function(tmp, forcing = NULL){
   if (!is.null(tmp[["aggregated"]])) aggText <- paste("aggregated by", tmp[["aggregated"]], sep = " ")
   plotVariables <- tmp[["variablesChecked"]][!grepl("_qc$",tmp[["variablesChecked"]] )]
   plotVariables <- plotVariables[plotVariables %in% names(data.ts) ]
-  if(tmp[["automaticPanels"]] == TRUE){
-    oldpar <- par(mfrow = getPanels(length(plotVariables)), mar=c(2,2,2,0.5))
-    on.exit(par(oldpar)) 
-  }else{
-    oldpar <- par(mfrow = c(1,1), mar=c(4,4,4,2))
-    on.exit(par(oldpar)) 
-  }
+  oldpar <- setPanels(tmp[["automaticPanels"]], length(plotVariables))
+  on.exit(par(oldpar))
   for (i in 1:length(plotVariables)){
     if(length(data.ts[,  plotVariables[i]][is.na(data.ts[,  plotVariables[i]])]) == length(data.ts[,  plotVariables[i]])){
       warning(paste(plotVariables[i], ": No data to plot", sep=""))
     }else{
       plot(data.ts[,  plotVariables[i]],
            main =  paste( tmp[["dataset"]], " ", forcing, ": ", plotVariables[i], sep =""),
-           xlab = paste("Time period: ", as.character(min(data$date)),"-", as.character(max(data$date)),sep=" "),
-           ylab = "Value")
+           xlab = paste(range(data$date), collapse = " - "),
+           ylab = plotVariables[i])
       if(!is.null(aggText)){
-        mtext(aggText, side = 3, cex = 0.6)
+        mtext(aggText, side = 3, cex = 0.6 * par("cex.lab"))
       }
     }
   }
@@ -210,23 +199,18 @@ plotPROFOUND.HALFHOURLY <- function(tmp){
   }
   plotVariables <- tmp[["variablesChecked"]][!grepl("_qc$",tmp[["variablesChecked"]] )]
   plotVariables <- plotVariables[plotVariables %in% names(data.ts) ]
-  if(tmp[["automaticPanels"]] == TRUE){
-    oldpar <- par(mfrow = getPanels(length(plotVariables)), mar=c(2,2,2,0.5))
-    on.exit(par(oldpar)) 
-  }else{
-    oldpar <- par(mfrow = c(1,1), mar=c(4,4,4,2))
-    on.exit(par(oldpar)) 
-  }
+  oldpar <- setPanels(tmp[["automaticPanels"]], length(plotVariables))
+  on.exit(par(oldpar))
   for (i in 1:length(plotVariables)){
     if(length(data.ts[,  plotVariables[i]][is.na(data.ts[,  plotVariables[i]])]) == length(data.ts[,  plotVariables[i]])){
       warning(paste(plotVariables[i], ": No data to plot", sep=""), call. = FALSE)
     }else{
       plot(data.ts[,  plotVariables[i]],
            main =  paste( tmp[["dataset"]], ": ", plotVariables[i], sep =""),
-           xlab = paste("Time period: ", as.character(min(data$date)),"-", as.character(max(data$date)),sep=" "),
-           ylab = "Value")
+           xlab = paste(range(data$date), collapse = " - "),
+           ylab = plotVariables[i])
       if(!is.null(aggText)){
-        mtext(aggText, side = 3, cex = 0.6)
+        mtext(aggText, side = 3, cex = 0.6 * par("cex.lab"))
       }
     }
   }
@@ -242,21 +226,16 @@ plotPROFOUND.YEARLY <- function(tmp, forcing = NULL){
 
   plotVariables <- tmp[["variablesChecked"]][!grepl("_qc$",tmp[["variablesChecked"]] )]
   plotVariables <- plotVariables[plotVariables %in% names(data.ts) ]
-  if(tmp[["automaticPanels"]] == TRUE){
-    oldpar <- par(mfrow = getPanels(length(plotVariables)), mar=c(2,2,2,0.5))
-    on.exit(par(oldpar)) 
-  }else{
-    oldpar <- par(mfrow = c(1,1), mar=c(4,4,4,2))
-    on.exit(par(oldpar)) 
-  }
+  oldpar <- setPanels(tmp[["automaticPanels"]], length(plotVariables))
+  on.exit(par(oldpar))
   for (i in 1:length(plotVariables)){
     if(length(data.ts[,  plotVariables[i]][is.na(data.ts[,  plotVariables[i]])]) == length(data.ts[,  plotVariables[i]])){
       warning(paste(plotVariables[i], ": No data to plot", sep=""), call. = FALSE)
     }else{
       plot(data.ts[,  plotVariables[i]],
            main =  paste( tmp[["dataset"]]," ", forcing, ": ", plotVariables[i], sep =""),
-           xlab = paste("Time period: ", as.character(min(data$date)),"-", as.character(max(data$date)),sep=" "),
-           ylab = "Value")
+           xlab = paste(range(data$date), collapse = " - "),
+           ylab = plotVariables[i])
     }
   }
 }
@@ -273,15 +252,8 @@ plotPROFOUND.MODIS <- function(tmp){
   plotVariables <- tmp[["variablesChecked"]][!grepl("_qc$",tmp[["variablesChecked"]] )]
   plotVariables <- plotVariables[!grepl("Cor$",plotVariables )]
   plotVariables <- plotVariables[plotVariables %in% names(data.ts) ]
-  if(tmp[["automaticPanels"]] == TRUE){
-    oldpar <- par(mfrow = getPanels(length(plotVariables)), mar=c(2,2,2,0.5))
-    on.exit(par(oldpar)) 
-  }else{
-    oldpar <- par(mfrow = c(1,1), mar=c(4,4,4,2))
-    on.exit(par(oldpar)) 
-  }
-  #par(mar=c(4,4,4,2)) #bltr
-  #par(mar=c(2,2,2,0.5)) #bltr
+  oldpar <- setPanels(tmp[["automaticPanels"]], length(plotVariables))
+  on.exit(par(oldpar))
   for (i in 1:length(plotVariables)){
     if(length(data.ts[,  plotVariables[i]][is.na(data.ts[,  plotVariables[i]])]) == length(data.ts[,  plotVariables[i]])){
       warning(paste(plotVariables[i], ": No data to plot", sep=""), call. = FALSE)
@@ -289,9 +261,9 @@ plotPROFOUND.MODIS <- function(tmp){
       ylim <- range(data.ts[is.finite(data.ts[,  plotVariables[i]]),  plotVariables[i]], na.rm = TRUE)
       plot(data.ts[,  plotVariables[i]],
            main =  paste( tmp[["dataset"]], ": ", plotVariables[i], sep =""),
-           xlab = paste("Time period: ", as.character(min(data$date)),"-", as.character(max(data$date)),sep=" "),
-           ylab = "Value", ylim = ylim)
-      if(!is.null(tmp[["aggregated"]])) mtext(paste("aggregated by", tmp[["aggregated"]]), side = 3, cex = 0.6)
+           xlab = paste(range(data$date), collapse = " - "),
+           ylab = plotVariables[i], ylim = ylim)
+      if(!is.null(tmp[["aggregated"]])) mtext(paste("aggregated by", tmp[["aggregated"]]), side = 3, cex = 0.6 * par("cex.lab"))
     }
   }
 }

@@ -1,5 +1,10 @@
 # ProfoundData 0.3.1
 
+## Bug fixes
+
+- plotData(): the default plots (automaticPanels = TRUE) had no axis titles, and otherwise the y-axis was often labelled "Value"; now the axis titles are shown, with the variable name and unit on the y-axis. Subtitles such as "aggregated by month" no longer overlap the title, and the bar chart of TREE labels every inventory year instead of at most every second one (#63).
+- downloadDatabase(): if the download fails, the error now gives the reason (#63).
+
 ## Documentation
 
 - ?writeSim2netCDF lists how the files differ from the ISIMIP2b forest protocol, and says that the column time must hold calendar years (#63, #68).

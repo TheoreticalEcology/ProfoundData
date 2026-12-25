@@ -58,3 +58,29 @@ test_that("plotData() and summarizeData() with the database", {
   expect_equal(nrow(suppressMessages(summarizeData("TREE", site = "bily_kriz", by = "year"))), 19)
   expect_error(summarizeData("CLIMATE_LOCAL", site = "bily_kriz", by = "week"), "Invalid by value")
 })
+
+# fixes #63
+test_that("plots show the axis titles, and the bar chart of TREE labels each year", {
+  pdf(NULL)
+  for (n in c(1, 9, 20)) { # the margins have space for the axis titles
+    ProfoundData:::setPanels(TRUE, n)
+    expect_true(all(par("mar")[1:2] >= par("mgp")[1] + par("cex.lab")))
+  }
+  dev.off()
+
+  file <- tempfile(fileext = ".pdf")
+  on.exit(unlink(file))
+  plotText <- function(f, tmp) { # text in the plots
+    pdf(file, compress = FALSE, useKerning = FALSE)
+    tryCatch(suppressMessages(f(c(tmp, automaticPanels = TRUE))), finally = dev.off())
+    lines <- grep("Tj", readLines(file, warn = FALSE), value = TRUE, useBytes = TRUE)
+    sub(".*\\((.*)\\) Tj.*", "\\1", lines, useBytes = TRUE)
+  }
+  days <- data.frame(date = as.Date("2011-01-01") + 0:2, year = 2011, mo = 1, day = 1:3, tmean_degC = 1:3)
+  expect_true("tmean_degC" %in% plotText(ProfoundData:::plotPROFOUND.DAILY,
+                                         list(data = days, dataset = "CLIMATE_LOCAL", variablesChecked = "tmean_degC")))
+  trees <- data.frame(species = "a", year = rep(1991:2014, each = 3), dbh1_cm = 1:72, height1_m = 1:72)
+  text <- plotText(ProfoundData:::plotPROFOUND.TREE, list(data = trees))
+  expect_true(all(c("N trees", "dbh1_cm", "height1_m") %in% text))
+  expect_true(all(1991:2014 %in% text))
+})
