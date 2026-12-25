@@ -44,8 +44,11 @@ plotPROFOUND.TREE <-function(tmp){
       setPanels(tmp[["automaticPanels"]], overviewPlots)
 
       # Histrogram based on year
-      barplot(table(dataSpp$year), main = paste( spp[i], ": Trees by inventory",  sep = ""),
-              ylab = "N trees", col = NA, las = 2, cex.names = 0.7) # small vertical labels, so that all years are shown
+      nTrees <- table(dataSpp$year)
+      mp <- barplot(nTrees, main = paste( spp[i], ": Trees by inventory",  sep = ""),
+                    xlab = "year", ylab = "N trees", col = NA, axisnames = FALSE)
+      # mtext() instead of axis(), which leaves out labels if space is short (#63)
+      mtext(names(nTrees), side = 1, at = mp, line = 0.1, las = 2, cex = 0.6 * par("cex"))
 
       # Plot averaged DBH
       if(plotDBH){
