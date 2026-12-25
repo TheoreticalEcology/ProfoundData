@@ -129,3 +129,29 @@ test_that("main functions work on the synthetic database", {
   on.exit(dev.off(), add = TRUE)
   expect_error(plotData("CLIMATE_LOCAL", site = "soro", variables = "tmean_degC"), NA)
 })
+
+# fixes #80
+test_that("forcingCondition without forcingDataset returns all forcing datasets, and unknown values give a clear error", {
+  old <- ProfoundData:::dbConnection()
+  on.exit(do.call(ProfoundData:::dbConnection, old))
+  setDB(makeTestDB())
+
+  x <- getData("CLIMATE_ISIMIP2B", site = "soro", forcingCondition = "rcp2p6")
+  expect_equal(unique(paste(x$forcingDataset, x$forcingCondition)), c("GFDLESM2M rcp2p6", "MIROC5 rcp2p6"))
+  expect_equal(nrow(x), 6)
+  x <- getData("CLIMATE_ISIMIP2B", site = "soro", forcingCondition = "rcp2p6", collapse = FALSE)
+  expect_equal(nrow(x$MIROC5$rcp2p6), 3)
+  expect_equal(nrow(getData("CLIMATE_ISIMIP2B", site = "soro", forcingDataset = "MIROC5", forcingCondition = "rcp2p6")), 3)
+
+  expect_equal(summarizeData("CLIMATE_ISIMIP2B", site = "soro", forcingCondition = "rcp2p6")$forcingDataset, c("GFDLESM2M", "MIROC5"))
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+  expect_error(plotData("CLIMATE_ISIMIP2B", site = "soro", forcingCondition = "rcp2p6"), NA)
+
+  expect_error(getData("CLIMATE_ISIMIP2B", site = "soro", forcingCondition = "rcp26"),
+               "Invalid forcingCondition 'rcp26'. Available for CLIMATE_ISIMIP2B: historical, rcp2p6")
+  expect_error(getData("CLIMATE_ISIMIP2B", site = "soro", forcingDataset = "GFDL", forcingCondition = "rcp2p6"),
+               "Invalid forcingDataset 'GFDL'. Available for CLIMATE_ISIMIP2B: GFDLESM2M, MIROC5")
+  expect_error(getData("CLIMATE_LOCAL", site = "soro", forcingDataset = "MIROC5"), "'forcingDataset' cannot be used with CLIMATE_LOCAL")
+  expect_error(getData("NOPE", site = "soro", forcingDataset = "MIROC5"), "Invalid dataset")
+})

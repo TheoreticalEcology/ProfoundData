@@ -337,7 +337,7 @@ names(data[[1]])
 
 ### forcingDataset, forcingCondition
 
-With the function arguments *forcingDataset* and *forcingCondition* it is possible to select specific forcing datasets and conditions, respectively. These arguments are relevant for ISIMIP datasets. 
+With the function arguments *forcingDataset* and *forcingCondition* it is possible to select specific forcing datasets and conditions, respectively. These arguments are relevant for ISIMIP datasets. With *forcingCondition* alone, the data of all forcing datasets with this condition are returned. 
 
 ```{r, echo=T, message= F, warning=F}
 data <- getData( dataset ="CLIMATE_ISIMIP2B", site ="soro", forcingDataset="GFDLESM2M", forcingCondition ="rcp2p6")

@@ -28,5 +28,15 @@ makeTestDB <- function(file = tempfile(fileext = ".sqlite")) {
   for (tab in c("TREE_fasy", "TREE_fasy_21")) RSQLite::dbWriteTable(conn, tab, tree)
   RSQLite::dbWriteTable(conn, "CLIMATE_LOCAL", climate[0, ])
   RSQLite::dbWriteTable(conn, "CLIMATE_LOCAL_21", climate)
+  # ISIMIP climate with two forcing datasets and two conditions (without the tables of forcing datasets alone)
+  isimip <- cbind(climate[rep(1:3, 4), c("record_id", "site", "site_id", "date", "day", "mo", "year", "p_mm")],
+                  forcingDataset = rep(c("GFDLESM2M", "MIROC5"), each = 6), forcingCondition = rep(c("historical", "rcp2p6"), each = 3))
+  RSQLite::dbWriteTable(conn, "CLIMATE_ISIMIP2B", isimip[0, ])
+  RSQLite::dbWriteTable(conn, "CLIMATE_ISIMIP2B_21", isimip)
+  for (f in split(isimip, paste(isimip$forcingDataset, isimip$forcingCondition, sep = "_"))) {
+    tab <- paste("CLIMATE_ISIMIP2B", f$forcingDataset[1], f$forcingCondition[1], sep = "_")
+    RSQLite::dbWriteTable(conn, tab, f[0, ])
+    RSQLite::dbWriteTable(conn, paste0(tab, "_21"), f)
+  }
   file
 }

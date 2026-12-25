@@ -8,7 +8,7 @@
 #' @param forcingDataset a character string providing the name of a forcingDataset.
 #' Only relevant for ISIMIP datasets.
 #' @param forcingCondition a character string providing the name of a forcingCondition.
-#' Only relevant for ISIMIP datasets.
+#' Only relevant for ISIMIP datasets. Without forcingDataset, the data of all forcing datasets with this condition are used.
 #' @param species a character string providing the species name or species id.
 #' @param variables  a character array holding the variables to be returned. Default  is all variables.
 #' @param quality a number indicating the quality threshold to be used. Default is none. See Details in \code{\link{getData}}.
@@ -35,6 +35,13 @@
 #' By default, decreasing is set to this direction.
 #' Requested variables without values, and variables that quality filtering leaves without values, are dropped with a warning. Please
 #' check the metadata of each dataset before using this parameter.
+#'
+#' In the half-hourly datasets (FLUX, METEOROLOGICAL, SOILTS, ATMOSPHERICHEATCONDUCTION), timestampStart and
+#' timestampEnd are codes of the form YYYYMMDDhhmm (class integer64), e.g. 200507010030 for 2005-07-01 00:30.
+#' Differences of these codes are not durations, and their means are not valid times. For calculations, convert
+#' the column date, which holds the start of the half hour as a character string, e.g.
+#' as.POSIXct(data$date, tz = "UTC"). Here, UTC only avoids shifts by daylight saving time in the conversion;
+#' it is not the time zone of the data.
 #' @note To report errors in the package or the data, please use the issue tracker
 #' in the GitHub repository of ProfoundData \url{https://github.com/TheoreticalEcology/ProfoundData}
 #' @export

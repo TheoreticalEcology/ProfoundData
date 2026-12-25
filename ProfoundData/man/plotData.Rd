@@ -31,7 +31,7 @@ plotData(
 Only relevant for ISIMIP datasets.}
 
 \item{forcingCondition}{a character string providing the name of a forcingCondition.
-Only relevant for ISIMIP datasets.}
+Only relevant for ISIMIP datasets. Without forcingDataset, the data of all forcing datasets with this condition are used.}
 
 \item{species}{a character string providing the species name or species id.}
 

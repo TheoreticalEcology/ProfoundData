@@ -8,7 +8,7 @@
 #' @param forcingDataset a character string providing the name of a forcingDataset.
 #' Only relevant for ISIMIP datasets.
 #' @param forcingCondition a character string providing the name of a forcingCondition.
-#' Only relevant for ISIMIP datasets.
+#' Only relevant for ISIMIP datasets. Without forcingDataset, the data of all forcing datasets with this condition are used.
 #' @param species a character string providing the species name or species id.
 #' @param variables a character array holding the variables to be plotted. Default  is all variables.
 #' @inheritParams getData
