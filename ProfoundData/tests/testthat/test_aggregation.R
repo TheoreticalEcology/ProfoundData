@@ -71,7 +71,7 @@ test_that("plots show the axis titles, and the bar chart of TREE labels each yea
   file <- tempfile(fileext = ".pdf")
   on.exit(unlink(file))
   plotText <- function(f, tmp) { # text in the plots
-    pdf(file, compress = FALSE, useKerning = FALSE)
+    pdf(file, 4.5, 4.5, compress = FALSE, useKerning = FALSE) # small, so that axis() would leave out years
     tryCatch(suppressMessages(f(c(tmp, automaticPanels = TRUE))), finally = dev.off())
     lines <- grep("Tj", readLines(file, warn = FALSE), value = TRUE, useBytes = TRUE)
     sub(".*\\((.*)\\) Tj.*", "\\1", lines, useBytes = TRUE)

@@ -4,7 +4,7 @@ setPanels <- function(automaticPanels, n){
   if (!automaticPanels) return(par(mfrow = c(1, 1), mar = c(4, 4, 4, 2)))
   size <- if (n > 9) 0.8 else 1
   par(mfrow = getPanels(n), mar = size * c(3, 3, 2.5, 0.5), mgp = size * c(1.8, 0.6, 0),
-      cex.main = size, cex.lab = size, cex.axis = size)
+      cex.main = size, cex.lab = size, cex.axis = size, las = 0)
 }
 
 plotPROFOUND.TREE <-function(tmp){
