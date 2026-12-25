@@ -44,4 +44,4 @@ Rscript regressionRun.R output/lib-new output/run-new.rds > output/run-new.log 2
 Rscript regressionCompare.R output/run-old.rds output/run-new.rds > output/compare.txt
 ```
 
-Each run takes about 20 min (version 0.2.1 up to about 50 min, because `browseData("DATASETS", variables = TRUE)` takes 8 to 27 min there). Calls that a version does not support are recorded as errors. Elapsed times are from a single run and depend on the load of the computer, so differences of less than about a factor of two are not meaningful.
+With version 0.3.0 a run takes about 20 min, with newer versions less (version 0.2.1 up to about 50 min, because `browseData("DATASETS", variables = TRUE)` takes 8 to 27 min there). Calls that a version does not support are recorded as errors. Elapsed times are from a single run and depend on the load of the computer, so differences of less than about a factor of two are not meaningful.

@@ -2,9 +2,13 @@
 
 ## Bug fixes
 
-- browseData(): listing the sites of a dataset, the datasets of a site or the extended overview (collapse = FALSE) took one to several minutes; now it takes less than a second (#80).
-- browseData("TREESPECIES") returns the table of tree species (also with site, before: 0), and the tables of single species (e.g. browseData("TREE_fasy")) return the sites with data; before, both stopped after a few minutes with "undefined columns selected". getData("TREESPECIES") now points to browseData(), and browseData("DATASETS", site = ) says how to list the datasets of a site (#80).
+- browseData(): listing the sites of a dataset, the datasets of a site or the extended overview (collapse = FALSE) took one to several minutes; now it takes about a second (#80).
+- browseData("TREESPECIES") returns the table of tree species (also with site, before: 0), and the tables of single species (e.g. browseData("TREE_fasy")) return the sites with data; before, both stopped after a few minutes with "undefined columns selected". getData("TREESPECIES") now points to browseData(), and browseData("DATASETS", site = "soro") says how to list the datasets of a site (#80).
 - reportDB() no longer gives warnings about a changed working directory, the vignette title and the deprecated pandoc option --mathjax (#80).
+
+## Documentation
+
+- ?browseData says that the site descriptions are read with getData() (#63), and ?reportDB gives a realistic run time (#80).
 
 # ProfoundData 0.3.0
 
