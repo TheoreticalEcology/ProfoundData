@@ -5488,7 +5488,8 @@ many cases SOIL is a collection of tables.</p>
 <p>With the function arguments <em>forcingDataset</em> and
 <em>forcingCondition</em> it is possible to select specific forcing
 datasets and conditions, respectively. These arguments are relevant for
-ISIMIP datasets.</p>
+ISIMIP datasets. With <em>forcingCondition</em> alone, the data of all
+forcing datasets with this condition are returned.</p>
 <div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">getData</span>( <span class="at">dataset =</span><span class="st">&quot;CLIMATE_ISIMIP2B&quot;</span>, <span class="at">site =</span><span class="st">&quot;soro&quot;</span>, <span class="at">forcingDataset=</span><span class="st">&quot;GFDLESM2M&quot;</span>, <span class="at">forcingCondition =</span><span class="st">&quot;rcp2p6&quot;</span>)</span></code></pre></div>
 <div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(data), <span class="at">align =</span> <span class="st">&quot;l&quot;</span>)</span></code></pre></div>
 <table style="width:99%;">

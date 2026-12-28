@@ -29,7 +29,7 @@ getData(
 Only relevant for ISIMIP datasets.}
 
 \item{forcingCondition}{a character string providing the name of a forcingCondition.
-Only relevant for ISIMIP datasets.}
+Only relevant for ISIMIP datasets. Without forcingDataset, the data of all forcing datasets with this condition are used.}
 
 \item{species}{a character string providing the species name or species id.}
 
@@ -68,6 +68,13 @@ datasets, 0 is the best class (e.g. 0 = measured, 1 = good quality gap-filling; 
 By default, decreasing is set to this direction.
 Requested variables without values, and variables that quality filtering leaves without values, are dropped with a warning. Please
 check the metadata of each dataset before using this parameter.
+
+In the half-hourly datasets (FLUX, METEOROLOGICAL, SOILTS, ATMOSPHERICHEATCONDUCTION), timestampStart and
+timestampEnd are codes of the form YYYYMMDDhhmm (class integer64), e.g. 200507010030 for 2005-07-01 00:30.
+Differences of these codes are not durations, and their means are not valid times. For calculations, convert
+the column date, which holds the start of the half hour as a character string, e.g.
+as.POSIXct(data$date, tz = "UTC"). Here, UTC only avoids shifts by daylight saving time in the conversion;
+it is not the time zone of the data.
 }
 \note{
 To report errors in the package or the data, please use the issue tracker
@@ -111,6 +118,8 @@ data <- getData(dataset ="CLIMATE_ISIMIP2B", site ="soro",
                  forcingDataset="GFDLESM2M", forcingCondition ="rcp2p6")
 # which is equivalent to
 data <- getData(dataset ="CLIMATE_ISIMIP2B_GFDLESM2M_rcp2p6", site ="soro")
+# One forcing condition of all forcing datasets
+data <- getData(dataset ="CLIMATE_ISIMIP2B", site ="soro", forcingCondition ="rcp2p6")
 
 # Specify variables
 data <- getData(dataset ="CLIMATE_ISIMIP2B", site ="soro",

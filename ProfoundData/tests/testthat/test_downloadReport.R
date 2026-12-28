@@ -55,7 +55,7 @@ test_that("reportDB() writes the report outside the package library", {
   out <- tempfile("report")
   dir.create(out)
   on.exit(unlink(out, recursive = TRUE))
-  report <- suppressWarnings(suppressMessages(reportDB(outDir = out)))
+  expect_warning(report <- suppressMessages(reportDB(outDir = out)), NA) # no warnings, #80
   expect_true(file.exists(report))
   expect_equal(normalizePath(dirname(report), winslash = "/"), normalizePath(out, winslash = "/"))
   expect_equal(list.files(rmdDir, recursive = TRUE), before)

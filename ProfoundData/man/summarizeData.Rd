@@ -27,7 +27,7 @@ summarizeData(
 Only relevant for ISIMIP datasets.}
 
 \item{forcingCondition}{a character string providing the name of a forcingCondition.
-Only relevant for ISIMIP datasets.}
+Only relevant for ISIMIP datasets. Without forcingDataset, the data of all forcing datasets with this condition are used.}
 
 \item{by}{a character string indicating how to summarize the data with mode = "data": "year"
 (default) or "total" (mean annual value over the complete years in the data or period). For FLUX, "day" is

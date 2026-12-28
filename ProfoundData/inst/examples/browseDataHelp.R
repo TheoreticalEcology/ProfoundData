@@ -25,6 +25,9 @@ available <- browseData(site ="le_bray", dataset = "CLIMATE_LOCAL")
 # See version history
 version <- browseData(dataset = "VERSION")
 
+# See tree species and their ids
+species <- browseData(dataset = "TREESPECIES")
+
 # See metadata
 metadata <- browseData(dataset = "METADATA_DATASETS")
 metadata <- browseData(dataset = "METADATA_CLIMATE_LOCAL")

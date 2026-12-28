@@ -12,6 +12,7 @@
 #' @return \itemize{
 #'    \item if no arguments,  an overview of available data
 #'    \item  if metadata, the requested metadata
+#'    \item  if dataset is "TREESPECIES", the table of tree species and their ids
 #'    \item  if dataset and variables, available variables for a dataset
 #'    \item  if dataset, available sites for the dataset
 #'    \item  if site, available datasets for a site
@@ -21,7 +22,8 @@
 #'
 #' @keywords ProfoundData
 #' @details  Besides providing information on available data, this function allows
-#' to access the database metadata, policy,  data sources and site descriptions.
+#' to access the database metadata, policy, data sources, version history and tree species.
+#' The site descriptions are read with \code{\link{getData}} (\code{dataset = "SITEDESCRIPTION"}).
 #' @note To report errors in the package or the data, please use the issue tracker
 #' in the GitHub repository of ProfoundData \url{https://github.com/TheoreticalEcology/ProfoundData}
 #' @example /inst/examples/browseDataHelp.R
@@ -37,7 +39,7 @@ browseData <- function(dataset = NULL, site = NULL,  location = NULL, variables 
 
   # 1. See everything for site
   if(is.null(site) & is.null(dataset)){
-    table <- dbCall(RSQLite::dbGetQuery, if (collapse) "SELECT * FROM OVERVIEW" else "SELECT * FROM OVERVIEW_EXTENDED")
+    table <- if (collapse) dbCall(RSQLite::dbGetQuery, "SELECT * FROM OVERVIEW") else getOverview()
     # return the entire table
     #cat("Returning the overview table")
     # prepare the query
@@ -66,9 +68,11 @@ browseData <- function(dataset = NULL, site = NULL,  location = NULL, variables 
       table <- getPolicy(dataset)
     }else if (dataset == "SITEDESCRIPTION" ){
      stop("Please use getData() to read this dataset", call. = FALSE)
+    }else if (dataset == "TREESPECIES" && !variables){
+      table <- getTreeSpecies()
     }else{
 
-      if (!getDatasets(dataset)){stop("The dataset is not available. Please use browseData(\"DATASETS\") to see the available datasets.")}
+      if (!getDatasets(dataset) || (!variables && !dataset %in% getDatasets())){stop("The dataset is not available. Please use browseData(\"DATASETS\") to see the available datasets.")}
 
       # b. See all variables for all datast
       if(variables){
@@ -78,19 +82,19 @@ browseData <- function(dataset = NULL, site = NULL,  location = NULL, variables 
         #colnames(table) <- c("dataset", "variables")
       }else{
       # c. See what site have the dataset
-        table <- dbCall(RSQLite::dbGetQuery, "SELECT * FROM OVERVIEW_EXTENDED")
-        columns <- c("site_id", "site", dataset)
-        table <- table[table[[dataset]]==1, columns ]
+        table <- getOverview(dataset)
+        table <- table[table[[dataset]]==1, ]
       }
     }
   }else if(is.null(dataset)){
     site <- getsites(site)
     # return the entire table
     if (!site){stop("The site is not available. Please use browseData(\"SITES\") to see the available sites.")}
-    table <- dbCall(RSQLite::dbGetQuery, "SELECT * FROM OVERVIEW_EXTENDED")
+    table <- getOverview()
     table <- table[table$site_id == site, ] # c(1:14) THE entire table
 
   }else{
+    if (dataset == "DATASETS") stop("Please leave out dataset to see the datasets of a site, e.g. browseData(site = \"soro\")", call. = FALSE)
     site <- getsites(site)
     if (!getDatasets(dataset) || !site ){stop("Invalid dataset and/or site")}
     if (dataset == "VERSION"){
@@ -104,6 +108,8 @@ browseData <- function(dataset = NULL, site = NULL,  location = NULL, variables 
       table <- getPolicy(dataset, site)
     }else if (dataset == "SITEDESCRIPTION" ){
       stop("Please use getData() to read this dataset", call. = FALSE)
+    }else if (dataset == "TREESPECIES"){
+      table <- getTreeSpecies()
     }else{
       table <- checkAvailable(dataset, site)
     }

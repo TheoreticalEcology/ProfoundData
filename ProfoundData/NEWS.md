@@ -1,3 +1,17 @@
+# ProfoundData 0.3.1
+
+## Bug fixes
+
+- browseData(): listing the sites of a dataset, the datasets of a site or the extended overview (collapse = FALSE) took one to several minutes; now it takes about a second (#80).
+- browseData("TREESPECIES") returns the table of tree species (also with site, before: 0), and the tables of single species (e.g. browseData("TREE_fasy")) return the sites with data; before, both stopped after a few minutes with "undefined columns selected". getData("TREESPECIES") now points to browseData(), and browseData("DATASETS", site = "soro") says how to list the datasets of a site (#80).
+- getData(), plotData() and summarizeData(): for the climate datasets CLIMATE_ISIMIP2B, CLIMATE_ISIMIP2BLBC and CLIMATE_ISIMIPFT, forcingCondition without forcingDataset stopped with "Invalid dataset"; now the data of all forcing datasets with this condition are used. If a value of forcingDataset or forcingCondition does not exist for the dataset, the error now names the argument and, where there are any, the available values (#80).
+- reportDB() no longer gives warnings about a changed working directory, the vignette title and the deprecated pandoc option --mathjax (#80).
+
+## Documentation
+
+- ?browseData says that the site descriptions are read with getData() (#63), and ?reportDB gives a realistic run time (#80).
+- ?getData explains the format of timestampStart and timestampEnd in the half-hourly datasets (#80).
+
 # ProfoundData 0.3.0
 
 This release brings the package back to CRAN and adapts it to version 0.3 of the PROFOUND database (doi:10.5880/PIK.2020.006). Most changes fix errors in how data are read, filtered, summarized, plotted and exported. Some of them change results or make calls stop that worked in 0.2.1; these are marked **Breaking** below. Known problems in the contents of database version 0.3 are listed in ?ProfoundData.

@@ -26,7 +26,7 @@ Rscript userTest.R setup arguments   # only some sections
 Rscript userTest.R report            # reportDB(), takes 10 to 25 min
 ```
 
-Sections: `setup` (setDB, browseData), `datasets` (getData for every dataset at a site with and one without flux data), `arguments` (period, variables, quality, collapse, forcing, species, wrong arguments), `summaries` (summarizeData, plotData, queryDB), `netcdf` (writeSim2netCDF), `plausibility` (database values), `report` (reportDB, not run by default). Without arguments, all sections except `report` run (about 220 calls). This takes about 15 to 35 min, mostly for the `browseData()` calls that read the database view OVERVIEW_EXTENDED (one to several minutes each, depending on the load of the computer).
+Sections: `setup` (setDB, browseData), `datasets` (getData for every dataset at a site with and one without flux data), `arguments` (period, variables, quality, collapse, forcing, species, wrong arguments), `summaries` (summarizeData, plotData, queryDB), `netcdf` (writeSim2netCDF), `plausibility` (database values), `report` (reportDB, not run by default). Without arguments, all sections except `report` run (about 220 calls). With versions up to 0.3.0 this takes about 15 to 35 min, mostly for the `browseData()` calls that read the database view OVERVIEW_EXTENDED (one to several minutes each); newer versions do not read this view and are faster.
 
 Results: `output/userTest_results.csv` (one row per call with expected and observed behaviour and PASS/FAIL), plots `output/p*.png`, netCDF files in `output/nc/`. A FAIL is not necessarily a bug, but each one should be looked at; the summary at the end of the log lists them.
 
@@ -44,4 +44,4 @@ Rscript regressionRun.R output/lib-new output/run-new.rds > output/run-new.log 2
 Rscript regressionCompare.R output/run-old.rds output/run-new.rds > output/compare.txt
 ```
 
-Each run takes about 20 min (version 0.2.1 up to about 50 min, because `browseData("DATASETS", variables = TRUE)` takes 8 to 27 min there). Calls that a version does not support are recorded as errors. Elapsed times are from a single run and depend on the load of the computer, so differences of less than about a factor of two are not meaningful.
+With version 0.3.0 a run takes about 20 min, with newer versions less (version 0.2.1 up to about 50 min, because `browseData("DATASETS", variables = TRUE)` takes 8 to 27 min there). Calls that a version does not support are recorded as errors. Elapsed times are from a single run and depend on the load of the computer, so differences of less than about a factor of two are not meaningful.

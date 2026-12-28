@@ -25,8 +25,17 @@ parseQuery <- function(dataset, site, forcingDataset = NULL,
     if (!is.null(options[[o]]) && (!is.character(options[[o]]) || length(options[[o]]) != 1 || is.na(options[[o]])))
       stop("'", o, "' must be a single character string.", call. = FALSE)
   }
-  if(!is.null(forcingDataset)) dataset <- paste(dataset, gsub("[ +-]", "", forcingDataset), sep = "_")
-  if(!is.null(forcingCondition)) dataset <- paste(dataset, gsub("[ +-]", "", forcingCondition), sep = "_")
+  where <- NULL
+  forcing <- lapply(options[c("forcingDataset", "forcingCondition")], gsub, pattern = "[ +-]", replacement = "")
+  if (length(unlist(forcing)) > 0){
+    table <- paste(c(dataset, unlist(forcing)), collapse = "_")
+    if (!getDatasets(table) && getDatasets(dataset)){
+      checkForcing(dataset, forcing)
+      # there are no tables for a forcing condition of all forcing datasets, fixes #80
+      if (is.null(forcingDataset)) where <- paste0("WHERE forcingCondition = '", forcing$forcingCondition, "'")
+    }
+    if (is.null(where)) dataset <- table
+  }
   if(dataset == "TREE" || dataset == "STAND"){
     if(!is.null(species)){
       species <- gsub("-", "",  species)
@@ -51,7 +60,7 @@ parseQuery <- function(dataset, site, forcingDataset = NULL,
   if(is.null(tmp[["variables"]])) tmp[["dropVariables"]] <- FALSE
   dataset <- getDatasets(tmp[["dataset"]])
   if (!dataset) stop("Invalid dataset. Please use browseData(\"DATASETS\") to see the available datasets", call. = FALSE)
-  if (tmp[["dataset"]] == "VERSION" || grepl("METADATA", tmp[["dataset"]]) || tmp[["dataset"]] == "POLICY" || tmp[["dataset"]] == "SOURCE" ){
+  if (tmp[["dataset"]] == "VERSION" || grepl("METADATA", tmp[["dataset"]]) || tmp[["dataset"]] %in% c("POLICY", "SOURCE", "TREESPECIES")){
     stop(paste("Use browseData for accessing", tmp[["dataset"]]), call. = FALSE)
   }
   message("Checking site")
@@ -84,12 +93,24 @@ parseQuery <- function(dataset, site, forcingDataset = NULL,
         stop("The dataset is not available for the site. Please use browseData() to check data availability", call. = FALSE)
       }
     }
-    tmp[["item"]] <- paste( "SELECT * FROM", paste(tmp[["dataset"]], tmp[["site"]], sep = "_") ,sep = " ")
+    tmp[["item"]] <- paste( "SELECT * FROM", paste(tmp[["dataset"]], tmp[["site"]], sep = "_"), where, sep = " ")
   }
   # return the tmp object
   return(tmp)
 }
 
-
-
-
+# Stops if a forcing dataset or condition does not exist for the dataset, and lists the available ones (#80).
+# They are part of the table names, e.g. CLIMATE_ISIMIP2B_GFDLESM2M_rcp2p6.
+# forcing: list with the elements forcingDataset and forcingCondition (empty if not given)
+checkForcing <- function(dataset, forcing){
+  tables <- getDatasets()
+  values <- unique(unlist(strsplit(substring(tables[startsWith(tables, paste0(dataset, "_"))], nchar(dataset) + 2), "_")))
+  isCondition <- grepl("^(historical|piControl|rcp)", values) # add new conditions of later database versions here
+  available <- list(forcingDataset = values[!isCondition], forcingCondition = values[isCondition])
+  if (!grepl("ISIMIP", dataset)) available <- NULL # e.g. TREE_fasy
+  for (o in names(forcing)){
+    if (all(forcing[[o]] %in% available[[o]])) next
+    if (length(available[[o]]) == 0) stop("'", o, "' cannot be used with ", dataset, call. = FALSE)
+    stop("Invalid ", o, " '", forcing[[o]], "'. Available for ", dataset, ": ", paste(available[[o]], collapse = ", "), call. = FALSE)
+  }
+}

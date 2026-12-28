@@ -14,7 +14,7 @@
 #' @param forcingDataset a character string providing the name of a forcingDataset.
 #' Only relevant for ISIMIP datasets.
 #' @param forcingCondition a character string providing the name of a forcingCondition.
-#' Only relevant for ISIMIP datasets.
+#' Only relevant for ISIMIP datasets. Without forcingDataset, the data of all forcing datasets with this condition are used.
 #' @inheritParams getData
 #' @param mode a character string indicating whether to display the data summary (data) or an overview (overview).
 #' @return a data frame with the summary values

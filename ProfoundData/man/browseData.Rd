@@ -29,6 +29,7 @@ data overview, if neither site nor dataset are passed to the function.}
 \itemize{
    \item if no arguments,  an overview of available data
    \item  if metadata, the requested metadata
+   \item  if dataset is "TREESPECIES", the table of tree species and their ids
    \item  if dataset and variables, available variables for a dataset
    \item  if dataset, available sites for the dataset
    \item  if site, available datasets for a site
@@ -42,7 +43,8 @@ PROFOUND database.
 }
 \details{
 Besides providing information on available data, this function allows
-to access the database metadata, policy,  data sources and site descriptions.
+to access the database metadata, policy, data sources, version history and tree species.
+The site descriptions are read with \code{\link{getData}} (\code{dataset = "SITEDESCRIPTION"}).
 }
 \note{
 To report errors in the package or the data, please use the issue tracker
@@ -75,6 +77,9 @@ available <- browseData(site ="le_bray", dataset = "CLIMATE_LOCAL")
 
 # See version history
 version <- browseData(dataset = "VERSION")
+
+# See tree species and their ids
+species <- browseData(dataset = "TREESPECIES")
 
 # See metadata
 metadata <- browseData(dataset = "METADATA_DATASETS")

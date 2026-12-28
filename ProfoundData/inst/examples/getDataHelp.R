@@ -35,6 +35,8 @@ data <- getData(dataset ="CLIMATE_ISIMIP2B", site ="soro",
                  forcingDataset="GFDLESM2M", forcingCondition ="rcp2p6")
 # which is equivalent to
 data <- getData(dataset ="CLIMATE_ISIMIP2B_GFDLESM2M_rcp2p6", site ="soro")
+# One forcing condition of all forcing datasets
+data <- getData(dataset ="CLIMATE_ISIMIP2B", site ="soro", forcingCondition ="rcp2p6")
 
 # Specify variables
 data <- getData(dataset ="CLIMATE_ISIMIP2B", site ="soro",
