@@ -17,13 +17,13 @@ downloaded again, and its path is returned.}
 a string with the path to the database file, for use in \code{\link{setDB}}
 }
 \description{
-This function downloads the PROFOUND database (version 0.3, doi:10.5880/PIK.2020.006) and unzips it.
+This function downloads the PROFOUND database (version 0.3, \doi{10.5880/PIK.2020.006}) and unzips it.
 }
 \details{
 This is a convenience function to download the PROFOUND database. The download is a zip file of 2.8 GB,
 which contains the database file ProfoundData.sqlite of 8.3 GB; about 11 GB of free disk space are needed while unzipping.
 The zip file is deleted after the database has been unzipped and checked for completeness (file size). If the download or unzipping fails, please
-download the database by hand (doi:10.5880/PIK.2020.006). The download may take long; it is
+download the database by hand (\doi{10.5880/PIK.2020.006}). The download may take long; it is
 allowed to take up to 3 hours, or longer if \code{options("timeout")} is set to a larger value.
 }
 \examples{

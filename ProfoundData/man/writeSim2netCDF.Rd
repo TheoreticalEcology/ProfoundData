@@ -63,16 +63,41 @@ TRUE if a file was written for every output variable, otherwise FALSE
  (with a message explaining the problem).
 }
 \description{
-This function transforms simulation results into netCDF files following the ISIMIP2 protocol
+This function transforms simulation results into netCDF files based on the ISIMIP2b forest protocol
 }
 \details{
 The function transforms your simulation output data frame into several netCDF
--files and writes them into the indicated folder using the naming convention of
+files and writes them into the indicated folder, with file names based on the naming convention of
  the ISIMIP2(B)-protocol (\url{https://www.isimip.org/protocol/}). Units and long names
  of variables will be created automatically. Variable names and species,
  disturbance and dbh-class codes follow Tables 37 and 38 of the ISIMIP2b
  protocol for regional forests (version of 31 January 2021).
 }
+\section{Differences from the ISIMIP2b protocol}{
+
+The files do not fully conform to ISIMIP2b. They differ from the forest protocol and from the
+ISIMIP instructions for preparing simulation files
+(\url{https://www.isimip.org/protocol/preparing-simulation-files/}) in these points:
+\itemize{
+ \item File name: there is no identifier for the bias correction, arguments are used as given (no
+ conversion to lower case), and the extension is \code{.nc} instead of \code{.nc4}.
+ \item Defaults: \code{GCM = "hadgem"}, \code{ses = "nat"}, \code{ss = "co2const"} and
+ \code{region = "Kroof"} are not identifiers of the protocol (which uses, e.g., \code{"hadgem2-es"},
+ \code{"histsoc"}, \code{"co2"} and lower case region names).
+ \item Format: netCDF-3 (64-bit offset) instead of compressed netCDF4 classic.
+ \item Time steps: only annual values can be written (one row per year), while the protocol asks for daily or
+ monthly values of some variables (e.g. gpp, evap and lai). There is no dimension for soil layers or dbh classes.
+ \item Time axis: integer years since 1901-01-01 instead of days since 1661-01-01. The column \code{time}
+ must therefore hold calendar years (e.g. 2001).
+ \item Coordinates: \code{lon} and \code{lat} are stored as float and \code{time} as integer instead of
+ double, without the attribute \code{axis}; \code{time} also has no \code{standard_name} and \code{long_name}.
+ \item Variables: the variable in the file is named as the column (e.g. \code{cveg_fasy}, but
+ \code{cveg-fasy} in the file name), has the attributes \code{short_field_name} and
+ \code{long_field_name} instead of \code{long_name}, and no \code{missing_value}.
+ \item Global attributes: the institution is written as \code{institute}, not \code{institution}.
+}
+}
+
 \examples{
 # Produce sample data 
 df <- data.frame(lon = rep(30, 10),
@@ -83,7 +108,7 @@ df <- data.frame(lon = rep(30, 10),
                  evap = rnorm(10, 0.001, 0.0001),
                  cwood_fasy = seq(40, 85, 5))
 
-# Convert multi-variable data.frame into single-variable netCDFs using ISIMIP naming conventions
+# Convert multi-variable data.frame into single-variable netCDFs based on ISIMIP naming conventions
 folder <- file.path(tempdir(), "ISIMIP")
 dir.create(folder)
 writeSim2netCDF(df = df,

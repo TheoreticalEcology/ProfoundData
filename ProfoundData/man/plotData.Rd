@@ -63,7 +63,7 @@ A function to plot data of a site
 from the PROFOUND database.
 }
 \details{
-Plotting is not supported for the following datasets: OVERVIEW, SITES, SOIL(more). The aggregation of data
+Plotting is not supported for the following datasets: OVERVIEW, OVERVIEW_EXTENDED, SITES, SITEDESCRIPTION, SOIL, TREESPECIES, VERSION, POLICY, SOURCE and the METADATA tables. The aggregation of data
 relies on the function \code{\link[zoo]{aggregate.zoo}} for \code{\link[zoo]{zoo}} objects. The FUN parameter
 is passed to FUN from \code{\link[zoo]{aggregate.zoo}}. Please check the help files of  \code{\link[zoo]{aggregate.zoo}}
 for further information. For handling NAs we recommend to pass self-defined functions (see examples).

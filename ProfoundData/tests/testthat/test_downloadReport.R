@@ -17,6 +17,12 @@ test_that("downloadDatabase() returns an existing database without downloading",
   expect_false(file.exists(file.path(dir, "ProfoundData.zip")))
 })
 
+test_that("downloadDatabase() gives the reason of a failed download", {
+  old <- options(download.file.method = "none") # invalid method, so that nothing is downloaded
+  on.exit(options(old))
+  expect_error(downloadDatabase(location = tempdir()), "The download failed \\(.*libcurl.*\\)\\. Please download")
+})
+
 test_that("unzipDatabase() extracts the database and detects broken zip files", {
   skip_if(Sys.which("zip") == "", "no zip program to create the test file")
   src <- tempfile("src")

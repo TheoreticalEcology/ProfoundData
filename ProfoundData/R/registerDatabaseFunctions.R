@@ -47,11 +47,11 @@ dbConnection <- settings::options_manager(dbname=NA, driver=RSQLite::SQLite())
 
 #' Downloads the PROFOUND database 
 #' 
-#' @description This function downloads the PROFOUND database (version 0.3, doi:10.5880/PIK.2020.006) and unzips it.
+#' @description This function downloads the PROFOUND database (version 0.3, \doi{10.5880/PIK.2020.006}) and unzips it.
 #' @details This is a convenience function to download the PROFOUND database. The download is a zip file of 2.8 GB,
 #' which contains the database file ProfoundData.sqlite of 8.3 GB; about 11 GB of free disk space are needed while unzipping.
 #' The zip file is deleted after the database has been unzipped and checked for completeness (file size). If the download or unzipping fails, please
-#' download the database by hand (doi:10.5880/PIK.2020.006). The download may take long; it is
+#' download the database by hand (\doi{10.5880/PIK.2020.006}). The download may take long; it is
 #' allowed to take up to 3 hours, or longer if \code{options("timeout")} is set to a larger value.
 #' @param location an existing directory in which the database is stored. If not provided, the function asks in an
 #' interactive session whether to use the current working directory, and stops otherwise.
@@ -78,11 +78,15 @@ downloadDatabase <- function(location = NULL, overwrite = FALSE){
   zipFile <- file.path(location, "ProfoundData.zip")
   oldOptions <- options(timeout = max(10800, getOption("timeout")))
   on.exit(options(oldOptions))
-  status <- tryCatch(utils::download.file("https://www.pik-potsdam.de/data/doi/10.5880/PIK.2020.006/ProfoundData.zip",
-                                          zipFile, mode = "wb"), error = function(e) 1)
+  reason <- NULL
+  addReason <- function(cond) reason <<- c(reason, conditionMessage(cond)) # for the error message (#63)
+  status <- tryCatch(withCallingHandlers(
+    utils::download.file("https://www.pik-potsdam.de/data/doi/10.5880/PIK.2020.006/ProfoundData.zip", zipFile, mode = "wb"),
+    warning = addReason), error = function(e) {addReason(e); 1})
   if (status != 0) {
     unlink(zipFile)
-    stop("The download failed. Please download the database by hand from https://doi.org/10.5880/PIK.2020.006", call. = FALSE)
+    if (is.null(reason)) reason <- paste("status", status)
+    stop("The download failed (", paste(reason, collapse = "; "), "). Please download the database by hand from https://doi.org/10.5880/PIK.2020.006", call. = FALSE)
   }
   unzipDatabase(zipFile, location)
   unlink(zipFile)

@@ -22,7 +22,7 @@
 #' @keywords ProfoundData
 #' @note To report errors in the package or the data, please use the issue tracker
 #' in the GitHub repository of ProfoundData \url{https://github.com/TheoreticalEcology/ProfoundData}
-#' @details Plotting is not supported for the following datasets: OVERVIEW, SITES, SOIL(more). The aggregation of data
+#' @details Plotting is not supported for the following datasets: OVERVIEW, OVERVIEW_EXTENDED, SITES, SITEDESCRIPTION, SOIL, TREESPECIES, VERSION, POLICY, SOURCE and the METADATA tables. The aggregation of data
 #' relies on the function \code{\link[zoo]{aggregate.zoo}} for \code{\link[zoo]{zoo}} objects. The FUN parameter
 #' is passed to FUN from \code{\link[zoo]{aggregate.zoo}}. Please check the help files of  \code{\link[zoo]{aggregate.zoo}}
 #' for further information. For handling NAs we recommend to pass self-defined functions (see examples).

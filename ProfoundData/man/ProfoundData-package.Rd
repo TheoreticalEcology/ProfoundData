@@ -30,7 +30,6 @@ vignette for more information and examples (\code{vignette('ProfoundData')}).
    \item  metadata
    \item  policy
    \item  source
-   \item  site description
    }
    \item \code{\link{summarizeData}} To obtain
     \itemize{
@@ -44,7 +43,7 @@ vignette for more information and examples (\code{vignette('ProfoundData')}).
 \section{II. Extract data}{
  Functions to extract data. Data can be extracted for one site and one dataset at a time.
 \itemize{
- \item \code{\link{getData}} To extract data
+ \item \code{\link{getData}} To extract data, including the site description (dataset SITEDESCRIPTION)
 }
 }
 
