@@ -76,13 +76,14 @@ summarizePROFOUND.ISIMIP <- function(data, by ="total"){
         for (i in 1:length(forcingDataset)){
           for(j in 1:length(forcingCondition)){
             df <- data[data$forcingDataset == forcingDataset[i] & data$forcingCondition == forcingCondition[j], ]
+            if (nrow(df) == 0) next # no data in the period (#78)
             total <- summarizePROFOUND.CLIMATE(df, by = "total", label = paste0(forcingDataset[i], ", ", forcingCondition[j], ": "))
             total <- c(forcingDataset[i], forcingCondition[j], total[, variables])
             summaryISIMIP[index, ] <- total
             index <- index + 1
           }
         }
-
+        summaryISIMIP <- summaryISIMIP[seq_len(index - 1), ]
       }
     }else{
       forcingDataset <- unique(data$forcingDataset)

@@ -38,7 +38,8 @@ always by = "total", one row per forcing dataset and forcing condition.}
 \item{period}{a character vector with the start, or the start and end, of the subset in the format
 "YYYY-MM-DD", e.g. c("2000-01-01", "2005-12-31"). Use NA for an open start or end, e.g. c(NA, "2005-12-31").
 Datasets with yearly values (TREE, STAND, NDEPOSITION, CO2_ISIMIP) are subset by year: every year that
-overlaps the period is kept. SOIL has no time dimension; period is ignored with a warning.}
+overlaps the period is kept. SOIL has no time dimension; period is ignored with a warning.
+If there are no data in the period, a warning is given.}
 
 \item{mode}{a character string indicating whether to display the data summary (data) or an overview (overview).}
 }
@@ -55,6 +56,7 @@ Data are summarized by years (FLUX also by days). A year counts only if all its 
 and a message names them. Within a year or day, a missing value gives NA.
 With by = "total", the values are the mean annual values over the complete years, and the column year gives
 the range of these years (of all years if none is complete).
+Without any data in \code{period}, the function gives a warning and stops with an error; ISIMIP forcings without data in \code{period} are left out.
 }
 \note{
 To report errors in the package or the data, please use the issue tracker

@@ -1,3 +1,12 @@
+# ProfoundData 0.3.1
+
+## Bug fixes
+
+- getData(): for a period without data, the data frame had no columns; now it has no rows, but all (or the requested) columns. If only some ISIMIP forcings have no data in the period, a warning names them with collapse = FALSE (#78).
+- plotData(): for a period without data, the function stopped with an unrelated error such as "Missing date!"; now it warns that there are no data to plot (#78).
+- summarizeData(): for a period without data, the result was rows of NA or an unrelated error; now the function stops with "No data to summarize". Combinations of ISIMIP forcing dataset and condition without data in the period are left out; before, they gave rows with the year "Inf--Inf" or, with mode = "overview", an error (#78).
+- getData(dataset = "SOIL"): variables together with collapse = FALSE gave an error; now one data frame per soil table is returned. The column table_id is now always kept when variables is given (#78).
+
 # ProfoundData 0.3.0
 
 This release brings the package back to CRAN and adapts it to version 0.3 of the PROFOUND database (doi:10.5880/PIK.2020.006). Most changes fix errors in how data are read, filtered, summarized, plotted and exported. Some of them change results or make calls stop that worked in 0.2.1; these are marked **Breaking** below. Known problems in the contents of database version 0.3 are listed in ?ProfoundData.

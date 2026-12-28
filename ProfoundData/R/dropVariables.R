@@ -13,13 +13,13 @@ dropVariables <- function(data, variables, dataset){
   # the valid variables list for each dataset
   variablesKeep <- c("record_id", "site", "site_id", "date", "year", "day", "mo", "hour", "DoY",
                       "timestampStart", "timestampEnd", "forcingDataset", "forcingCondition",
-                      "species", "species_id")
+                      "species", "species_id", "table_id")
   # The quality flags variables
   # Check the quality flags that must be kept based on variables
   variablesQuality <- getVariables(dataset, quality = TRUE)
   variablesQuality <- variablesQuality[names(variablesQuality) %in% variables]
   # Pack together what it should be kept and subset the data.
-  variablesKeep <- c(variablesKeep, variables, variablesQuality)
+  variablesKeep <- unique(c(variablesKeep, variables, variablesQuality))
   variablesKeep <- variablesKeep[variablesKeep %in% colnames(data)]
   data <- data[, variablesKeep]
   return(data)

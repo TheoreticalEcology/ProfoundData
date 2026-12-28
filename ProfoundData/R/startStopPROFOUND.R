@@ -56,6 +56,7 @@ startStopPROFOUND.ISIMIP <- function(data){
             collector$forcingDataset <- forcingDataset[i]
             collector$forcingCondition <- forcingCondition[j]
             df <- data[data$forcingDataset == forcingDataset[i] & data$forcingCondition == forcingCondition[j], ]
+            if (nrow(df) == 0) next # no data in the period (#78)
             df <- summarizePROFOUND.CLIMATE(df, by = "year")
             for (k in 1:length(columnsYes)){
               collector[columnsYes[k], 6:ncol(collector) ] <- startStopRow(df[[columnsYes[k]]], df[["year"]])

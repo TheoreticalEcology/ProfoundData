@@ -17,9 +17,11 @@
 #'  "YYYY-MM-DD", e.g. c("2000-01-01", "2005-12-31"). Use NA for an open start or end, e.g. c(NA, "2005-12-31").
 #'  Datasets with yearly values (TREE, STAND, NDEPOSITION, CO2_ISIMIP) are subset by year: every year that
 #'  overlaps the period is kept. SOIL has no time dimension; period is ignored with a warning.
+#'  If there are no data in the period, a warning is given.
 #' @param collapse a boolean indicating whether the returned data should be a
 #' single data frame (TRUE) or a list of data frames (FALSE). Relevant when downloading SOIL and ISIMIP datasets.
-#' @return a data frame or a list of data frames, depending on collapse.
+#' @return a data frame or a list of data frames, depending on collapse. Without data in the period, the data frame
+#' has no rows, but all (or the requested) columns, including those without values at the site.
 #' @keywords ProfoundData
 #' @import zoo
 #' @details When using quality, please be aware that the threshold value is included
@@ -59,6 +61,11 @@ getData <- function(dataset, site = NULL, location = NULL, forcingDataset = NULL
     stop("Could not fetch the query")
   }
   data <- formatData(tmp)
+  # with collapse = FALSE, name the forcings without data in the period (#78); plotData() warns itself
+  if (!is.null(tmp[["period"]]) && !is.data.frame(data)){
+    rows <- vapply(if (is.data.frame(data[[1]])) data else do.call(c, data), nrow, 0L)
+    if (any(rows == 0) && any(rows > 0)) warning("No data in the requested period for ", paste(names(rows)[rows == 0], collapse = ", "), call. = FALSE)
+  }
   return(data)
 }
 

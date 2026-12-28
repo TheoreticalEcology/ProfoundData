@@ -38,7 +38,8 @@ Only relevant for ISIMIP datasets.}
 \item{period}{a character vector with the start, or the start and end, of the subset in the format
 "YYYY-MM-DD", e.g. c("2000-01-01", "2005-12-31"). Use NA for an open start or end, e.g. c(NA, "2005-12-31").
 Datasets with yearly values (TREE, STAND, NDEPOSITION, CO2_ISIMIP) are subset by year: every year that
-overlaps the period is kept. SOIL has no time dimension; period is ignored with a warning.}
+overlaps the period is kept. SOIL has no time dimension; period is ignored with a warning.
+If there are no data in the period, a warning is given.}
 
 \item{collapse}{a boolean indicating whether the returned data should be a
 single data frame (TRUE) or a list of data frames (FALSE). Relevant when downloading SOIL and ISIMIP datasets.}
@@ -48,7 +49,8 @@ single data frame (TRUE) or a list of data frames (FALSE). Relevant when downloa
 \item{decreasing}{a boolean indicating whether the quality threshold should be applied up- or downwards. The default (NULL) uses the direction of the dataset's flags: FALSE for CLIMATE_LOCAL, TRUE otherwise (see Details).}
 }
 \value{
-a data frame or a list of data frames, depending on collapse.
+a data frame or a list of data frames, depending on collapse. Without data in the period, the data frame
+has no rows, but all (or the requested) columns, including those without values at the site.
 }
 \description{
 A function to extract datasets for a site

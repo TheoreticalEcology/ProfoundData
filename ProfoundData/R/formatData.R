@@ -40,7 +40,8 @@ formatData <- function(tmp){
         message("Subsetting data to the requested time period")
         tmp[["query"]] <- subsetPeriod(tmp[["query"]], tmp[["period"]])
       }
-      tmp[["query"]] <- tmp[["query"]][,colSums(is.na(tmp[["query"]]))<nrow(tmp[["query"]])]
+      # fixes #78 (without rows, all columns were dropped)
+      if (nrow(tmp[["query"]]) > 0) tmp[["query"]] <- tmp[["query"]][,colSums(is.na(tmp[["query"]]))<nrow(tmp[["query"]])]
       data <- tmp[["query"]]
     }
   }else if (tmp[["dataset"]]== "SITES" ){
@@ -50,10 +51,11 @@ formatData <- function(tmp){
   nRows <- function(x) if (is.data.frame(x)) nrow(x) else sum(vapply(x, nRows, 0)) # data frame or (nested) list of them
   if (!is.null(tmp[["period"]]) && nRows(data) == 0) warning("No data in the requested period", call. = FALSE)
   # columns without any value are dropped above; say so for requested variables and for variables filtered by quality
-  if (is.data.frame(data) && nrow(data) > 0){
+  if (nRows(data) > 0){
+    colNames <- function(x) if (is.data.frame(x)) colnames(x) else unique(unlist(lapply(x, colNames)))
     # variables with values in the selected rows before, but not after quality filtering
-    filtered <- if (!is.null(unfiltered)) setdiff(names(which(colSums(!is.na(unfiltered[rownames(data), , drop = FALSE])) > 0)), colnames(data))
-    empty <- setdiff(if (tmp[["dropVariables"]]) tmp[["variablesChecked"]] else intersect(tmp[["variablesChecked"]], filtered), colnames(data))
+    filtered <- if (!is.null(unfiltered)) setdiff(names(which(colSums(!is.na(unfiltered[rownames(data), , drop = FALSE])) > 0)), colNames(data))
+    empty <- setdiff(if (tmp[["dropVariables"]]) tmp[["variablesChecked"]] else intersect(tmp[["variablesChecked"]], filtered), colNames(data))
     if (length(empty) > 0) warning("No values for ", paste(empty, collapse = ", "), " in the selected data",
                                    if (tmp[["dataset"]] == "CLIMATE_LOCAL" && isTRUE(tmp[["decreasing"]]) && any(empty %in% filtered)) " (the quality flags of CLIMATE_LOCAL increase with quality, see decreasing)",
                                    call. = FALSE)

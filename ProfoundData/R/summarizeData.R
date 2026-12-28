@@ -49,6 +49,7 @@
 #' and a message names them. Within a year or day, a missing value gives NA.
 #' With by = "total", the values are the mean annual values over the complete years, and the column year gives
 #' the range of these years (of all years if none is complete).
+#' Without any data in \code{period}, the function gives a warning and stops with an error; ISIMIP forcings without data in \code{period} are left out.
 #'
 #' @export
 #' @example inst/examples/summarizeDataHelp.R
@@ -81,6 +82,7 @@ summarizeData <- function(dataset, site, location=NULL, forcingDataset = NULL,
   tmp <- try(fetchQuery(tmp), FALSE)
   if ('try-error' %in% class(tmp))    stop("Could not fetch the query")
   data <- formatData(tmp)
+  if (nrow(data) == 0) stop("No data to summarize", call. = FALSE) # fixes #78 (rows of NA or an unrelated error)
 
   if (mode == "data"){
     if (tmp[["dataset"]] == "CLIMATE_LOCAL"){
