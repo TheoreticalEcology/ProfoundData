@@ -6,9 +6,9 @@
 # R 4.6.2, rsvg 2.7.0, systemfonts 1.3.2 and textshaping 1.0.5 on Windows.
 #
 # Motif: a forest site with the devices that measure the data in the database: flux tower, weather station
-#   with rain gauge, girth tapes on the trees, soil probe and satellite (all schematic). Species and
-#   relative heights of the trees are from the stand at Kroof in 1997, at random positions. The soil
-#   layers are bounded by smoothed time series from Soro, 2000 to 2003: gross primary production,
+#   with rain gauge, girth tapes on the trees, soil probe and satellite (all schematic). The heights of
+#   the trees are from randomly drawn beeches and spruces of the stand at Kroof in 1997 (relative scale);
+#   positions and species mix are chosen by eye. The soil layers are bounded by smoothed time series from Soro, 2000 to 2003: gross primary production,
 #   temperature and precipitation, each scaled to its range.
 # Font: Lato Bold (Lukasz Dziedzic, SIL Open Font License 1.1), taken from the installed package
 #   rmarkdown and converted to paths, so that the logo does not need the font.
@@ -23,9 +23,10 @@ panel <- "#6F8078"
 
 ## Data ----------------------------------------------------------------------
 
+stopifnot(file.exists(Sys.getenv("PROFOUND_DB")))
 con <- DBI::dbConnect(RSQLite::SQLite(), Sys.getenv("PROFOUND_DB"), flags = RSQLite::SQLITE_RO)
 trees <- DBI::dbGetQuery(con, "select species_id, height1_m from TREE_13 where year = 1997 and
-  species_id in ('fasy', 'piab') and height1_m > 12 and dbh1_cm is not null order by record_id")
+  species_id in ('fasy', 'piab') order by record_id")
 flux <- DBI::dbGetQuery(con, "select avg(gppDtVutRef_umolCO2m2s1) gpp from FLUX_21
   where year between 2000 and 2003 group by year, mo, day order by year, mo, day")
 climate <- DBI::dbGetQuery(con, "select tmean_degC, p_mm from CLIMATE_LOCAL_21
@@ -105,11 +106,11 @@ tree <- function(x, y, h, species, crown, stem, seed) {
   r <- 1 + 0.06 * (sin(5 * a + runif(1, 0, 6)) + 0.6 * sin(8 * a + runif(1, 0, 6)))
   c(trunk, polygon(x + 0.19 * h * r * cos(a), y - 0.66 * h + 0.34 * h * r * sin(a), crown))
 }
-frontX <- seq(75, 791, length.out = 11)
-forest <- function(leaveOut) c(
+frontX <- seq(75, 791, length.out = 11)       # places 3, 4, 8 and 10 are free for the devices
+forest <- c(
   unlist(Map(function(x, i) tree(x, 500, 10.5 * back$height1_m[i], back$species_id[i], farCrown, farStem, i),
              seq(40, 826, length.out = 12), 1:12)),
-  unlist(lapply(setdiff(1:11, leaveOut), function(i) tree(frontX[i], 505, 9.408 * front$height1_m[i],
+  unlist(lapply(c(1, 2, 5, 6, 7, 9, 11), function(i) tree(frontX[i], 505, 9.408 * front$height1_m[i],
     front$species_id[i], if (front$species_id[i] == "piab") spruce else beech, stem, 20 + i))))
 
 # layer from the time series v (0 to 1) down to the lower corner
@@ -144,7 +145,7 @@ satellite <- function(x, y) c(sprintf('<g transform="translate(%s %s) rotate(-18
 gpp <- smoothed(flux$gpp)
 dir.create(dirname(logoFile), recursive = TRUE, showWarnings = FALSE)
 writeSVG(logoFile, c(
-  satellite(330, 175), forest(leaveOut = c(3, 4, 8, 10)), tower(562, 185),
+  satellite(330, 175), forest, tower(562, 185),
   rect(frontX[c(5, 6, 9)] - 10, 462, 20, 10, stroke_width = 3, rx = 2),          # girth tapes
   grassLayer, layer(gpp, 612, 92, layers[1]), layer(smoothed(climate$tmean_degC), 675, 55, layers[2]),
   layer(smoothed(climate$p_mm), 726, 34, layers[3]),
