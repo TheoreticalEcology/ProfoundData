@@ -40,7 +40,7 @@ jobs:
       - name: Home page from README, pre-built vignettes
         run: |
           mkdir -p ProfoundData/pkgdown/assets/articles
-          sed 's/^```{r}/```r/' README.md > ProfoundData/pkgdown/index.md
+          sed 's/^```{r}/```r/; s#ProfoundData/man/figures/#man/figures/#' README.md > ProfoundData/pkgdown/index.md
           cp ProfoundData/vignettes/*.html ProfoundData/pkgdown/assets/articles/
 
       - name: Build site

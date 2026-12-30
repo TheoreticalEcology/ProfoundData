@@ -1,5 +1,6 @@
 #' @title Overview of the functions in the ProfoundData package
-#' @description The ProfoundData R package provides functions to explore, visualize and get data from the PROFOUND database.  The development of the PROFOUND database and the ProfoundData R package was facilitated by COST Action FP1304 PROFOUND.
+#' @description \if{html}{\figure{logo.svg}{options: style='float: right' alt='ProfoundData logo' width='120'}}
+#' The ProfoundData R package provides functions to explore, visualize and get data from the PROFOUND database.  The development of the PROFOUND database and the ProfoundData R package was facilitated by COST Action FP1304 PROFOUND.
 #'
 #' A brief description of the PROFOUND database is available in the vignette 'PROFOUNDdatabase' (
 #' you can open it by running this command: \code{vignette('PROFOUNDdatabase')}).
