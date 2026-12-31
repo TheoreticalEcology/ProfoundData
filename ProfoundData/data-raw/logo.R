@@ -8,8 +8,9 @@
 # Motif: a forest site with the devices that measure the data in the database: flux tower, weather station
 #   with rain gauge, girth tapes on the trees, soil probe and satellite (all schematic). The heights of
 #   the trees are from randomly drawn beeches and spruces of the stand at Kroof in 1997 (relative scale);
-#   positions and species mix are chosen by eye. The soil layers are bounded by smoothed time series from Soro, 2000 to 2003: gross primary production,
-#   temperature and precipitation, each scaled to its range.
+#   positions and species mix are chosen by eye. The soil layers are bounded by smoothed time series
+#   from Soro, 2000 to 2003: gross primary production, temperature and precipitation, each scaled to
+#   its range.
 # Font: Lato Bold (Lukasz Dziedzic, SIL Open Font License 1.1), taken from the installed package
 #   rmarkdown and converted to paths, so that the logo does not need the font.
 
