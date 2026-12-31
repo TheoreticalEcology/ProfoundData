@@ -1,3 +1,9 @@
+# ProfoundData 0.3.1
+
+## Documentation
+
+- The package has a logo, shown in the README, on the website and in ?ProfoundData (#87).
+
 # ProfoundData 0.3.0
 
 This release brings the package back to CRAN and adapts it to version 0.3 of the PROFOUND database (doi:10.5880/PIK.2020.006). Most changes fix errors in how data are read, filtered, summarized, plotted and exported. Some of them change results or make calls stop that worked in 0.2.1; these are marked **Breaking** below. Known problems in the contents of database version 0.3 are listed in ?ProfoundData.

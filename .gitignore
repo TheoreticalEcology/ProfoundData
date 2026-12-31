@@ -8,4 +8,5 @@ ProfoundData_0.2.0.tar.gz
 
 # pkgdown site (built by GitHub Actions)
 ProfoundData/docs/
-ProfoundData/pkgdown/
+ProfoundData/pkgdown/*
+!ProfoundData/pkgdown/favicon/
